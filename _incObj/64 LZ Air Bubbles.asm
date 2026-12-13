@@ -105,11 +105,11 @@ Bub_ChkWater:	; Routine 4
 		move.b	#id_GetAir,obAnim(a1)			; make Sonic use bubble-collecting animation
 		move.w	#35,locktime(a1)			; disable D-Pad input for 35 frames
 		move.b	#0,jumping(a1)				; clear jumping flag
-		bclr	#5,obStatus(a1)				; clear pushing flag
+		bclr	#status_pushing_bit,obStatus(a1)	; clear pushing flag
 
-		btst	#2,obStatus(a1)				; was Sonic rolling as he touched the bubble?
+		btst	#status_rolling_bit,obStatus(a1)	; was Sonic rolling as he touched the bubble?
 		beq.w	.burst					; if not, branch
-		bclr	#2,obStatus(a1)				; clear Sonic's rolling flag
+		bclr	#status_rolling_bit,obStatus(a1)	; clear Sonic's rolling flag
 		move.b	#sonic_height,obHeight(a1)		; reset height to standing
 		move.b	#sonic_width,obWidth(a1)		; reset width to standing
 		subq.w	#sonic_height-sonic_roll_height,obY(a1)	; undo Y-offset from rolling
@@ -118,6 +118,9 @@ Bub_ChkWater:	; Routine 4
 
 .display:
 		bsr.w	SpeedToPos				; update bubble's position
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has bubble gone offscreen?
 		bpl.s	.delete					; if yes, delete it
 		jmp	(DisplaySprite).l			; display bubble
@@ -129,6 +132,8 @@ Bub_ChkWater:	; Routine 4
 Bub_Bursting:	; Routine 6
 		lea	(Ani_Bub).l,a1				; bursting animation will increase obRoutine on finish
 		jsr	(AnimateSprite).l			; (i.e. advance to Bub_BurstDelete)
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
 
 		tst.b	obRender(a0)				; has bubble gone offscreen?
 		bpl.s	.delete					; if yes, delete it
@@ -153,6 +158,9 @@ Bub_BubbleMaker: ; Routine $A
 		move.w	(v_waterpos1).w,d0			; get current water height including sway
 		cmp.w	obY(a0),d0				; is bubble maker underwater?
 		bhs.w	.display				; if not, don't spawn bubbles
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is bubble maker on screen?
 		bpl.w	.display				; if not, don't spawn bubbles
 

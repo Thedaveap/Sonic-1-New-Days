@@ -54,26 +54,6 @@ LoadTilesAsYouMove:
 		lea	(v_screenposx_dup).w,a3			; load foreground position data
 		lea	(v_lvllayout_fg).w,a4			; load foreground layout
 		move.w	#$4000,d2				; prepare VDP $C000 (FG plane) VRAM setting
-		; Quickly redraw the entire foreground, taken from Sonic 2.
-		tst.b	(v_redrawfg).w				; has redraw FG flag been set?
-		beq.s	.normalFGDrawing			; if not, branch
-		clr.b	(v_redrawfg).w				; reset the redraw flag
-		moveq	#-16,d4					; Y coordinate = 16px (size of block) above top
-		moveq	#((224+16+16)/16)-1,d6			; prepare number of blocks (entire height of the screen + two extra rows)
-	.nextRow:
-		movem.l	d4-d6,-(sp)				; store X position and "strip counter" data
-		moveq	#-16,d5					; X coordinate = 16px (size of block) to the left
-		move.w	d4,d1					; store Y position in d1
-		bsr.w	Calc_VRAM_Pos				; get the plane position
-		move.w	d1,d4					; reload Y position back to d4
-		moveq	#-16,d5					; X coordinate = 16px (size of block) to the left
-		bsr.w	DrawBlocks_LR				; draw a horizontal line of blocks
-		movem.l	(sp)+,d4-d6				; restore X position and "strip counter" data
-		addi.w	#16,d4					; advance Y position down by 1 block
-		dbf	d6,.nextRow				; repeat for all horizontal row strips
-		rts						; don't do normal level FG drawing this frame
-
-.normalFGDrawing:
 
 ; ---------------------------------------------------------------------------
 ; Drawing FG block strips
@@ -135,10 +115,10 @@ LoadTilesAsYouMove:
 
 		; Draw new tiles on the right
 		moveq	#-16,d4					; set X and Y positions to top right of screen
-		move.w	#320+16,d5					; ''
+		move.w	#320,d5					; ''
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		moveq	#-16,d4					; set X and Y positions to top right of screen
-		move.w	#320+16,d5					; ''
+		move.w	#320,d5					; ''
 		bsr.w	DrawBlocks_TB				; draw a vertical line of blocks to the right of the screen
 
 ; locret_6952:
@@ -209,10 +189,10 @@ DrawBG_Top:
 
 		; Draw new tiles on the right
 		moveq	#-16,d4					; set X and Y positions to top right of screen
-		move.w	#320+16,d5					; ''
+		move.w	#320,d5					; ''
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		moveq	#-16,d4					; set X and Y positions to top right of screen
-		move.w	#320+16,d5					; ''
+		move.w	#320,d5					; ''
 		bsr.w	DrawBlocks_TB				; draw a vertical line of blocks to the right of the screen
 
 	; locj_6D70:
@@ -281,10 +261,10 @@ DrawBG_Bottom:
 
 		; Draw new tiles on the right
 		move.w	#224/2,d4				; draw the bottom half of the screen
-		move.w	#320+16,d5					; x coordinate - right of screen
+		move.w	#320,d5					; x coordinate - right of screen
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		move.w	#224/2,d4				; draw the bottom half of the screen
-		move.w	#320+16,d5					; x coordinate - right of screen
+		move.w	#320,d5					; x coordinate - right of screen
 		moveq	#3-1,d6					; draw three Blocks
 		bsr.w	DrawBlocks_TB_2				; draw three blocks vertically to the right of the screen
 
@@ -358,7 +338,7 @@ Draw_SBZ:
 		beq.s	.doMore					; if none are set, branch
 		lsr.b	#1,d0					; shift into bits 6, 4 and 2 respectively
 		move.b	d0,(a2)					; set as new draw flag bits
-		move.w	#320+16,d5					; x coordinate - right of screen
+		move.w	#320,d5					; x coordinate - right of screen
 
 	; locj_6E8C:
 	.doMore:
@@ -397,10 +377,10 @@ DrawBG_Block3:
 
 		; Draw new tiles on the right
 		move.w	#64,d4					; y coordinate - fourth line from top of screen
-		move.w	#320+16,d5					; x coordinate - right of screen
+		move.w	#320,d5					; x coordinate - right of screen
 		bsr.w	Calc_VRAM_Pos				; get the plane position
 		move.w	#64,d4					; y coordinate - fourth line from top of screen
-		move.w	#320+16,d5					; x coordinate - right of screen
+		move.w	#320,d5					; x coordinate - right of screen
 		moveq	#3-1,d6					; draw three blocks
 		bsr.w	DrawBlocks_TB_2				; draw three blocks vertically to the right of the screen
 
@@ -478,7 +458,7 @@ Draw_MZ:
 		beq.s	.doMore					; if none are set, branch
 		lsr.b	#1,d0					; shift into bits 6, 4 and 2 respectively
 		move.b	d0,(a2)					; set as new draw flag bits
-		move.w	#320+16,d5					; x coordinate - right of screen
+		move.w	#320,d5					; x coordinate - right of screen
 
 	; locj_6FC8:
 	.doMore:
@@ -561,7 +541,7 @@ DrawBG_ColumnForBGIndex:
 
 ; DrawBlocks_X: DrawRow:
 DrawBlocks_LR:
-		moveq	#((320+16+16+16)/16)-1,d6			; prepare number of blocks (entire width of the screen + two extra columns)
+		moveq	#((320+16+16)/16)-1,d6			; prepare number of blocks (entire width of the screen + two extra columns)
 
 ; DrawBlocks_X_Alt: DrawRow_Partial:
 DrawBlocks_LR_2:

@@ -14,7 +14,7 @@ ReactToItem:
 		tst.w	(v_registeredcollision).w		; does collision response queue contain entries?
 		bne.s	.queueNotEmpty				; if yes, branch
 		rts						; queue is empty, exit early (nothing to do)
-.queueNotEmpty:						; useless nop (probably so an rts could easily be inserted here)
+.queueNotEmpty:
 		move.w	obX(a0),d2				; load Sonic's x-axis position
 		move.w	obY(a0),d3				; load Sonic's y-axis position
 		subq.w	#sonic_react_width,d2			; d2 = X-position of Sonic's left edge
@@ -211,10 +211,31 @@ React_CollisionDetected:
 ; ---------------------------------------------------------------------------
 
 React_Monitor:
+		tst.w	obVelY(a0)				; is Sonic moving upwards?
+		bpl.s	.chkBreakMonitor			; if not, branch
+	if FixBugs
+		; Fix bumping monitors while Sonic isn't airborne
+		btst	#status_in_air_bit,obStatus(a0)		; is Sonic in air?
+		beq.s	.chkBreakMonitor			; if not, don't bump monitor
+	endif
+
+.chkBumpMonitor:
+		move.w	obY(a0),d0				; get Sonic's Y-position
+		subi.w	#16,d0					; check 16px higher
+		cmp.w	obY(a1),d0				; has Sonic touched the monitor from below?
+		blo.s	.return					; if not, branch
+
+		neg.w	obVelY(a0)				; reverse Sonic's vertical speed
+		move.w	#-$180,obVelY(a1)			; bump monitor upwards a little
+		tst.b	ob2ndRout(a1)				; is monitor being stood on or already set to fall?
+		bne.s	.return					; if yes, do nothing
+		addq.b	#4,ob2ndRout(a1)			; advance the monitor's secondary routine counter to ".fall" state
+		rts						; return
+; ---------------------------------------------------------------------------
+
+.chkBreakMonitor:
 		cmpi.b	#id_Roll,obAnim(a0)			; is Sonic rolling/jumping?
 		bne.s	.return					; if not, don't break monitor
-
-.chkBreakMonitorPart2
 		neg.w	obVelY(a0)				; reverse Sonic's y-motion
 		addq.b	#2,obRoutine(a1)			; advance the monitor's routine counter
 		bsr.w	ResetHomingAttack
@@ -232,7 +253,7 @@ React_Enemy:
 		tst.b	(v_invinc).w				; is Sonic invincible?
 		bne.s	.checkBossHit				; if yes, branch
 		cmpi.b	#id_SpinDash,obAnim(a0)			; is Sonic Spin Dashing? 
-		beq.w	.checkBossHit				; if yes, branch
+		beq.s	.checkBossHit				; if yes, branch
 		cmpi.b	#id_Roll,obAnim(a0)			; is Sonic rolling/jumping?
 		bne.w	React_ChkHurt				; if not, damage Sonic
 
@@ -243,13 +264,13 @@ React_Enemy:
 React_BossHit:
 		neg.w	obVelX(a0)				; repel Sonic horizontally
 		neg.w	obVelY(a0)				; repel Sonic verticallly
-;		asr.w	obVelX(a0)				; halve current X-speed
-;		asr.w	obVelY(a0)				; halve current Y-speed
+		asr.w	obVelX(a0)				; halve current X-speed
+		asr.w	obVelY(a0)				; halve current Y-speed
 		move.b	#col_none,obColType(a1)			; set boss to no collision while it's damaged
 
 		subq.b	#1,obBossHits(a1)			; decrement 1 boss HP
 		bne.s	.return					; if boss HP remain, branch
-		bset	#7,obStatus(a1)				; set flag that boss has been defeated
+		bset	#status_defeated_bit,obStatus(a1)	; set flag that boss has been defeated
 
 	.return:
 		rts						; return
@@ -257,7 +278,7 @@ React_BossHit:
 
 React_BadnikHit:
 		bsr.w	ResetHomingAttack
-		bset	#7,obStatus(a1)				; set flag that badnik has been broken (pretty much unused, badnik gets replaced by explosion)
+		bset	#status_defeated_bit,obStatus(a1)	; set flag that badnik has been broken (pretty much unused, badnik gets replaced by explosion)
 
 		; Points and points object
 		moveq	#0,d0
@@ -313,7 +334,7 @@ React_PointsCombo: ; combo points per destroyed badnik /10
 ; ---------------------------------------------------------------------------
 
 React_Caterkiller:
-		bset	#7,obStatus(a1)				; set flag that spiked body segment has been touched (for fragmentation)
+		bset	#status_defeated_bit,obStatus(a1)	; set flag that spiked body segment has been touched (for fragmentation)
 		; Continue to React_ChkHurt to make spiked body segments hurt...
 ; ---------------------------------------------------------------------------
 
@@ -372,14 +393,14 @@ HurtSonic:
 	; .hasshield:
 	.bounceSonicAway:
 		move.b	#0,(v_shield).w				; remove a potential shield
-		clr.b	(v_shieldtype).w		; clear any shield types
+		move.b	#0,(v_shieldtype).w				; remove a shield type
 		move.b	#4,obRoutine(a0)			; set Sonic to "Sonic_Hurt" routine
 		jsr	Sonic_ResetOnFloor			; reset airborne state
-		bset	#1,obStatus(a0)				; force airborne flag again
+		bset	#status_in_air_bit,obStatus(a0)		; force airborne flag again
 
 		move.w	#-$400,obVelY(a0)			; bounce Sonic vertically
 		move.w	#-$200,obVelX(a0)			; bounce Sonic horizontally
-		btst	#6,obStatus(a0)				; is Sonic underwater?
+		btst	#status_underwater_bit,obStatus(a0)	; is Sonic underwater?
 		beq.s	.checkDirection				; if not, branch
 		move.w	#-$200,obVelY(a0)			; use slower vertical bounce
 		move.w	#-$100,obVelX(a0)			; use slower horizontal bounce
@@ -448,9 +469,10 @@ KillSonic:
 		move.w	#son_acceleration,(v_sonspeedacc).w
 		move.w	#son_deceleration,(v_sonspeeddec).w
 		move.b	#0,(v_invinc).w				; remove invincibility
+		move.b	#0,(v_shieldtype).w				; remove a shield type
 		move.b	#6,obRoutine(a0)			; set Sonic to "Sonic_Death" routine
 		jsr	Sonic_ResetOnFloor			; reset airborne state
-		bset	#1,obStatus(a0)				; force airborne flag again
+		bset	#status_in_air_bit,obStatus(a0)				; force airborne flag again
 
 		move.w	#-$700,obVelY(a0)			; launch Sonic upwards while dying
 		move.w	#0,obVelX(a0)				; stop horizontal movement
@@ -525,7 +547,7 @@ React_Yadrin:
 
 		move.w	obX(a1),d0				; get Yadrin's current X-position
 		subq.w	#4,d0					; get left edge of special collision region
-		btst	#0,obStatus(a1)				; is Yadrin facing left?
+		btst	#status_xflip_bit,obStatus(a1)		; is Yadrin facing left?
 		beq.s	.checkSpikedSection			; if not, branch
 		subi.w	#16,d0					; mirror collision region horizontally
 

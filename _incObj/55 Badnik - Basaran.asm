@@ -101,6 +101,8 @@ Bas_Action_DropDown_Delete:
 		; even though Sonic was vertically above it as it began falling.
 		; Due to the way the logic is laid out, this can't ever happen.
 
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 	if FixBugs
 		; Objects shouldn't call DisplaySprite and DeleteObject on
 		; the same frame or else cause a null-pointer dereference.
@@ -184,13 +186,13 @@ Bas_Action_BackToCeiling:
 ; .chkdistance:
 Bas_CheckDistanceAndFaceSonic:
 		move.w	#$100,d1				; set horizontal move speed to the right
-		bset	#0,obStatus(a0)				; make face right
+		bset	#status_xflip_bit,obStatus(a0)		; make face right
 		move.w	(v_player+obX).w,d0			; get Sonic's X-position
 		sub.w	obX(a0),d0				; calculate X-difference
 		bhs.s	.checkDistance				; if Sonic is left of Basaran, branch
 		neg.w	d0					; make X-difference positive for check
 		neg.w	d1					; move Basaran to the left instead
-		bclr	#0,obStatus(a0)				; make face left
+		bclr	#status_xflip_bit,obStatus(a0)		; make face left
 
 	.checkDistance:
 		cmp.w	d2,d0					; is Sonic inside trigger zone?
@@ -200,13 +202,16 @@ Bas_CheckDistanceAndFaceSonic:
 
 ; ===========================================================================
 
-	if FixBugs=0
+	if UnusedOptimization=0
 		; Dead, unused code.
 		; The simple nature of it may hint at the Basaran once being
 		; able to launch projectiles that would despawn once offscreen.
 		; Also, it contains yet another display-and-delete bug.
 		bsr.w	SpeedToPos				; update position
 		bsr.w	DisplaySprite				; display object
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; did object go offscreen?
 		bpl.w	DeleteObject				; if yes, delete object
 		rts						; return

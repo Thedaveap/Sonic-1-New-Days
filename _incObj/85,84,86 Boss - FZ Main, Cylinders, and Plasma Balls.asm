@@ -209,11 +209,11 @@ BossFinal_Eggman_Crush:
 .checkPosition:
 		tst.w	BossFinal_ChildCounter(a0)      	; are all the cylinders done executing?
 		bmi.w	.checkDefeat				; if so, branch
-		bclr	#0,obStatus(a0)				; make Eggman face left
+		bclr	#status_xflip_bit,obStatus(a0)		; make Eggman face left
 		move.w	(v_player+obX).w,d0			; get Sonic's X position
 		sub.w	obX(a0),d0				; subtract cylinder X from Sonic's X
 		bcs.s	.checkCollision				; negative, so keep Eggman facing left
-		bset	#0,obStatus(a0)				; flip Eggman's directions
+		bset	#status_xflip_bit,obStatus(a0)		; flip Eggman's directions
 
 ; loc_19F2E:
 .checkCollision:
@@ -238,7 +238,7 @@ BossFinal_Eggman_Crush:
 		cmpi.b	#id_Roll,(v_player+obAnim).w		; is Sonic rolling/jumping?
 		bne.s	.checkFlash				; if not, branch
 		move.w	#$300,d0				; set up initial velocity
-		btst	#0,obStatus(a0)				; is Eggman on the right?
+		btst	#status_xflip_bit,obStatus(a0)		; is Eggman on the right?
 		bne.s	.applyDamage				; if not, branch
 		neg.w	d0					; flip velocity
 
@@ -356,7 +356,7 @@ BossFinal_Eggman_Fall:
 	else
 		move.b	#96/2,obActWid(a0)			; set Eggman's width
 	endif
-		bset	#0,obStatus(a0)				; make him face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; make him face to the right
 		jsr	(SpeedToPos).l
 		move.b	#6,obFrame(a0)				; set current frame
 		addi.w	#$10,obVelY(a0)				; add to Y velocity
@@ -379,7 +379,7 @@ BossFinal_Eggman_Fall:
 
 ; loc_1A074:
 BossFinal_Eggman_Run:
-		bset	#0,obStatus(a0)				; set Eggman to face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; set Eggman to face to the right
 		move.b	#4,obAnim(a0)				; set animation
 		jsr	(SpeedToPos).l
 		addi.w	#$10,obVelY(a0)				; fall down after the initial bounce
@@ -489,7 +489,7 @@ BossFinal_Eggman_Ship:
 		move.l	#Map_Eggman,obMap(a0)			; set mappings and art, as well as animation state
 		move.w	#ArtTile_Eggman,obGfx(a0)
 		move.b	#0,obAnim(a0)
-		bset	#0,obStatus(a0)				; face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; face to the right
 		jsr	(SpeedToPos).l
 		cmpi.w	#boss_fz_y+$34,obY(a0)			; has this Y position been reached?
 		bhs.s	.exit					; if not (lower), branch
@@ -505,7 +505,7 @@ BossFinal_Eggman_Ship:
 
 ; loc_1A1D4:
 BossFinal_Eggman_Escape:
-		bset	#0,obStatus(a0)				; face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; face to the right
 		jsr	(SpeedToPos).l
 		tst.w	BossFinal_EscapeTimer(a0)		; has the invincibility timer expired?
 		bne.s	.shipHover				; if not, branch
@@ -519,6 +519,9 @@ BossFinal_Eggman_Escape:
 .shipHover:
 		subq.w	#1,BossFinal_EscapeTimer(a0)		; decrement timer
 		bne.s	.watchEggman				; if timer is above 0, branch
+
+		static_assert (status_defeated_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obStatus(a0)				; has Eggman been defeated?
 		bpl.s	.setCollision				; if not, branch
 		move.w	#$60,obVelY(a0)				; set a slow downward descent
@@ -559,6 +562,9 @@ BossFinal_Eggman_Escape:
 .ending:
 		cmpi.w	#boss_fz_end+$200,obX(a0)		; has Eggman reached the edge of the boundary?
 		blo.s	.exit					; if not, branch
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is Eggman fully off screen?
 		bmi.s	.exit					; if not, branch
 		move.b	#id_Ending,(v_gamemode).w		; set game mode to Ending
@@ -607,9 +613,13 @@ BossFinal_FlamePos:
 BossFinal_Display:
 		movea.l	BossFinal_ParentObj(a0),a1		; copy main controller
 		move.b	obStatus(a1),obStatus(a0)		; copy boss status to flame status
-		moveq	#sprite_xflip|sprite_yflip,d0		; set a mask for both flip bits
+		moveq	#status_xflip|status_yflip,d0		; set a mask for both flip bits
 		and.b	obStatus(a0),d0				; AND obstatus with those flip bits
 		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a0) ; clear the x and y flip
+
+		static_assert (sprite_xflip=status_xflip),ASSERT_CONSTANTS_EQ
+		static_assert (sprite_yflip=status_yflip),ASSERT_CONSTANTS_EQ
+
 		or.b	d0,obRender(a0)				; OR the two together, so now DisplaySprite has X and Y orientation and above render bits
 		jmp	(DisplaySprite).l
 ; ===========================================================================
@@ -647,6 +657,9 @@ BossFinal_Cockpit: ; Routine 8
 		; his ship stays alive no matter what until it has reached the rightmost part of the level
 		; Adding this, along with properly denoting object widths and heights up in the bugfixed ObjData2
 		; fixes this bug as well as Eggman getting hidden off screen way too early
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has the cockpit left the screen?
 		bpl.w	BossFinal_Delete			; if so, branch
 	endif
@@ -662,7 +675,7 @@ BossFinal_Cockpit: ; Routine 8
 
 ; loc_1A346:
 BossFinal_Legs:	; Routine 6
-		bset	#0,obStatus(a0)				; make legs face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; make legs face to the right
 		movea.l	BossFinal_ParentObj(a0),a1		; copy main controller
 		cmpi.l	#Map_Eggman,obMap(a1)			; are we in the non-exploding/damaged state?
 		beq.s	.legsPosition				; if so, branch
@@ -696,6 +709,9 @@ BossFinal_Panel:	; Routine 4
 		move.w	(v_player+obX).w,d0			; copy player X
 		sub.w	obX(a0),d0				; subtract object position from Sonic's
 		bcs.s	.display				; if negative, branch (Sonic is to the left of the object)
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is the panel on screen?
 		bpl.w	BossFinal_Delete			; if not, branch
 
@@ -707,7 +723,7 @@ BossFinal_Panel:	; Routine 4
 ; loc_1A3AC:
 BossFinal_EmptyShip: ; Routine $A
 		move.b	#0,obFrame(a0)				; set frame to 0
-		bset	#0,obStatus(a0)				; face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; face to the right
 		movea.l	BossFinal_ParentObj(a0),a1		; copy main controller
 		cmpi.b	#$C,BossFinal_ParentObj(a1)		; are we in routine $C (ship)? (this is using the offset OF the parent object, not the actual parent object address itself)
 		bne.s	.display				; if not, branch
@@ -854,6 +870,9 @@ EggmanCylinder_UpdatePos:
 		bmi.s	.exit					; Sonic is left of cylinder, branch
 		subi.w	#$140,d0				; subtract 320 (a screen's width) from Sonic's position
 		bmi.s	.exit					; Sonic is still within a screen's width to the cylinder, branch
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is the cylinder currently on screen?
 		bpl.w	EggmanCylinder_Delete			; if not, branch (you can't move back left post-Eggman defeat so this is a guaranteed way to delete the cylinders)
 
@@ -1030,6 +1049,9 @@ BossPlasma_Collision:
 		bmi.s	.display				; if Sonic is to the left of the plasma, branch
 		subi.w	#$140,d0				; subtract 320 (a screen's width) from Sonic's position
 		bmi.s	.display				; Sonic is within a screen's width, branch
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is the plasma currently on screen?
 		bpl.w	EggmanCylinder_Delete			; if so, branch
 
@@ -1045,10 +1067,12 @@ BossPlasma_MakeBalls:; Routine 4
 		beq.w	.checkStatus				; if not, branch
 		clr.b	BossFinal_ChildCmd(a0)			; clear flag so it only runs once
 
+	if UnusedOptimization=0
 ; Seemingly dead code here as a2 is never used anywhere, possibly an old table lookup?
 		add.w	BossPlasma_TargetX(a0),d0
 		andi.w	#$1E,d0
 		adda.w	d0,a2
+	endif
 
 		addq.w	#4,BossPlasma_TargetX(a0)		; increment spread offset (to spread the ball out horizontally when spawning)
 		clr.w	BossFinal_ChildCounter(a0)		; clear ball counter

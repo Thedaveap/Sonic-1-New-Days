@@ -22,7 +22,7 @@ Map_ContScr_internal:	mappingsTable
 	spritePiece	$2C, -8, 2, 2, $90, 0, 0, 0, 0
 	spritePiece	-$18, $38, 2, 2, $21, 0, 0, 1, 0
 	spritePiece	8, $38, 2, 2, $21, 0, 0, 1, 0
-	spritePiece	-8, $36, 2, 2, $1FC, 0, 0, 1, 0
+	spritePiece	-8, $36, 2, 2, $1FC, 0, 0, 0, 0
 .cont_text_End
 
 .cont_Sonic1:	spriteHeader

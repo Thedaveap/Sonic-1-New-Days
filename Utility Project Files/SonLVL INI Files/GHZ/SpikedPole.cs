@@ -13,7 +13,7 @@ namespace S1ObjectDefinitions.GHZ
 
 		public override void Init(ObjectData data)
 		{
-			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/GHZ Spiked Log.kospm", CompressionType.KosinskiPlusM);
+			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/GHZ Spiked Log.kospm", CompressionType.kospmesis);
 			for (int i = 0; i < 8; i++)
 			{
 				imgs.Add(ObjectHelper.MapASMToBmp(artfile, "../../_maps/Spiked Pole Helix.asm", i, 2));

@@ -134,7 +134,7 @@ CSon_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)			; advance to CSon_ChkLand
 		move.w	#$A0,obX(a0)				; set X-position
 		move.w	#$C0,obY(a0)				; set starting Y-position
-		move.l	#Map_Sonic,obMap(a0)			; set mappings (cross-referenced from main Sonic object)
+		move.l	(v_characterassets+Asset_SonicMaps).w,obMap(a0)	; load character mappings
 		move.w	#ArtTile_Sonic,obGfx(a0)		; set art tile (cross-referenced from main Sonic object)
 		move.b	#sprite_cam_field,obRender(a0)		; set playfield-positioned mode
 		move.b	#2,obPriority(a0)			; set sprite priority (behind other elements)
@@ -170,7 +170,7 @@ CSon_Animate:	; Routine 4
 
 	.continueUsed:
 		addq.b	#2,obRoutine(a0)			; advance to CSon_RunRight
-		move.l	#Map_Sonic,obMap(a0)			; set mappings (cross-referenced from main Sonic object)
+		move.l	(v_characterassets+Asset_SonicMaps).w,obMap(a0)	; load character mappings
 		move.w	#ArtTile_Sonic,obGfx(a0)		; set art tile (cross-referenced from main Sonic object)
 		move.b	#id_Float4,obAnim(a0)			; use "getting up" animation (changes to id_Walk on finish)
 		clr.w	obInertia(a0)				; stop ground speed

@@ -1,35 +1,39 @@
-Map_7619: mappingsTable
-	mappingsTableEntry.w	CME_911C0926_0
-	mappingsTableEntry.w	CME_911C0926_1
-	mappingsTableEntry.w	CME_911C0926_2
-	mappingsTableEntry.w	CME_911C0926_3
-	mappingsTableEntry.w	Map_7619_4
+; --------------------------------------------------------------------------------
+; Sprite mappings - output from ClownMapEd - MapMacros format
+; --------------------------------------------------------------------------------
 
-CME_911C0926_0:	spriteHeader
- spritePiece -$18, -$10, 3, 4, 0, 0, 0, 0, 0
- spritePiece 0, -$10, 3, 4, 0, 1, 0, 0, 0
- spritePiece -4, $10, 1, 2, $C, 0, 0, 0, 0
-CME_911C0926_0_End
+.offsets:	mappingsTable
+	mappingsTableEntry.w	.frame0
+	mappingsTableEntry.w	.frame1
+	mappingsTableEntry.w	.frame2
+	mappingsTableEntry.w	.frame3
+	mappingsTableEntry.w	.frame4
 
-CME_911C0926_1:	spriteHeader
- spritePiece -$10, -$10, 4, 4, 0, 0, 0, 0, 0
- spritePiece -4, $10, 1, 2, $10, 0, 0, 0, 0
-CME_911C0926_1_End
+.frame0:	spriteHeader
+	spritePiece -24, -16, 3, 4, 0, 0, 0, 0, 0
+	spritePiece 0, -16, 3, 4, 0, 1, 0, 0, 0
+	spritePiece -4, 16, 1, 2, 12, 0, 0, 0, 0
+.frame0_End
 
-CME_911C0926_2:	spriteHeader
- spritePiece -4, -$10, 1, 4, 0, 0, 0, 0, 0
- spritePiece -4, $10, 1, 2, 4, 1, 0, 0, 0
-CME_911C0926_2_End
+.frame1:	spriteHeader
+	spritePiece -16, -16, 4, 4, 0, 0, 0, 0, 0
+	spritePiece -4, 16, 1, 2, 16, 0, 0, 0, 0
+.frame1_End
 
-CME_911C0926_3:	spriteHeader
- spritePiece -$10, -$10, 4, 4, 0, 1, 0, 0, 0
- spritePiece -4, $10, 1, 2, $10, 1, 0, 0, 0
-CME_911C0926_3_End
+.frame2:	spriteHeader
+	spritePiece -4, -16, 1, 4, 0, 0, 0, 0, 0
+	spritePiece -4, 16, 1, 2, 4, 1, 0, 0, 0
+.frame2_End
 
-Map_7619_4:	spriteHeader
- spritePiece -$18, -$10, 3, 4, 0, 0, 0, 0, 0
- spritePiece 0, -$10, 3, 4, $C, 0, 0, 0, 0
- spritePiece -4, $10, 1, 2, $18, 0, 0, 0, 0
-Map_7619_4_End
+.frame3:	spriteHeader
+	spritePiece -16, -16, 4, 4, 0, 1, 0, 0, 0
+	spritePiece -4, 16, 1, 2, 16, 1, 0, 0, 0
+.frame3_End
+
+.frame4:	spriteHeader
+	spritePiece -24, -16, 3, 4, 0, 0, 0, 0, 0
+	spritePiece 0, -16, 3, 4, 12, 0, 0, 0, 0
+	spritePiece -4, 16, 1, 2, 24, 0, 0, 0, 0
+.frame4_End
 
 	even

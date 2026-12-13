@@ -2,7 +2,6 @@
 ; Sonic frame IDs
 ; ---------------------------------------------------------------------------
 
-; Sonic frame IDs
 fr_Null:	equ 0
 fr_Stand:	equ 1
 fr_Wait1:	equ 2
@@ -57,7 +56,7 @@ fr_Run41:	equ $32
 fr_Run42:	equ $33
 fr_Run43:	equ $34
 fr_Run44:	equ $35
-fr_Roll1:	equ $96
+fr_Roll1:	equ $36
 fr_Roll2:	equ $37
 fr_Roll3:	equ $38
 fr_Roll4:	equ $39
@@ -99,9 +98,48 @@ fr_Float6:	equ $5C
 fr_Injury:	equ $5D
 fr_GetAir:	equ $5E
 fr_Slide:	equ $5F ; formerly mamed fr_WaterSlide (was too long...)
+fr_SpringTwirl1:    equ $60
+fr_SpringTwirl2:    equ $61
+fr_SpringTwirl3:    equ $62
+fr_SpringTwirl4:    equ $63
+fr_SpringTwirl5:    equ $64
+fr_LookUpTransition:	equ $65
+fr_DuckTransition:	equ $66
+fr_SpinDash1:	equ fr_DuckTransition+1
+fr_SpinDash2:	equ fr_SpinDash1+1
+fr_SpinDash3:	equ fr_SpinDash2+1
+fr_SpinDash4:	equ fr_SpinDash3+1
+fr_SpinDash5:	equ fr_SpinDash4+1
+fr_SpinDash6:	equ fr_SpinDash5+1
+fr_Figure8_11:	equ fr_SpinDash6+1
+fr_Figure8_12:	equ fr_Figure8_11+1
+fr_Figure8_13:	equ fr_Figure8_12+1
+fr_Figure8_14:	equ fr_Figure8_13+1
+fr_Figure8_21:	equ fr_Figure8_14+1
+fr_Figure8_22:	equ fr_Figure8_21+1
+fr_Figure8_23:	equ fr_Figure8_22+1
+fr_Figure8_24:	equ fr_Figure8_23+1
+fr_Figure8_31:	equ fr_Figure8_24+1
+fr_Figure8_32:	equ fr_Figure8_31+1
+fr_Figure8_33:	equ fr_Figure8_32+1
+fr_Figure8_34:	equ fr_Figure8_33+1
+fr_Figure8_41:	equ fr_Figure8_34+1
+fr_Figure8_42:	equ fr_Figure8_41+1
+fr_Figure8_43:	equ fr_Figure8_42+1
+fr_Figure8_44:	equ fr_Figure8_43+1
+fr_Fall1:       equ fr_SuperBalance6+1
+fr_Fall2:       equ fr_Fall1+1
+fr_Victory1:	equ fr_Fall2+1
+fr_Victory2:	equ fr_Victory1+1
+fr_Wait4:	equ fr_Victory2+1
+fr_Wait5:	equ fr_Wait4+1
+fr_Wait6:	equ fr_Wait5+1
+fr_Victory3:	equ fr_Wait6+1
+fr_Victory4:	equ fr_Victory3+1
+fr_Victory5:	equ fr_Victory4+1
 
 ; Super Sonic frame IDs
-fr_Transform1:		equ fr_Slide+1
+fr_Transform1:		equ fr_Figure8_44+1
 fr_Transform2:		equ fr_Transform1+1
 fr_Transform3:		equ fr_Transform2+1
 fr_Transform4:		equ fr_Transform3+1
@@ -129,45 +167,6 @@ fr_SuperBalance4:	equ fr_SuperBalance3+1
 fr_SuperBalance5:	equ fr_SuperBalance4+1
 fr_SuperBalance6:	equ fr_SuperBalance5+1
 
-; Misc. Sprites
-fr_SpinDash1:	equ fr_SuperBalance6+1
-fr_SpinDash2:	equ fr_SpinDash1+1
-fr_SpinDash3:	equ fr_SpinDash2+1
-fr_SpinDash4:	equ fr_SpinDash3+1
-fr_SpinDash5:	equ fr_SpinDash4+1
-fr_SpinDash6:	equ fr_SpinDash5+1
-fr_Victory1:	equ fr_SpinDash6+1
-fr_Victory2:	equ fr_Victory1+1
-fr_Figure8_11:	equ fr_Victory2+1
-fr_Figure8_12:	equ fr_Figure8_11+1
-fr_Figure8_13:	equ fr_Figure8_12+1
-fr_Figure8_14:	equ fr_Figure8_13+1
-fr_Figure8_21:	equ fr_Figure8_14+1
-fr_Figure8_22:	equ fr_Figure8_21+1
-fr_Figure8_23:	equ fr_Figure8_22+1
-fr_Figure8_24:	equ fr_Figure8_23+1
-fr_Figure8_31:	equ fr_Figure8_24+1
-fr_Figure8_32:	equ fr_Figure8_31+1
-fr_Figure8_33:	equ fr_Figure8_32+1
-fr_Figure8_34:	equ fr_Figure8_33+1
-fr_Figure8_41:	equ fr_Figure8_34+1
-fr_Figure8_42:	equ fr_Figure8_41+1
-fr_Figure8_43:	equ fr_Figure8_42+1
-fr_Figure8_44:	equ fr_Figure8_43+1
-fr_Fall1:       equ	fr_Figure8_44+3
-fr_Fall2:       equ fr_Fall1+1
-fr_Blink:       equ fr_Fall2+1
-fr_Dropdash1:	equ	fr_Blink+1
-fr_Dropdash2:	equ	fr_Dropdash1+1
-fr_Dropdash3:	equ	fr_Dropdash2+1
-fr_Dropdash4:	equ	fr_Dropdash3+1
-fr_Dropdash5:	equ	fr_Dropdash4+1
-fr_Dropdash6:	equ	fr_Dropdash5+1
-fr_Dropdash7:	equ	fr_Dropdash6+1
-fr_Dropdash8:	equ	fr_Dropdash7+1
-fr_DuckTransition:	equ	fr_Dropdash8+1
-fr_LookUpTransition:	equ	fr_DuckTransition+1
-
 ; ---------------------------------------------------------------------------
 ; Animation script - Sonic
 ; ---------------------------------------------------------------------------
@@ -187,8 +186,7 @@ id_Roll:	sonani	SonAni_Roll	; $02
 id_Roll2:	sonani	SonAni_Roll2	; $03
 id_Push:	sonani	SonAni_Push	; $04
 id_Wait:	sonani	SonAni_Wait	; $05
-id_BalanceBack:	sonani	SonAni_BalanceBack	; $06
-id_BalanceForward:	sonani	SonAni_BalanceForward	; $06
+id_Balance:	sonani	SonAni_Balance	; $06
 id_LookUp:	sonani	SonAni_LookUp	; $07
 id_Duck:	sonani	SonAni_Duck	; $08
 id_Warp1:	sonani	SonAni_Warp1	; $09
@@ -214,45 +212,46 @@ id_Null:	sonani	SonAni_Null	; $1C
 id_Float3:	sonani	SonAni_Float3	; $1D
 id_Float4:	sonani	SonAni_Float4	; $1E
 id_SpinDash:	sonani	SonAni_SpinDash	; $1F
-id_Victory:	sonani	SonAni_Victory	; $20
-id_Figure8:	sonani	SonAni_Figure8	; $21
-id_Fall:        sonani  SonAni_Fall	; $22
+id_Figure8:	sonani	SonAni_Figure8	; $20
+id_Transform:	sonani	SonAni_Transform	; $21
+id_Fall:	sonani  SonAni_Fall
+id_Victory:	sonani	SonAni_Victory
 
 ; ---------------------------------------------------------------------------
 ; --- Special animations (walk/run/roll/push) ---
 ; Sonic handles animations with a start value of $80 or greater separately.
-; All special animations need to have EXACTLY 8 frames (plus one afEnd),
+; All special animations need to have EXACTLY 6 frames (plus one afEnd),
 ; animations that are too short have extra afEnd to pad to the same length.
 ; This is because the special animation handler switches between these
 ; animations without resetting the animation positon.
 
 SonAni_Walk:	dc.b $FF
-		dc.b 7, 8, 9, $A, $B, $C, 1, 2, 3, 4, 5, 6
+		dc.b fr_Walk13, fr_Walk14, fr_Walk15, fr_Walk16, fr_Walk17, fr_Walk18, fr_Walk11, fr_Walk12
 		dc.b afEnd
 		even
 
 SonAni_Run:	dc.b $FF
-		dc.b $10+$21,  $10+$22,  $10+$23,  $10+$24,  afEnd,     afEnd,  afEnd,     afEnd,  afEnd,     afEnd,  afEnd,     afEnd
+		dc.b fr_Run11,  fr_Run12,  fr_Run13,  fr_Run14,  afEnd,     afEnd,     afEnd, afEnd
 		dc.b afEnd 
 		even
 
 SonAni_Roll:	dc.b $FE
-		dc.b $97,  $F1,  $98,  $F2,  $99,  $F3,  $9A,  $F4,  $96,  afEnd,  afEnd,  afEnd,  afEnd,     afEnd,  afEnd,     afEnd
+		dc.b fr_Roll1,  fr_Roll2,  fr_Roll3,  fr_Roll4,  fr_Roll5,  afEnd,     afEnd, afEnd
 		dc.b afEnd
 		even
 
 SonAni_Roll2:	dc.b $FE
-		dc.b $97,  $F1,  $98,  $F2,  $96,  $99,  $F3,  $9A,  $F4,  $96,  afEnd,  afEnd,  afEnd,     afEnd,  afEnd,     afEnd
+		dc.b fr_Roll1,  fr_Roll2,  fr_Roll5,  fr_Roll3,  fr_Roll4,  fr_Roll5,  afEnd, afEnd
 		dc.b afEnd
 		even
 
 SonAni_Push:	dc.b $FD
-		dc.b $B6,  $B7,  $B8,  $B9,  afEnd,     afEnd,  afEnd,  afEnd,  afEnd,     afEnd,  afEnd,     afEnd
+		dc.b fr_Push1,  fr_Push2,  fr_Push3,  fr_Push4,  afEnd,     afEnd,     afEnd, afEnd
 		dc.b afEnd
 		even
 
 SonAni_Figure8:	dc.b $FF
-		dc.b $DA, $DB, $DC, $DD, afEnd, afEnd, afEnd, afEnd,  afEnd,     afEnd,  afEnd,     afEnd
+		dc.b fr_Figure8_11, fr_Figure8_12, fr_Figure8_13, fr_Figure8_14, afEnd, afEnd
 		dc.b afEnd
 		even
 
@@ -264,33 +263,30 @@ SonAni_Figure8:	dc.b $FF
 ; 	dc.b afBack, 5		; go back specified number of frames
 ; 	dc.b afChange, id_Surf	; switch to a different animation
 
-SonAni_Wait:	dc.b 5
-		dc.b  $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA
-		dc.b  $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA
-		dc.b  $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA, $BA
-		dc.b  $BA, $BA, $BA, $BB, $BC, $BC, $BD, $BD, $BE, $BE, $BD, $BD, $BE, $BE, $BD, $BD
-		dc.b  $BE, $BE, $BD, $BD, $BE, $BE, $BD, $BD, $BE, $BE, $BD, $BD, $BE, $BE, $BD, $BD
-		dc.b  $BE, $BE, $BD, $BD, $BE, $BE, $AD, $AD, $AD, $AD, $AD, $AD, $AE, $AE, $AE, $AE
-		dc.b  $AE, $AE, $AF, $D9, $D9, $D9, $D9, $D9, $D9, $AF, $AF, $FE, $35
+SonAni_Wait:	dc.b 23
+		dc.b fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand
+		dc.b fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand
+		dc.b fr_Wait2, fr_Wait1, fr_Wait1, fr_Wait1, fr_Wait2, fr_Wait3
+		dc.b fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3
+		dc.b fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3
+		dc.b fr_Wait4, fr_Wait4, fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6
+		dc.b fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6
+		dc.b fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6, fr_Wait2, fr_Wait2
+		dc.b afBack, 27
 		even
 
-SonAni_BalanceBack:	dc.b 7
-		dc.b $A4, $A5, $A6, $FF
-		dc.b afEnd
-		even
-
-SonAni_BalanceForward:	dc.b 5
-		dc.b $A1, $A2, $A3, $FF
+SonAni_Balance:	dc.b 31
+		dc.b fr_Balance1, fr_Balance2
 		dc.b afEnd
 		even
 
 SonAni_LookUp:	dc.b 5
-		dc.b $C3, $C4
+		dc.b fr_LookUpTransition, fr_LookUp
 		dc.b afBack, 1
 		even
 
 SonAni_Duck:	dc.b 5
-		dc.b $9B, $9C
+		dc.b fr_DuckTransition, fr_Duck
 		dc.b afBack, 1
 		even
 
@@ -314,30 +310,30 @@ SonAni_Warp4:	dc.b 63
 		dc.b afEnd
 		even
 
-SonAni_Stop:	dc.b 3
-		dc.b $9D, $9E, $9F, $A0, $FD,   0
+SonAni_Stop:	dc.b 7
+		dc.b fr_Stop1, fr_Stop2
 		dc.b afEnd
 		even
 
 SonAni_Float1:	dc.b 7
-		dc.b $C8, $FF
+		dc.b fr_Float1, fr_Float4
 		dc.b afEnd
 		even
 
 SonAni_Float2:	dc.b 7
-		dc.b $C8, $C9, $CA, $CB, $CC, $CD, $CE, $CF, $FF
+		dc.b fr_Float1, fr_Float2, fr_Float5, fr_Float3, fr_Float6
 		dc.b afEnd
 		even
 
 SonAni_Spring:	dc.b 3
-                dc.b $EC, $ED, $EE, $EF, $F0
-		dc.b $EC, $ED, $EE, $EF, $F0
-		dc.b $EC, $ED, $EE, $EF, $F0
-		dc.b afChange, id_Walk
+                dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
+		dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
+		dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
+		dc.b afChange, id_Fall
 		even
 
-SonAni_Hang:	dc.b 1
-		dc.b $AA, $AB, $FF
+SonAni_Hang:	dc.b 4
+		dc.b fr_Hang1, fr_Hang2
 		dc.b afEnd
 		even
 
@@ -358,24 +354,24 @@ SonAni_Surf:	dc.b 63
 		dc.b afEnd
 		even
 
-SonAni_GetAir:	dc.b $B
-		dc.b $AC, $AC,   3,   4, $FD,   0
-		dc.b afChange, id_Walk
+SonAni_GetAir:	dc.b 11
+		dc.b fr_GetAir, fr_GetAir, fr_Walk15, fr_Walk16
+		dc.b afChange, id_Fall
 		even
 
 SonAni_Burnt:	dc.b 32
-		dc.b $A8
+		dc.b fr_Burnt
 		dc.b afEnd
 		even
 
 SonAni_Drown:	dc.b 47
-		dc.b $A9
+		dc.b fr_Drown
 		dc.b afEnd
 		even
 
-SonAni_Death:	dc.b 25
-		dc.b $A7,	$A9
-		dc.b afBack, 1
+SonAni_Death:	dc.b 3
+		dc.b fr_Death
+		dc.b afEnd
 		even
 
 SonAni_Shrink:	dc.b 3
@@ -384,13 +380,13 @@ SonAni_Shrink:	dc.b 3
 		dc.b afBack, 1
 		even
 
-SonAni_Hurt:	dc.b $40
-		dc.b $8D, $FF
+SonAni_Hurt:	dc.b 3
+		dc.b fr_Injury
 		dc.b afEnd
 		even
 
 SonAni_Slide:	dc.b 7
-		dc.b $8C, $8D, $FF
+		dc.b fr_Injury, fr_Slide
 		dc.b afEnd
 		even
 
@@ -400,27 +396,40 @@ SonAni_Null:	dc.b 119
 		even
 
 SonAni_Float3:	dc.b 3
-		dc.b $C8, $CA, $CC, $CD, $CE, $FE,   4
+		dc.b fr_Float1, fr_Float2, fr_Float5, fr_Float3, fr_Float6
 		dc.b afEnd
 		even
 
 SonAni_Float4:	dc.b 3
-		dc.b $C8
+		dc.b fr_Float1
 		dc.b afChange, id_Walk
 		even
 
 SonAni_SpinDash:
 		dc.b 0
-		dc.b $86, $87, $86, $88, $86, $89, $86, $8A, $86, $8B
+		dc.b fr_SpinDash1, fr_SpinDash2, fr_SpinDash1, fr_SpinDash3, fr_SpinDash1
+		dc.b fr_SpinDash4, fr_SpinDash1, fr_SpinDash5, fr_SpinDash1, fr_SpinDash6
 		dc.b afEnd
 		even
 
-SonAni_Victory:	dc.b 7
-		dc.b $B0, $B2, $B2, $B2, $B2, $B2, $B2, $B1, $B2, $B3, $B2, $FE,   4
-		dc.b afEnd
+SonAni_Transform: dc.b   2, fr_Transform1, fr_Transform1, fr_Transform2, fr_Transform2, fr_Transform3, fr_Transform4, fr_Transform5, fr_Transform4, fr_Transform5, fr_Transform4, fr_Transform5, fr_Transform4, fr_Transform5, afChange, id_Walk
 		even
 
 SonAni_Fall:    dc.b 3
-		dc.b $EA, $EB
-		dc.b afEnd
+                dc.b fr_Fall1, fr_Fall2
+                dc.b afEnd
+                even
+
+SonAni_Victory:	dc.b 6
+		dc.b fr_Victory1, fr_Victory2, fr_Victory1, fr_Victory2
+		dc.b fr_Victory1, fr_Victory2, fr_Victory1, fr_Victory2
+		dc.b fr_Victory1, fr_Victory2, fr_Victory1, fr_Victory2
+		dc.b fr_Victory1, fr_Victory2, fr_Victory1, fr_Victory2
+		dc.b fr_Victory5, fr_Victory5 
+		dc.b fr_Victory3, fr_Victory4, fr_Victory3, fr_Victory4
+		dc.b fr_Victory3, fr_Victory4, fr_Victory3, fr_Victory4
+		dc.b fr_Victory3, fr_Victory4, fr_Victory3, fr_Victory4
+		dc.b fr_Victory3, fr_Victory4, fr_Victory3, fr_Victory4
+		dc.b fr_Victory5, fr_Victory5 
+		dc.b afBack, 36
 		even

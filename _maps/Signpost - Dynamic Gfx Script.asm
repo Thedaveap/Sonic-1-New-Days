@@ -1,33 +1,37 @@
-DPLC_198d: mappingsTable
-	mappingsTableEntry.w	CME_CAE9E653_0
-	mappingsTableEntry.w	CME_CAE9E653_1
-	mappingsTableEntry.w	CME_CAE9E653_2
-	mappingsTableEntry.w	CME_CAE9E653_3
-	mappingsTableEntry.w	DPLC_198d_4
+; --------------------------------------------------------------------------------
+; Dynamic Pattern Loading Cues - output from ClownMapEd - MapMacros format
+; --------------------------------------------------------------------------------
 
-CME_CAE9E653_0:	dplcHeader
- dplcEntry $C, 0
- dplcEntry 2, $38
-CME_CAE9E653_0_End
+.offsets:	mappingsTable
+	mappingsTableEntry.w	.frame0
+	mappingsTableEntry.w	.frame1
+	mappingsTableEntry.w	.frame2
+	mappingsTableEntry.w	.frame3
+	mappingsTableEntry.w	.frame4
 
-CME_CAE9E653_1:	dplcHeader
- dplcEntry $10, $C
- dplcEntry 2, $38
-CME_CAE9E653_1_End
+.frame0:	dplcHeader
+	dplcEntry	12, 0
+	dplcEntry	2, 56
+.frame0_End
 
-CME_CAE9E653_2:	dplcHeader
- dplcEntry 4, $1C
- dplcEntry 2, $38
-CME_CAE9E653_2_End
+.frame1:	dplcHeader
+	dplcEntry	16, 12
+	dplcEntry	2, 56
+.frame1_End
 
-CME_CAE9E653_3:	dplcHeader
- dplcEntry $10, $C
- dplcEntry 2, $38
-CME_CAE9E653_3_End
+.frame2:	dplcHeader
+	dplcEntry	4, 28
+	dplcEntry	2, 56
+.frame2_End
 
-DPLC_198d_4:	dplcHeader
- dplcEntry $10, $20
- dplcEntry $A, $30
-DPLC_198d_4_End
+.frame3:	dplcHeader
+	dplcEntry	16, 12
+	dplcEntry	2, 56
+.frame3_End
+
+.frame4:	dplcHeader
+	dplcEntry	16, 32
+	dplcEntry	10, 48
+.frame4_End
 
 	even

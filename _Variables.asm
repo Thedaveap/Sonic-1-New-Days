@@ -3,8 +3,6 @@
 ; RAM Variables
 ; ---------------------------------------------------------------------------
 
-	include "s1.sounddriver.ram.asm"
-
 ; Sign-extends a 32-bit integer to 64-bit
 ; (All RAM addresses are run through this function to allow them to work in both 16-bit and 32-bit addressing modes.)
 ramaddr function x,(-(x&$80000000)<<1)|x
@@ -29,17 +27,18 @@ v_spritequeue:		ds.b	spritelayer_num*spritelayer_size ; sprite display queue, in
 
 Art_Buffer:		ds.b	$1000				; art decompression buffer used for PLCs
 Art_Buffer_End:							; end of decompression buffer
-v_registeredcollision:	ds.b	$80				; collision response queue for ReactToItem
 Object_Respawn_Table: 	ds.b	$300				; S3K Object Manager respawn table ($300 bytes)
 Camera_X_Pos_Last:	ds.w	1				; camera X position from previous frame (2 bytes)
 Camera_Y_Pos_Last:	ds.w	1				; camera Y position from previous frame (2 bytes)
 Camera_X_Coarse_Back:	ds.w	1				; camera X position - $80, rounded down to the nearest multiple of $80 (2 bytes)
 Camera_Y_Coarse_Back:	ds.w	1				; camera Y position - $80, rounded down to the nearest multiple of $80 (2 bytes)
 Object_Manager_size:	equ	*-Object_Respawn_Table
-			ds.b	($800-$80)-Object_Manager_size	; unused RAM (was blocks buffers)
+			ds.b	$800-Object_Manager_size	; unused RAM (was blocks buffers)
+
 VDP_Command_Buffer:	ds.w	7*$12				; stores 18 ($12) VDP commands to issue the next time ProcessDMAQueue is called
 VDP_Command_Buffer_Slot:ds.l	1				; stores the address of the next open slot for a queued VDP command
-			ds.b	$200				; unused ($200 were freed up by the new DMA Queue)
+v_registeredcollision:	ds.b	$80				; collision response queue for ReactToItem
+			ds.b	$180				; unused ($200 were freed up by the new DMA Queue)
 v_tracksonic:		ds.b	$100				; position tracking data for Sonic
 v_hscrolltablebuffer:	ds.b	$380				; scrolling table data
 v_hscrolltablebuffer_end:
@@ -57,7 +56,6 @@ v_ttlsonichide:		equ	v_objspace+object_size*4	; object variable space for hiding
 
 ; Level objects
 v_player:		equ	v_objspace+object_size*0	; object variable space for Sonic ($40 bytes)
-v_hud:			equ	v_objspace+object_size*1	; object variable space for the HUD ($40 bytes)
 
 v_titlecard:		equ	v_objspace+object_size*2	; object variable space for the title card ($100 bytes)
 v_ttlcardname:		equ	v_titlecard+object_size*0	; object variable space for the title card zone name text ($40 bytes)
@@ -78,7 +76,9 @@ v_starsobj4:		equ	v_objspace+object_size*11	; object variable space for the invi
 v_splash:		equ	v_objspace+object_size*12	; object variable space for the water splash ($40 bytes)
 v_sonicbubbles:		equ	v_objspace+object_size*13	; object variable space for the bubbles that come out of Sonic's mouth/drown countdown ($40 bytes)
 v_afterimage:	equ	v_objspace+object_size*14	; object variable space for Sonic's after image effect ($40 bytes)
-v_fireshield:	equ	v_objspace+object_size*15	; object variable space for Sonic's fire shield ($40 bytes)
+v_points:		equ	v_objspace+object_size*16	; object variable space for the points from destroyed badniks etc. ($40 bytes)
+v_watersurface1:	equ	v_objspace+object_size*30	; object variable space for the water surface #1 ($40 bytes)
+v_watersurface2:	equ	v_objspace+object_size*31	; object variable space for the water surface #1 ($40 bytes)
 
 v_endcard:		equ	v_objspace+object_size*23	; object variable space for the level results card ($1C0 bytes)
 v_endcardsonic:		equ	v_endcard+object_size*0		; object variable space for the level results card "SONIC HAS" text ($40 bytes)
@@ -119,10 +119,10 @@ v_tryagain:		equ	v_objspace+object_size*3	; object variable space for the "TRY A
 v_eggmanchaos:		equ	v_objspace+object_size*32	; object variable space for the emeralds juggled by Eggman ($180 bytes)
 
 v_snddriver_ram:	SMPS_RAM				; sound driver state
-			ds.b	$40				; unused
+			ds.b	$600-SMPS_RAM.len		; unused
 
 v_gamemode:		ds.b	1				; game mode (00=Sega; 04=Title; 08=Demo; 0C=Level; 10=SS; 14=Cont; 18=End; 1C=Credit; +8C=PreLevel)
-v_draw_hud:		ds.b	1				; flag to enable/disable drawing the HUD
+			ds.b	1				; unused
 v_jpadhold2:		ds.b	1				; joypad input - held, duplicate
 v_jpadpress2:		ds.b	1				; joypad input - pressed, duplicate
 v_jpadhold1:		ds.b	1				; joypad input - held
@@ -154,7 +154,7 @@ v_pcyc_num:		ds.w	1				; palette cycling - current reference number
 v_pcyc_time:		ds.w	1				; palette cycling - time until the next change
 v_random:		ds.l	1				; pseudo random number buffer
 f_pause:		ds.w	1				; flag set to pause the game
-v_redrawfg:			ds.l	1
+			ds.b	4				; unused
 v_vdp_buffer2:		ds.w	1				; VDP instruction buffer
 			ds.b	2				; unused
 f_hblank_pal:		ds.w	1				; flag set to change palette during HBlank (0000 = no; 0001 = change) (previously called f_hbla_pal)
@@ -198,8 +198,7 @@ v_limittop2:		ds.w	1				; top level boundary
 v_limitbtm2:		ds.w	1				; bottom level boundary
 v_unused11:		ds.w	1				; unused
 v_limitleft3:		ds.w	1				; left level boundary, at the end of an act
-v_shieldtype:		ds.w	1 
-			ds.b	4				; unused
+			ds.b	6				; unused
 v_scrshiftx:		ds.w	1				; x-screen shift (new - last) * $100
 v_scrshifty:		ds.w	1				; y-screen shift (new - last) * $100
 v_lookshift:		ds.w	1				; screen shift when Sonic looks up/down
@@ -208,7 +207,7 @@ v_unused8:		ds.b	1				; unused
 v_dle_routine:		ds.b	1				; dynamic level event - routine counter
 			ds.b	1				; unused
 f_nobgscroll:		ds.b	1				; flag set to cancel background scrolling
-v_waterline:		ds.b	1		; backup of the water line used for HBlank
+			ds.b	1				; unused
 v_unused9:		ds.b	1				; unused
 			ds.b	1				; unused
 v_unused10:		ds.b	1				; unused
@@ -227,9 +226,7 @@ v_bg1_scroll_flags:	ds.w	1				; screen redraw flags for background 1
 v_bg2_scroll_flags:	ds.w	1				; screen redraw flags for background 2
 v_bg3_scroll_flags:	ds.w	1				; screen redraw flags for background 3
 f_bgscrollvert:		ds.b	1				; flag for vertical background scrolling
-v_supersonic_palstate:	ds.b 1	; Super Sonic palette state (0 = off; 1 = fading in; -1 = Super; 2 = fading out)
-v_supersonic_paltimer:	ds.b 1	; Super Sonic palette frame timer
-v_supersonic_palframe:	ds.b 1	; Super Sonic palette cycle frame index
+			ds.b	3				; unused
 v_sonspeedmax:		ds.w	1				; Sonic's maximum speed
 v_sonspeedacc:		ds.w	1				; Sonic's acceleration
 v_sonspeeddec:		ds.w	1				; Sonic's deceleration
@@ -256,12 +253,12 @@ v_palss_index:		ds.w	1				; palette cycling in Special Stage - index into palett
 v_ssbganim:		ds.w	1				; Special Stage background animation
 v_camera_pan:		ds.w	1		; Extended Camera - how far the camera/view is panned to the left or right of Sonic (2 bytes)
 v_obj31ypos:		ds.w	1				; y-position of object 31 (MZ stomper)
-			ds.b	1				; unused
+v_ssangleprev:			ds.b	1				; unused
 v_bossstatus:		ds.b	1				; status of boss and prison capsule (01 = boss defeated; 02 = prison opened)
 v_trackpos:		ds.w	1				; position tracking reference number
 v_trackbyte:		equ	v_trackpos+1			; low byte for position tracking
 f_lockscreen:		ds.b	1				; flag set to lock screen during bosses
-			ds.b	1				; unused
+v_draw_hud:		ds.b	1				; flag to enable/disable drawing the HUD
 v_256loop1:		ds.b	1				; 256x256 level tile which contains a loop (GHZ/SLZ)
 v_256loop2:		ds.b	1				; 256x256 level tile which contains a loop (GHZ/SLZ)
 v_256roll1:		ds.b	1				; 256x256 level tile which contains a roll tunnel (GHZ)
@@ -396,7 +393,7 @@ v_lamp_ypos:		ds.w	1				; y-axis for Sonic to respawn at lamppost
 v_lamp_rings:		ds.w	1				; rings stored at lamppost
 v_lamp_time:		ds.l	1				; time stored at lamppost
 v_lamp_dle:		ds.b	1				; dynamic level event routine counter at lamppost
-			ds.b	1				; unused
+v_supersonic_palstate:	ds.b 1	; Super Sonic palette state (0 = off; 1 = fading in; -1 = Super; 2 = fading out)
 v_lamp_limitbtm:	ds.w	1				; level bottom boundary at lamppost
 v_lamp_scrx:		ds.w	1				; x-axis screen at lamppost
 v_lamp_scry:		ds.w	1				; y-axis screen at lamppost
@@ -410,7 +407,8 @@ v_lamp_wtrpos:		ds.w	1				; water position at lamppost
 v_lamp_wtrrout:		ds.b	1				; water routine at lamppost
 v_lamp_wtrstat:		ds.b	1				; water state at lamppost
 v_lamp_lives:		ds.b	1				; lives counter at lamppost
-			ds.b	2				; unused
+v_supersonic_paltimer:	ds.b 1	; Super Sonic palette frame timer
+v_supersonic_palframe:	ds.b 1	; Super Sonic palette cycle frame index
 v_emeralds:		ds.b	1				; number of chaos emeralds
 v_emldlist:		ds.b	6				; special stage where each emerald was obtained
 v_oscillate:		ds.w	1				; oscillation bitfield
@@ -473,14 +471,15 @@ v_scorecopy:		ds.l	1				; score, duplicate (REV00 only)
 	else
 v_scorelife:		ds.l	1				; points required for an extra life (REV01 only)
 	endif
-			ds.b	$1C				; unused
+v_characterassets:	ds.b	$14		; asset pointer buffer for character
+			ds.b	8		; unused
 f_levselcheat:		ds.b	1				; level select cheat flag
 f_slomocheat:		ds.b	1				; slow motion & frame advance cheat flag
 f_debugcheat:		ds.b	1				; debug mode cheat flag
 f_creditscheat:		ds.b	1				; hidden Japanese credits & 9E/9F sound test shortcuts cheat flag
 v_title_dcount:		ds.w	1				; number of times the d-pad is pressed on title screen
 v_title_ccount:		ds.w	1				; number of times C is pressed on title screen
-			ds.b	2				; unused
+v_shieldtype:		ds.w	1 
 v_unused2:		ds.w	1				; unused
 v_unused3:		ds.b	1				; unused
 v_unused4:		ds.b	1				; unused
@@ -491,7 +490,7 @@ v_demonum:		ds.w	1				; demo level number (not the same as the level number)
 v_creditsnum:		ds.w	1				; credits index number
 			ds.b	2				; unused
 v_megadrive:		ds.b	1				; Mega Drive machine type
-			ds.b	1				; unused
+v_character:		ds.b	1		; flag set if alternate character is active
 f_debugmode:		ds.w	1				; debug mode flag
 v_init:			ds.l	1				; 'init' text string
 

@@ -61,7 +61,7 @@ Sto_Main:	; Routine 0
 ; ===========================================================================
 
 .isSBZ3:	; ancient lift at the start of SBZ3
-		move.w	#ArtTile_Level+$1F0|Tile_Pal3,obGfx(a0)	; set alternate art tile (part of the level graphics)
+		move.w	#ArtTile_LZ_Block_2|Tile_Pal3,obGfx(a0)	; set alternate art tile
 		cmpi.w	#$A80,obX(a0)				; is this the platform before the switch was pressed? (X-coordinate $A80)
 		bne.s	.continueSetup				; if not, branch
 
@@ -109,6 +109,8 @@ Sto_Action:	; Routine 2
 		jsr	Sto_TypeIndex(pc,d1.w)			; execute behavior, then return here
 		move.w	(sp)+,d4				; restore previous X-position as input for SolidObject
 
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is platform on screen?
 		bpl.s	.chkdel					; if not, skip collision detection
 
@@ -131,6 +133,7 @@ Sto_Action:	; Routine 2
 		bne.s	.delete					; if not, branch
 
 		clr.b	(v_obj6B).w				; clear "ancient lift loaded" flag
+
 	.delete:
 		jmp	(DeleteObject).l			; delete object
 
@@ -168,7 +171,7 @@ Sto_SlidingPlatform_Extend:
 
 	.updatePosition:
 		move.w	sto_offset_now(a0),d0			; get current extension length
-		btst	#0,obStatus(a0)				; is platform X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is platform X-flipped?
 		beq.s	.setX					; if not, branch
 		neg.w	d0					; extend platform to the right instead
 		addi.w	#128,d0					; keep in same general X-range (platform width is 128px)
@@ -205,7 +208,7 @@ Sto_SlidingPlatform_Retract:
 
 	.updatePosition:
 		move.w	sto_offset_now(a0),d0			; get current extension length
-		btst	#0,obStatus(a0)				; is platform X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is platform X-flipped?
 		beq.s	.setX					; if not, branch
 		neg.w	d0					; retract platform to the left instead
 		addi.w	#128,d0					; keep in same general X-range (platform width is 128px)
@@ -252,7 +255,7 @@ Sto_Stomper_DownAndRetract:
 
 	.updatePosition:
 		move.w	sto_offset_now(a0),d0			; get current stomp distance
-		btst	#0,obStatus(a0)				; is stomper X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is stomper X-flipped?
 		beq.s	.setY					; if not, branch
 		neg.w	d0					; invert base stomp direction
 		addi.w	#56,d0					; keep in same general Y-range (stomper height is 56px)
@@ -296,7 +299,7 @@ Sto_Stomper_UpAndDown:
 
 	.updatePosition:
 		move.w	sto_offset_now(a0),d0			; get current stomp distance
-		btst	#0,obStatus(a0)				; is stomper X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is stomper X-flipped?
 		beq.s	.setY					; if not, branch
 		neg.w	d0					; invert base stomp direction
 		addi.w	#56,d0					; keep in same general Y-range (stomper height is 56px)

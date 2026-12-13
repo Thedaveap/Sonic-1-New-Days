@@ -128,7 +128,7 @@ Roll_Action_Rolling:
 		bsr.w	Roll_Action_StopAndUnfold		; (only once) make Roller stop and unfold 48px left of Sonic
 		bsr.w	SpeedToPos				; update Roller's position
 
-		jsr	ObjFloorDist				; find Roller's distance to floor
+		bsr.w	ObjFloorDist				; find Roller's distance to floor
 		cmpi.w	#-8,d1					; is there a steep upward slope ahead?
 		blt.s	.ledgeHit				; if yes, branch
 		cmpi.w	#$C,d1					; is there a large drop ahead?

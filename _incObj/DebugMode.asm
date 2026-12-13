@@ -18,7 +18,6 @@ Debug_Index:	dc.w Debug_Init-Debug_Index			; 0 - init
 
 ; Debug_Main:
 Debug_Init:	; Routine 0
-		bset	#1,obStatus(a0)	; force airborne state when entering debug mode
 		addq.b	#2,(v_debuguse).w			; set to Debug_Action
 
 		move.w	(v_limittop2).w,(v_limittopdb).w	; buffer level x-boundary
@@ -35,7 +34,6 @@ Debug_Init:	; Routine 0
 		andi.w	#$7FF,(v_player+obY).w			; wrap Sonic's Y-position
 		andi.w	#$7FF,(v_screenposy).w			; wrap screen Y-position
 		andi.w	#$3FF,(v_bgscreenposy).w		; wrap background Y-position
-		move.w	#$60,(v_lookshift).w
 	.wrapDone:
 
 		move.b	#fr_Null,obFrame(a0)			; set Sonic's frame to null (blank)
@@ -44,8 +42,7 @@ Debug_Init:	; Routine 0
 	if FixBugs
 		; Fix various issues when entering debug mode by resetting
 		; Sonic to his normal state and clearing a handful of flags.
-		bset	#1,obStatus(a0)				; force airborne state to speed up vertical camera
-		move.w	#(320/2),(v_camera_pan).w	; Reset the horizontal camera pan value to half screen width
+		bset	#status_in_air_bit,obStatus(a0)		; force airborne state to speed up vertical camera
 		move.b	#2,obRoutine(a0)			; force to Sonic_Control routine
 		move.w	#$60,(v_lookshift).w			; reset up/down camera shift
 
@@ -62,20 +59,20 @@ Debug_Init:	; Routine 0
 		; Debug Mode makes no attempt to check if Sonic was standing on any
 		; object before entering it, causing behavior such as being stuck to
 		; platforms or warped back down to an object previously stood on.
-		btst	#3,obStatus(a0)				; is Sonic standing on an object?
+		btst	#status_on_object_bit,obStatus(a0)	; is Sonic standing on an object?
 		beq.s	.notOnObject				; if not, branch
-		bclr	#3,obStatus(a0)				; clear Sonic's standing flag
+		bclr	#status_on_object_bit,obStatus(a0)	; clear Sonic's standing flag
 		move.b	standonobject(a0),d0			; get object ID
 		clr.b	standonobject(a0)			; clear object ID
 		lsl.w	#object_size_bits,d0			; multiply by $40 (object_size)
 		addi.l	#v_objspace&$FFFFFF,d0			; add base object RAM location
 		movea.l	d0,a2					; a2 = address of stood-on object
-		bclr	#3,obStatus(a2)				; clear object's standing flag
+		bclr	#status_on_object_bit,obStatus(a2)	; clear object's standing flag
 		clr.b	obSolid(a2)				; clear object's solid state
 	.notOnObject:
 
 		; Exit underwater state if applicable
-		bclr	#6,obStatus(a0)				; clear underwater status
+		bclr	#status_underwater_bit,obStatus(a0)	; clear underwater status
 		beq.s	.notUnderwater				; if Sonic wasn't underwater, branch
 		jsr	(ResumeMusic).l				; resume music after a countdown
 		move.w  #son_maxspeed,(v_sonspeedmax).w		; restore Sonic's speed
@@ -302,8 +299,11 @@ Debug_ChgItem:
 		move.w	obY(a0),obY(a1)				; set new object's Y-position
 		_move.b	obMap(a0),obID(a1)			; create object (ID is stored in list with mappings as map+(object<<24))
 		move.b	obRender(a0),obRender(a1)		; set new object's render flags
+
+	static_assert ((sprite_xflip_bit=0) && (sprite_yflip_bit=1)), ASSERT_CONSTANTS_EQ
+
 		move.b	obRender(a0),obStatus(a1)		; set new object's status flags
-		andi.b	#$7F,obStatus(a1)			; make sure bit 7 in status flag is clear
+		andi.b	#~status_defeated&$FF,obStatus(a1)	; make sure bit 7 in status flag is clear
 
 		moveq	#0,d0					; clear d0
 		move.b	(v_debugitem).w,d0			; get index of currently selected debug item
@@ -326,7 +326,7 @@ Debug_ExitDebugMode:
 		move.b	#1,(f_ringcount).w			; revert Rings HUD
 		move.b	#1,(f_timecount).w			; revert Time HUD
 		move.b	#1,(f_scorecount).w			; revert Score HUD
-		move.l	#Map_Sonic,(v_player+obMap).w		; reset Sonic's mappings
+		move.l	(v_characterassets+Asset_SonicMaps).w,obMap(a0)	; load character mappings
 		move.w	#ArtTile_Sonic,(v_player+obGfx).w	; reset Sonic's art tile
 		move.b	d0,(v_player+obAnim).w			; reset Sonic's animation to walking
 		move.w	d0,obSubpixelX(a0)			; clear Sonic's X subpixel portion
@@ -339,8 +339,6 @@ Debug_ExitDebugMode:
 		bne.s	.return					; if not, branch
 		clr.w	(v_ssangle).w				; make Special Stage "upright"
 		move.w	#ss_rotatespeed,(v_ssrotate).w		; restart maze rotation
-		move.l	#Map_Sonic,(v_player+obMap).w		; reset Sonic's mappings (redundant, already done)
-		move.w	#ArtTile_Sonic,(v_player+obGfx).w	; reset Sonic's art tile (redundant, already done)
 		move.b	#id_Roll,(v_player+obAnim).w		; reset Sonic's animation to rolling
 		bset	#2,(v_player+obStatus).w		; force rolling state
 		bset	#1,(v_player+obStatus).w		; force in-air state
@@ -405,13 +403,14 @@ dbugcommon:	macro
 		dbug	Map_Monitor,	id_Monitor,		5,	7,	ArtTile_Monitor	; Invincibility
 		dbug	Map_Monitor,	id_Monitor,		2,	4,	ArtTile_Monitor	; Extra Life
 		dbug	Map_Monitor,	id_Monitor,		1,	3,	ArtTile_Monitor	; Eggman (Unused)
-		dbug	Map_Monitor,	id_Monitor,		$A,	$C,	ArtTile_Monitor
-		dbug	Map_Monitor,	id_Monitor,		$B,	$D,	ArtTile_Monitor
-		dbug	Map_Monitor,	id_Monitor,		$C,	$E,	ArtTile_Monitor
+		dbug	Map_Monitor,	id_Monitor,		10,	12,	ArtTile_Monitor	; Fire Shield
+		dbug	Map_Monitor,	id_Monitor,		11,	13,	ArtTile_Monitor	; Bubble Shield
+		dbug	Map_Monitor,	id_Monitor,		12,	14,	ArtTile_Monitor	; Lightning Shield
 		dbug	Map_Lamp,	id_Lamppost,		1,	0,	ArtTile_Lamppost
 		dbug	Map_Spike,	id_Spikes,		0,	0,	ArtTile_Spikes
 		dbug	Map_Pri_internal, id_Prison,		1,	0,	ArtTile_Prison_Capsule
-	endm
+		dbug	Map_Spring,	id_Springs,		0,	0,	ArtTile_Spring_Horizontal
+		endm
 
 ; ---------------------------------------------------------------------------
 
@@ -424,10 +423,11 @@ dbugcommon:	macro
 		dbug	Map_Plat_GHZ,	id_BasicPlatform,	0,	0,	ArtTile_Level|Tile_Pal3
 		dbug	Map_PRock,	id_PurpleRock,		0,	0,	ArtTile_GHZ_Purple_Rock|Tile_Pal4
 		dbug	Map_Moto,	id_MotoBug,		0,	0,	ArtTile_Moto_Bug
-		dbug	Map_Spring,	id_Springs,		0,	0,	ArtTile_Spring_Horizontal
 		dbug	Map_Newt,	id_Newtron,		0,	0,	ArtTile_Newtron|Tile_Pal2
 		dbug	Map_Edge,	id_EdgeWalls,		0,	0,	ArtTile_GHZ_Edge_Wall|Tile_Pal3
-		dbug	Map_GBall,	id_Obj19,		0,	0,	ArtTile_GHZ_Giant_Ball|Tile_Pal3
+	if UnusedOptimization=0
+		dbug	Map_GBall,	id_RollingBall,		0,	0,	ArtTile_GHZ_Giant_Ball|Tile_Pal3
+	endif
 		dbug	Map_GRing,	id_GiantRing,		0,	0,	ArtTile_Giant_Ring|Tile_Pal2
 		dbug	Map_Bonus,	id_HiddenBonus,		1,	1,	ArtTile_Hidden_Points|Tile_Prio
 .GHZ_end:
@@ -437,7 +437,6 @@ dbugcommon:	macro
 .LZ:		dbugheader
 		;	mappings	object			subtype	frame	VRAM setting
 		dbugcommon
-		dbug	Map_Spring,	id_Springs,		0,	0,	ArtTile_Spring_Horizontal
 		dbug	Map_Jaws,	id_Jaws,		8,	0,	ArtTile_Jaws|Tile_Pal2
 		dbug	Map_Burro,	id_Burrobot,		0,	2,	ArtTile_Burrobot|Tile_Prio
 		dbug	Map_Harp,	id_Harpoon,		0,	0,	ArtTile_LZ_Harpoon
@@ -504,7 +503,6 @@ dbugcommon:	macro
 		dbug	Map_Stair,	id_Staircase,		0,	0,	ArtTile_Level|Tile_Pal3
 		dbug	Map_Fan,	id_Fan,			0,	0,	ArtTile_SLZ_Fan|Tile_Pal3
 		dbug	Map_Seesaw,	id_Seesaw,		0,	0,	ArtTile_SLZ_Seesaw
-		dbug	Map_Spring,	id_Springs,		0,	0,	ArtTile_Spring_Horizontal
 		dbug	Map_Fire,	id_LavaMaker,		0,	0,	ArtTile_SLZ_Fireball
 		dbug	Map_Scen,	id_Scenery,		0,	0,	ArtTile_SLZ_Fireball_Launcher|Tile_Pal3
 		dbug	Map_Bomb,	id_Bomb,		0,	0,	ArtTile_Bomb
@@ -516,7 +514,6 @@ dbugcommon:	macro
 .SYZ:		dbugheader
 		;	mappings	object			subtype	frame	VRAM setting
 		dbugcommon
-		dbug	Map_Spring,	id_Springs,		0,	0,	ArtTile_Spring_Horizontal
 		dbug	Map_Roll,	id_Roller,		0,	0,	ArtTile_Roller
 		dbug	Map_Light,	id_SpinningLight,	0,	0,	ArtTile_Level
 		dbug	Map_Bump,	id_Bumper,		0,	0,	ArtTile_SYZ_Bumper
@@ -566,6 +563,7 @@ dbugcommon:	macro
 ; This list is used by both the Ending Sequence and the Special Stages
 .EndingSS:	dbugheader
 		;	mappings	object			subtype	frame	VRAM setting
+		dbugcommon
 	if Revision=0
 		dbug 	Map_Ring,	id_Rings,		0,	0,	ArtTile_Ring|Tile_Pal2
 		dbug	Map_Bump,	id_Bumper,		0,	0,	ArtTile_SYZ_Bumper

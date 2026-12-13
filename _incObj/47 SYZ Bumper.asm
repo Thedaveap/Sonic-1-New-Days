@@ -42,28 +42,25 @@ Bump_Hit:	; Routine 2
 		asr.l	#8,d0					; shift result down a byte
 		move.w	d0,obVelY(a1)				; bounce Sonic away vertically
 
-		bset	#1,obStatus(a1)				; set Sonic to airborne
-		bclr	#5,obStatus(a1)				; clear pushing flag
+		bset	#status_in_air_bit,obStatus(a1)		; set Sonic to airborne
+		bclr	#status_pushing_bit,obStatus(a1)	; clear pushing flag
 		clr.b	jumping(a1)				; clear jumping flag
 
 		move.b	#1,obAnim(a0)				; use bumper "hit" animation
 		move.w	#sfx_Bumper,d0				; set bumper sound
 		jsr	(QueueSound2).l				; play it
 
-		lea	(v_objstate).w,a2			; load respawn table
-		moveq	#0,d0					; clear d0 for word-addressing
-		move.b	obRespawnNo(a0),d0			; get bumper's respawn table index
-		beq.s	.addscore				; if it doesn't have one, branch
-		cmpi.b	#10+$80,2(a2,d0.w)			; has bumper been hit 10 times? ($80 is bit 7, i.e. respawn block flag)
+		respawn_entry	.addscore
+		cmpi.b	#10+$80,(a2)				; has bumper been hit 10 times? ($80 is bit 7, i.e. respawn block flag)
 		bhs.s	Bump_Display				; if yes, award no more points
-		addq.b	#1,2(a2,d0.w)				; remember one more bumper hit in respawn data
+		addq.b	#1,(a2)					; remember one more bumper hit in respawn data
 	.addscore:
 		moveq	#1,d0					; set to add 10 points
 		jsr	(AddPoints).l				; add to score
 
-		bsr.w	FindFreeObj				; find a free object slot
-		bne.s	Bump_Display				; if object RAM is full, branch
-		_move.b	#id_Points,obID(a1)			; load floating points object
+		lea	(v_points).w,a1				; set target to reserved object slot for points
+		move.b	#id_Points,obID(a1)			; load points object
+		clr.b	obRoutine(a1)				; make sure point objects initializes
 		move.w	obX(a0),obX(a1)				; set to use bumper's X-position
 		move.w	obY(a0),obY(a1)				; set to use bumper's Y-position
 		move.b	#4,obFrame(a1)				; set to use "10" frame
@@ -77,11 +74,8 @@ Bump_Display:
 ; ===========================================================================
 
 .delete:
-		lea	(v_objstate).w,a2			; load respawn table
-		moveq	#0,d0					; clear d0 for word-addressing
-		move.b	obRespawnNo(a0),d0			; get bumper's respawn table index
-		beq.s	.norespawnentry				; if it doesn't have one, branch
-		bclr	#7,2(a2,d0.w)				; clear respawn block flag so object can spawn again
+		respawn_entry.s	.norespawnentry
+		bclr	#7,(a2)
 
 	.norespawnentry:
 		bra.w	DeleteObject				; display bumper sprite

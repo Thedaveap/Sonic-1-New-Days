@@ -12,7 +12,7 @@ namespace S1ObjectDefinitions.GHZ
 
 		public override void Init(ObjectData data)
 		{
-			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/GHZ Bridge.kospm", CompressionType.KosinskiPlusM);
+			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/GHZ Bridge.kospm", CompressionType.kospmesis);
 			img = ObjectHelper.MapASMToBmp(artfile, "../../_maps/Bridge.asm", 0, 2);
 		}
 

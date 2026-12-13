@@ -18,4 +18,3 @@ RememberState:
 	.delete:
 		bra.w	DeleteObject				; delete the object
 ; End of function RememberState
-

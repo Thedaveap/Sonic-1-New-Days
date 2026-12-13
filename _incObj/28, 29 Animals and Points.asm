@@ -148,7 +148,7 @@ Anml_Main:	; Routine 0
 Anml_FromEnemy:
 		addq.b	#2,obRoutine(a0)			; advance to Anml_ChkFloor
 
-		jsr	RandomNumber				; get random number to select animal to spawn
+		bsr.w	RandomNumber				; get random number to select animal to spawn
 		andi.w	#1,d0					; limit to two choices
 		moveq	#0,d1					; clear d1
 		move.b	(v_zone).w,d1				; get current zone ID
@@ -180,9 +180,9 @@ Anml_FromEnemy:
 
 		tst.b	(v_bossstatus).w			; is this animal from a prison capsule?
 		bne.s	.fromPrison				; if yes, don't load points object
-		bsr.w	FindFreeObj				; find a free object slot
-		bne.s	.display				; if object RAM is full, branch
-		_move.b	#id_Points,obID(a1)			; load points object
+		lea	(v_points).w,a1				; set target to reserved object slot for points
+		move.b	#id_Points,obID(a1)			; load points object
+		clr.b	obRoutine(a1)				; make sure point objects initializes
 		move.w	obX(a0),obX(a1)				; copy X-position
 		move.w	obY(a0),obY(a1)				; copy Y-position
 		move.w	animal_pointsframe(a0),d0		; get carried-over frame ID from gray explosion object
@@ -201,6 +201,9 @@ Anml_FromEnemy:
 
 ; loc_912A:
 Anml_ChkFloor:	; Routine 2
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has animal gone offscreen?
 		bpl.w	DeleteObject				; if yes, delete it
 
@@ -253,6 +256,9 @@ Anml_NormalGravity: ; Routine 4/8/A/C/10
 	.chkDel:
 		tst.b	obSubtype(a0)				; is this an ending sequence animal?
 		bne.s	Anml_End_ChkDel				; if yes, use alternate offscreen handler
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has animal gone offscreen?
 		bpl.w	DeleteObject				; if yes, delete it
 		bra.w	DisplaySprite				; otherwise, display it
@@ -292,6 +298,9 @@ Anml_SlowGravity: ; Routine 6/E
 	.chkDel:
 		tst.b	obSubtype(a0)				; is this an ending sequence animal?
 		bne.s	Anml_End_ChkDel				; if yes, use alternate offscreen handler
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has animal gone offscreen?
 		bpl.w	DeleteObject				; if yes, delete it
 		bra.w	DisplaySprite				; otherwise, display it
@@ -304,6 +313,9 @@ Anml_End_ChkDel:
 		blo.s	.display				; if Sonic is to the right of the animal, branch
 		subi.w	#320+64,d0				; check if Sonic has passed the animal to the left ($180)
 		bpl.s	.display				; if not, branch
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is animal still on screen?
 		bpl.w	DeleteObject				; if not, delete it
 
@@ -317,6 +329,9 @@ Anml_End_ChkDel:
 
 ; loc_9240:
 Anml_FromPrison: ; Routine 12
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has animal gone offscreen?
 		bpl.w	DeleteObject				; if yes, delete it
 		subq.w	#1,animal_prisondelay(a0)		; decrement delay before animal jumps out of capsule
@@ -562,21 +577,6 @@ Poi_Main:	; Routine 0
 		move.l	#Art_Points,d6				; load uncompressed graphics pointer to d6
 		move.w	#ArtTile_Points*tile_size,d4		; load art tile x $20 to d4 to get VRAM offset
 		jsr	(LoadDynPLC).l				; load DPLCs
-
-		; If a points object already existed, hijack it
-		lea	(v_lvlobjspace).w,a1			; set start of level object RAM
-		moveq	#(v_lvlobjend-v_lvlobjspace)/object_size-1,d2 ; go through all level objects
-	.loop:	cmpi.b	#id_Points,(a1)				; is this a points object?
-		bne.s	.next					; if not, branch
-		cmpa.w	a0,a1					; is this THIS object? (the new points)
-		beq.s	.next					; if yes, branch
-		move.w	obX(a0),obX(a1)				; hijack previous points object
-		move.w	obY(a0),obY(a1)				; ''
-		move.b	obFrame(a0),obFrame(a1)			; ''
-		move.w	#-$300,obVelY(a1)			; ''
-		jmp	(DeleteObject).l			; delete new points object
-	.next:	lea	object_size(a1),a1			; go to next object in object RAM
-		dbf	d2,.loop				; loop until object RAM has been iterated
 		addq.b	#2,obRoutine(a0)			; advance to Poi_Slower
 		move.l	#Map_Points,obMap(a0)			; set mappings
 		move.w	#ArtTile_Points|Tile_Pal2,obGfx(a0)	; set art tile and palette

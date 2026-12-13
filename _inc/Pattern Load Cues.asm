@@ -66,7 +66,6 @@ plcid_Ending:		plcptr	PLC_Ending
 plcid_TryAgain:		plcptr	PLC_TryAgain
 plcid_EggmanSBZ2:	plcptr	PLC_EggmanSBZ2
 plcid_FZBoss:		plcptr	PLC_FZBoss
-
 plcid_Sega:		plcptr	PLC_Sega
 plcid_TitleSonicTeam:	plcptr	PLC_TitleSonicTeam
 plcid_TitleForeground:	plcptr	PLC_TitleForeground
@@ -74,23 +73,22 @@ plcid_TitleBackground:	plcptr	PLC_TitleBackground
 plcid_Continue:		plcptr	PLC_Continue
 plcid_Credits:		plcptr	PLC_Credits
 plcid_S2LevSel:		plcptr	PLC_S2LevSel
-plcid_SplashScreen:		plcptr	PLC_SplashScreen
+plcid_HUDSonic:		plcptr	PLC_HUDSonic
 
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - standard block 1
 ; ---------------------------------------------------------------------------
 PLC_Main:	plcheader
 		plcm	KosPM_Hud,	ArtTile_HUD			; HUD
-		plcm	KosPM_Lives,	ArtTile_Lives_Counter		; lives counter
-		plcm	KosPM_Sparkles,	ArtTile_Sparkles		; ring sparkles
+		plcm	KosPM_Sparkles, ArtTile_Sparkles    ; ring sparkles
 PLC_Main_end:
 
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - standard block 2
 ; ---------------------------------------------------------------------------
 PLC_Main2:	plcheader
-		plcm	KosPM_Monitors,	ArtTile_Monitor			; monitors
 		plcm	KosPM_Lamp,	ArtTile_Lamppost		; lamppost
+		plcm	KosPM_Monitors,	ArtTile_Monitor			; monitors
 PLC_Main2_end:
 
 ; ---------------------------------------------------------------------------
@@ -111,6 +109,7 @@ PLC_GameOver_end:
 ; Pattern load cues - Green Hill
 ; ---------------------------------------------------------------------------
 PLC_GHZ:	plcheader
+		plcm	KosPM_GHZ,       ArtTile_Level                  ; GHZ patterns
 		plcm	KosPM_Stalk,	ArtTile_GHZ_Flower_Stalk	; flower stalk
 		plcm	KosPM_PplRock,	ArtTile_GHZ_Purple_Rock		; purple rock
 		plcm	KosPM_Crabmeat,	ArtTile_Crabmeat		; crabmeat enemy
@@ -136,9 +135,11 @@ PLC_GHZ2_end:
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------
 PLC_LZ:		plcheader
+		plcm	KosPM_LZ,		ArtTile_Level			; LZ main patterns
 		plcm	KosPM_LzBlock1,	ArtTile_LZ_Block_1		; block
 		plcm	KosPM_LzBlock2,	ArtTile_LZ_Block_2		; blocks
 		plcm	KosPM_Splash,	ArtTile_LZ_Splash		; waterfalls and splash
+		plcm	KosPM_Water,	ArtTile_LZ_Water_Surface	; water surface
 		plcm	KosPM_LzSpikeBall, ArtTile_LZ_Spikeball_Chain	; spiked ball
 		plcm	KosPM_FlapDoor,	ArtTile_LZ_Flapping_Door	; flapping door
 		plcm	KosPM_Bubbles,	ArtTile_LZ_Bubbles		; bubbles and numbers
@@ -153,7 +154,7 @@ PLC_LZ2:	plcheader
 		plcm	KosPM_LzDoor2,	ArtTile_LZ_Blocks		; large horizontal door
 		plcm	KosPM_LzWheel,	ArtTile_LZ_Conveyor_Belt	; wheel
 		plcm	KosPM_Gargoyle,	ArtTile_LZ_Gargoyle		; gargoyle head
-	if Revision=0
+	if (Revision=0)&(UnusedOptimization=0)
 		plcm	KosPM_LzSonic,	ArtTile_LZ_UnusedFace		; unused face of Sonic holding his breath
 	endif
 		plcm	KosPM_LzPlatfm,	ArtTile_LZ_Rising_Platform	; rising platform
@@ -170,13 +171,16 @@ PLC_LZ2_end:
 ; Pattern load cues - Marble
 ; ---------------------------------------------------------------------------
 PLC_MZ:		plcheader
+		plcm	KosPM_MZ,	ArtTile_Level				; MZ main patterns
 		plcm	KosPM_MzMetal,	ArtTile_MZ_Spike_Stomper	; metal blocks
 		plcm	KosPM_MzFire,	ArtTile_MZ_Fireball		; fireballs
 		plcm	KosPM_Swing,	ArtTile_GHZ_MZ_Swing		; swinging platform
 		plcm	KosPM_MzGlass,	ArtTile_MZ_Glass_Pillar		; green glassy block
 		plcm	KosPM_Lava,	ArtTile_MZ_Lava			; lava
 		plcm	KosPM_Buzz,	ArtTile_Buzz_Bomber		; buzz bomber enemy
+	if UnusedOptimization=0
 		plcm	KosPM_Yadrin,	ArtTile_Yadrin			; yadrin enemy
+	endif
 		plcm	KosPM_Basaran,	ArtTile_Basaran			; basaran enemy
 		plcm	KosPM_Cater,	ArtTile_MZ_SYZ_Caterkiller	; caterkiller enemy
 PLC_MZ_end:
@@ -193,6 +197,7 @@ PLC_MZ2_end:
 ; Pattern load cues - Star Light
 ; ---------------------------------------------------------------------------
 PLC_SLZ:	plcheader
+		plcm	KosPM_SLZ,	ArtTile_Level			; SLZ main patterns
 		plcm	KosPM_Bomb,	ArtTile_Bomb			; bomb enemy
 		plcm	KosPM_Orbinaut,	ArtTile_SLZ_Orbinaut		; orbinaut enemy
 		plcm	KosPM_MzFire,	ArtTile_SLZ_Fireball		; fireballs
@@ -216,6 +221,7 @@ PLC_SLZ2_end:
 ; Pattern load cues - Spring Yard
 ; ---------------------------------------------------------------------------
 PLC_SYZ:	plcheader
+		plcm	KosPM_SYZ,	ArtTile_Level			; SYZ main patterns
 		plcm	KosPM_Crabmeat,	ArtTile_Crabmeat		; crabmeat enemy
 		plcm	KosPM_Buzz,	ArtTile_Buzz_Bomber		; buzz bomber enemy
 		plcm	KosPM_Yadrin,	ArtTile_Yadrin			; yadrin enemy
@@ -226,7 +232,7 @@ PLC_SYZ2:	plcheader
 		plcm	KosPM_Bumper,	ArtTile_SYZ_Bumper		; bumper
 		plcm	KosPM_SyzSpike1,	ArtTile_SYZ_Big_Spikeball	; large spikeball
 		plcm	KosPM_SyzSpike2,	ArtTile_SYZ_Spikeball_Chain	; small spikeball
-	if FixBugs=0
+	if (FixBugs=0)&(UnusedOptimization=0)
 		; Despite being unused, this corrupts the Roller's graphics
 		plcm	KosPM_Cater,	ArtTile_MZ_SYZ_Caterkiller	; caterkiller enemy
 	endif
@@ -240,6 +246,7 @@ PLC_SYZ2_end:
 ; Pattern load cues - Scrap Brain
 ; ---------------------------------------------------------------------------
 PLC_SBZ:	plcheader
+		plcm	KosPM_SBZ,	ArtTile_Level			; SBZ main patterns
 		plcm	KosPM_Stomper,	ArtTile_SBZ_Moving_Block_Short	; moving platform and stomper
 		plcm	KosPM_SbzDoor1,	ArtTile_SBZ_Door		; door
 		plcm	KosPM_Girder,	ArtTile_SBZ_Girder		; girder
@@ -300,7 +307,7 @@ PLC_Signpost_end:
 ; Pattern load cues - beta special stage warp effect
 ; ---------------------------------------------------------------------------
 PLC_Warp:
-	if Revision=0
+	if (Revision=0)&(UnusedOptimization=0)
 PLC_WarpRev0:	plcheader
 		plcm	KosPM_Warp,	ArtTile_Warp
 PLC_WarpRev0_end:
@@ -312,7 +319,6 @@ PLC_WarpRev0_end:
 PLC_SpecialStage:	plcheader
 		plcm	KosPM_SSBgCloud,	ArtTile_SS_Background_Clouds	; bubble and cloud background
 		plcm	KosPM_SSBgFish,	ArtTile_SS_Background_Fish	; bird and fish background
-		plcm	KosPM_SSWalls,	ArtTile_SS_Wall			; walls
 		plcm	KosPM_Bumper,	ArtTile_SS_Bumper		; bumper
 		plcm	KosPM_SSGOAL,	ArtTile_SS_Goal			; GOAL block
 		plcm	KosPM_SSUpDown,	ArtTile_SS_Up_Down		; UP and DOWN blocks
@@ -394,11 +400,12 @@ PLC_SSResult_end:
 ; Pattern load cues - ending sequence
 ; ---------------------------------------------------------------------------
 PLC_Ending:	plcheader
+		plcm	KosPM_GHZ,       ArtTile_Level                  ; GHZ patterns
 		plcm	KosPM_Stalk,	ArtTile_GHZ_Flower_Stalk	; flower stalk
 		plcm	KosPM_EndFlower,	ArtTile_Ending_Flowers		; flowers
 		plcm	KosPM_EndEm,	ArtTile_Ending_Emeralds		; emeralds
 		plcm	KosPM_EndSonic,	ArtTile_Ending_Sonic		; Sonic
-	if Revision=0
+	if (Revision=0)&(UnusedOptimization=0)
 		plcm	KosPM_EndEggman,	ArtTile_Ending_Eggman		; Eggman's death (unused)
 	endif
 		plcm	KosPM_Rabbit,	ArtTile_Ending_Rabbit		; rabbit
@@ -483,20 +490,20 @@ PLC_Continue_end:
 ; Pattern load cues - Credits screen
 ; ---------------------------------------------------------------------------
 PLC_Credits:	plcheader
-		plcm	KosPM_CreditText,	ArtTile_Credits_Font
+		plcm	KosPM_NewCredits,	ArtTile_Credits_Font
 PLC_Credits_end:
 
 ; ---------------------------------------------------------------------------
-; Pattern load cues - Credits screen
+; Pattern load cues - Sonic 2 level select
 ; ---------------------------------------------------------------------------
 PLC_S2LevSel:	plcheader
-		plcm	KosPM_MenuFont,	ArtTile_MenuFont
 		plcm	KosPM_LevelSelectIcons,	ArtTile_LevelSelectIcons
+		plcm	KosPM_MenuFont,	ArtTile_MenuFont
 PLC_S2LevSel_end:
 
 ; ---------------------------------------------------------------------------
-; Pattern load cues - Sega screen
+; Pattern load cues - HUD lives icon for Sonic
 ; ---------------------------------------------------------------------------
-PLC_SplashScreen:	plcheader
-		plcm	KosPM_MySplash,	$0000
-PLC_SplashScreen_end:
+PLC_HUDSonic:	plcheader
+		plcm	KosPM_Lives,	ArtTile_Lives_Counter		; lives counter
+PLC_HUDSonic_end:

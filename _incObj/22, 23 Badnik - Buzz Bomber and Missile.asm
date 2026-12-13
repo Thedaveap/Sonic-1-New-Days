@@ -52,7 +52,7 @@ Buzz_Action_Wait:
 		move.w	#128-1,buzz_timedelay(a0)		; set flight time to just over 2 seconds
 		move.w	#$400,obVelX(a0)			; move Buzz Bomber to the right
 		move.b	#1,obAnim(a0)				; use "flying" animation
-		btst	#0,obStatus(a0)				; is Buzz Bomber facing left?
+		btst	#status_xflip_bit,obStatus(a0)		; is Buzz Bomber facing left?
 		bne.s	.return					; if not, branch
 		neg.w	obVelX(a0)				; move Buzz Bomber to the left instead
 
@@ -76,7 +76,7 @@ Buzz_Action_Fire:
 		; This horizontal offset is misaligned with the Buzz Bomber's sprites.
 		move.w	#$18,d0					; set horizontal alignment offset
 	endif
-		btst	#0,obStatus(a0)				; is Buzz Bomber facing left?
+		btst	#status_xflip_bit,obStatus(a0)		; is Buzz Bomber facing left?
 		bne.s	.alignX					; if not, branch
 		neg.w	d0					; invert X-alignment offset
 		neg.w	obVelX(a1)				; move missile to the left
@@ -111,6 +111,9 @@ Buzz_Action_Move:
 	.checkDistance:
 		cmpi.w	#96,d0					; is Buzz Bomber within 96 pixels of Sonic?
 		bhs.s	.return					; if not, branch
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is Buzz Bomber on screen?
 		bpl.s	.return					; if not, branch
 
@@ -121,7 +124,7 @@ Buzz_Action_Move:
 
 .changeDirection:
 		move.b	#0,buzz_buzzstate(a0)			; set Buzz Bomber state to "normal" (no firing)
-		bchg	#0,obStatus(a0)				; reverse direction
+		bchg	#status_xflip_bit,obStatus(a0)		; reverse direction
 		move.w	#60-1,buzz_timedelay(a0)		; set delay before starting to move again to 1 second
 
 	.stopMoving:
@@ -169,7 +172,7 @@ Msl_Main:	; Routine 0
 		move.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
 		move.b	#3,obPriority(a0)			; set sprite priority
 		move.b	#16/2,obActWid(a0)			; set sprite display width
-		andi.b	#3,obStatus(a0)				; clear status flags except X/Y-flip flags
+		andi.b	#status_xflip|status_yflip,obStatus(a0)	; clear status flags except X/Y-flip flags
 
 		tst.b	obSubtype(a0)				; was object created by a Newtron?
 		beq.s	Msl_Animate				; if not, branch
@@ -218,12 +221,14 @@ Msl_ChkCancel:
 ; ===========================================================================
 
 Msl_FromBuzz:	; Routine 4
+	if UnusedOptimization=0
 		; This check would change the missile into a small explosion object
 		; (the same one used by the prototype front-facing Ball Hog badniks)
 		; if bit 7 was set in its status flags. However, this flag never gets
 		; set, and even if it was, the small explosion's graphics are broken.
-		btst	#7,obStatus(a0)				; has bit 7 of status flags been set? (impossible condition)
+		btst	#status_defeated_bit,obStatus(a0)	; has bit 7 of status flags been set? (impossible condition)
 		bne.s	.explode				; if yes, dissolve missile
+	endif
 
 		move.b	#col_12x12|col_hurt,obColType(a0)	; set ReactToItem entry to $87 (damaging, 12x12)
 		move.b	#1,obAnim(a0)				; set to ".missile" animation
@@ -249,10 +254,12 @@ Msl_FromBuzz:	; Routine 4
 	endif
 ; ---------------------------------------------------------------------------
 
+	if UnusedOptimization=0
 .explode:	; Unreachable code (see notes above).
 		_move.b	#id_UnusedExplosion,obID(a0)		; change object to a small explosion ($24)
 		move.b	#0,obRoutine(a0)			; reset routine counter
 		bra.w	UnusedExplosion				; jump to unused explosion code
+	endif
 ; ===========================================================================
 
 Msl_Delete:	; Routine 6
@@ -261,6 +268,9 @@ Msl_Delete:	; Routine 6
 ; ===========================================================================
 
 Msl_FromNewt:	; Routine 8
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is missile still on screen?
 		bpl.s	Msl_Delete				; if not, delete it
 		bsr.w	SpeedToPos				; update missile's position

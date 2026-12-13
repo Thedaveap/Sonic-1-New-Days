@@ -1,5 +1,5 @@
 ;  =========================================================================
-; |           Sonic the Hedgehog Disassembly for Sega Mega Drive            |
+; |		   Sonic the Hedgehog Disassembly for Sega Mega Drive			|
 ;  =========================================================================
 ;
 ; Disassembly created by Hivebrain
@@ -15,15 +15,15 @@ Revision = 1
 ; 	| If 0, build the original version of the game, dubbed REV00
 ; 	| If 1, build the later version, dubbed REV01, which includes various bugfixes and enhancements
 ; 	| If 2, build the hacked version from Sonic Mega Collection, dubbed REVXB,
-;	|       which (sloppily) fixes the infamous "spike bug" -- not recommended
+;	|	   which (sloppily) fixes the infamous "spike bug" -- not recommended
 
 FixBugs = 1
 ;	| If 1, enables various bugfixes across the game and sound driver
-;	|       (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
+;	|	   (see also the "_Fixed Binary Files" folder, and FixMusicAndSFXDataBugs)
 
 CheatsEnabled = 1
 ;	| If 1, all in-game cheats (Level Select, Debug Mode, Slow-Motion, Japanese Credits)
-;	|       will be enabled by default, without requiring any title screen button inputs
+;	|	   will be enabled by default, without requiring any title screen button inputs
 
 AllOptimizations = 0
 ;	| If 1, enables all optimizations
@@ -33,6 +33,8 @@ ZeroOffsetOptimization = 0|AllOptimizations
 ;	| If 1, makes a handful of zero-offset instructions smaller
 PaddingOptimization = 0|AllOptimizations
 ;	| If 1, removes about 3 KB of various superfluous padding
+UnusedOptimization = 1|AllOptimizations
+;	| If 1, removes dead code and unused data and optimizes tables with unused entries.
 
 EnableSRAM = 0
 ;	| If 1, enable SRAM support
@@ -50,6 +52,10 @@ ZoneCount = 6
 ; AS-specific macros and assembler settings
 	cpu 68000
 	include "MacroSetup.asm"
+
+; ===========================================================================
+
+	include "sound/Sonic-2-Clone-Driver-v2/Definitions.asm"
 
 ; ===========================================================================
 ; Simplifying macros and functions
@@ -70,14 +76,14 @@ SonicDplcVer = 1
 	include	"_maps/_MapMacros.asm"
 
 ; ===========================================================================
-; start of ROM
-
 ; MD Debugger and Error Handler macros
 	include	"Debugger.asm"
 
 ;__DEBUG__: equ "DEB"
 ; 	| Comment this in to enable extra debugging tools ("KDebug" and "assert").
 ; 	| If commented out, extra tools are disabled to avoid performance penalties.
+
+; start of ROM
 
 StartOfRom:
 	if * <> 0
@@ -170,7 +176,7 @@ Vectors:
 		dc.b "(C)SEGA 1991.APR"				; Copyright holder and release date (generally year)
 	rept 2
 		 ; Name (identical for domestic and overseas version)
-		dc.b "SONIC THE HEDGEHOG REMASTERED                   "
+		dc.b "SONIC THE HEDGEHOG NEW DAYS                     "
 	endr
 
 	if Revision=0
@@ -202,6 +208,9 @@ RomEndLoc:	dc.l EndOfRom-1					; End address of ROM
 	endif
 		dc.b "                                                    " ; Notes (unused, anything can be put in this space, but it has to be 52 bytes)
 		dc.b "JUE             "				; Region (Country code)
+	if * <> $200
+		fatal "Header size was $\{*} but it should be exactly $200"
+	endif
 EndOfHeader:
 
 ; ===========================================================================
@@ -211,6 +220,7 @@ ErrorTrap:
 		nop						; ''
 		bra.s	ErrorTrap				; loop forever
 ; ===========================================================================
+
 ; ---------------------------------------------------------------------------
 ; Entry point for the game on boot or soft-reset
 ; (This section from a standard Mega Drive devkit library)
@@ -457,20 +467,9 @@ id_Special:	gmptr	GM_Special				; Special Stage ($10)
 id_Continue:	gmptr	GM_Continue				; Continue Screen ($14)
 id_Ending:	gmptr	GM_Ending				; End of game sequence ($18)
 id_Credits:	gmptr	GM_Credits				; Credits ($1C)
-id_LevelSelect:	gmptr	GM_LevelSelect	; Level Select ($20)
-id_MySplash:	gmptr	GM_MySplash				; Splash Screen ($20)
+id_LevelSelect:	gmptr	GM_LevelSelect	; Level Select ($20)	<-- add
 
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Subroutine to attempt recovering from an exception if C is pressed.
-; ---------------------------------------------------------------------------
-
-Debugger_RecoverFromException:
-		movea.l	(0).w,sp		; reset Stack Pointer (sp)
-		bsr.w	VDPSetupGame		; restore Sonic 1 VDP settings
-		enable_display			; make sure display is enabled
-		bra.w	MainGameLoop		; return to main game loop and try resuming operation
-; End of function Debugger_RecoverFromException
+		rts						; redundant rts
 
 
 ; ===========================================================================
@@ -545,9 +544,9 @@ VBlank:
 		jsr	VBlank_Index(pc,d0.w)			; jump to VBlank routine and then return here
 
 VBlank_Music:
-		jsr	(UpdateMusic).l				; run sound driver to advance music
 
 VBlank_Exit:
+		SMPS_UpdateSoundDriver
 		addq.l	#1,(v_vblank_count).w			; increment VBlank counter
 		movem.l	(sp)+,d0-a6				; restore all backed-up registers
 		rte						; return from interrupt and resume normal operation
@@ -577,7 +576,7 @@ VBlank_Index:	dc.w VBlank_Lag-VBlank_Index			; $00 - (lag frame)
 ; loc_B88: VBla_00:
 VBlank_Lag:
 		cmpi.b	#$80+id_Level,(v_gamemode).w		; is pre level sequence active?
-		beq.s	.isLevel				; if not, just update sound driver and resume operation
+		beq.s	.isLevel				; if yes, branch
 		cmpi.b	#id_Level,(v_gamemode).w		; is game on a level?
 		bne.w	VBlank_Music				; if not, just update sound driver and resume operation
 
@@ -608,9 +607,7 @@ VBlank_Lag:
 	.waterAbove:
 		writeCRAM	v_palette_water,0		; write water palette buffer to CRAM
 	.waterBelow:
-		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
-		move.w	d0,(a5)			; write to VDP register ($8Axx)
-		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
+		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
 		startZ80					; restart Z80
 
 		bra.w	VBlank_Music				; branch back to update sound driver and resume operation
@@ -691,13 +688,12 @@ VBlank_Levels:
 	.waterAbove:
 		writeCRAM	v_palette_water,0		; write water palette buffer to CRAM
 	.waterBelow:
-		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
-		move.w	d0,(a5)			; write to VDP register ($8Axx)
-		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
+		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
 
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
 		jsr	ProcessDMAQueue(pc)
+
 		startZ80					; restart Z80
 
 		movem.l	(v_screenposx).w,d0-d7			; copy everything from v_screenposx to v_bg3screenposy...
@@ -713,8 +709,7 @@ VBlank_Levels:
 		cmpi.b	#96,(v_hblank_line).w			; is LZ water surface within 96 pixels of the top of the screen?
 		bhs.s	VBlank_UpdateScreen			; if not, do screen updates now
 		move.b	#1,(f_doupdatesinhblank).w		; otherwise, we don't have enough time to do them now before HBlank hits, defer updates to then
-		addq.l	#4,sp					; skip return address (i.e. postpone updating the sound driver as well)
-		bra.w	VBlank_Exit				; go straight back to to the VBlank exit
+		rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -753,6 +748,7 @@ VBlank_SpecialStage:
 
 		bsr.w	PalCycle_SS				; advance special stage palette cycle and animate bird/fish graphics
 
+		jsr	(SS_LoadWalls).l			; update graphics for square blocks in VRAM
 		tst.w	(v_generictimer).w			; is generic timer set?
 		beq.w	.end					; if not, branch
 		subq.w	#1,(v_generictimer).w			; decrement generic timer
@@ -779,13 +775,12 @@ VBlank_Ending:
 	.waterAbove:
 		writeCRAM	v_palette_water,0		; write water palette buffer to CRAM
 	.waterBelow:
-		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
-		move.w	d0,(a5)			; write to VDP register ($8Axx)
-		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
+		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
 
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
 		jsr	ProcessDMAQueue(pc)
+
 		startZ80					; restart Z80
 
 		movem.l	(v_screenposx).w,d0-d7			; copy everything from v_screenposx to v_bg3screenposy...
@@ -818,9 +813,7 @@ VBlank_Unused0E:
 ; loc_F9A: VBla_12:
 VBlank_PaletteFade:
 		bsr.w	VBlank_StandardTransfers		; do standard screen transfers
-		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
-		move.w	d0,(a5)			; write to VDP register ($8Axx)
-		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
+		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
 		rts
 
 ; ===========================================================================
@@ -868,6 +861,7 @@ VBlank_StandardTransfers:
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
 		jsr	ProcessDMAQueue(pc)
+
 		startZ80					; restart Z80
 		rts						; return
 ; End of function VBlank_StandardTransfers
@@ -881,56 +875,25 @@ VBlank_StandardTransfers:
 
 ; PalToCRAM: <-- old misnomer
 HBlank:
+		disable_ints					; disable interrupts (VBlank in this context)
 		tst.w	(f_hblank_pal).w			; is palette set to change?
-		beq.w	.nochg					; if not, branch
+		beq.s	.nochg					; if not, branch
 		move.w	#0,(f_hblank_pal).w			; clear palette change flag
 
-		movem.l	d0-d2/a0-a2,-(sp)			; backup registers
-		stopZ80						; request Z80 stop
-		waitZ80						; wait until it stopped
-
+		movem.l	a0-a1,-(sp)				; backup a0 and a1 registers
 		lea	(vdp_data_port).l,a1			; load VDP data port to a1
-		move.w	#$8A00+223,4(a1)			; reset horizontal interrupt counter
-
-		lea	HBlank_LZWater(pc),a2			; get water transition LUT
-		move.w	#(HBlank_LZWater_End-HBlank_LZWater)/2-1,d1 ; get number of entries in list
-		move.b	(v_waterline).w,d0			; get scanline that was written to
-		subi.b	#200,d0					; is H-int occurring below line 200?
-		bcs.s	.transferColors				; if it is, branch
-		sub.b	d0,d1					; skip relevant number of entries in LUT
-		bcs.s	.skipTransfer				; if everything was skipped, branch
-
-	.transferColors:
-		moveq	#0,d0					; clear d0
-		move.w	(a2)+,d0				; get palette offset from LUT
-		lea	(v_palette_water).w,a0			; get buffered water palette
-		adda.w	d0,a0					; go to specified entry in palette buffer
-		addi.w	#$C000,d0				; prepare CRAM write
-		swap	d0					; move to upper word
-		move.l	d0,4(a1)				; write to CRAM at appropriate address
-
-		swap	d1					; high word of D1 is used for buffering
-		move.l	(a0)+,d2				; buffer colors to registers for faster transfer
-		move.w	(a0)+,d1				; ''
-
-		move.b	#320/2,d0				; trigger transfer once H-Counter has gone offscreen to the right
-	.waitH:	cmp.b	vdp_counter-vdp_data_port+1(a1),d0	; read H-Counter, has it gone offscreen?
-		bhi.s	.waitH					; if not, loop until it has
-
-		move.l	d2,(a1)					; transfer two colors
-		move.w	d1,(a1)					; transfer the third color
-		swap	d1					; use d1 as counter again
-		dbf	d1,.transferColors			; repeat for number of colors
-; ---------------------------------------------------------------------------
-
-.skipTransfer:
-		startZ80					; restart Z80
-		movem.l	(sp)+,d0-d2/a0-a2			; restore registers
+		lea	(v_palette_water).w,a0			; get water palette from RAM
+		move.l	#$C0000000,4(a1)			; set VDP to CRAM write
+		rept (4*$10)/2					; overwrite full palette (4 rows, 2 colors per move)
+			move.l	(a0)+,(a1)			; move water palette to CRAM
+		endr						; repeat at assembly time
+		move.w	#vreg_hintrate|223,4(a1)			; reset horizontal interrupt counter
+		movem.l	(sp)+,a0-a1				; restore a0 and a1
 
 		tst.b	(f_doupdatesinhblank).w			; was frame update delayed by water surface being near the top of the screen?
 		bne.s	.delayed_transfer			; if yes, resume transfer now
 
-	.nochg:
+.nochg:
 		rte						; return from horizontal interrupt and resume normal operation
 ; ===========================================================================
 
@@ -939,38 +902,10 @@ HBlank:
 		clr.b	(f_doupdatesinhblank).w			; clear delayed updates flag
 		movem.l	d0-a6,-(sp)				; backup all registers except stack pointer (a7)
 		bsr.w	VBlank_UpdateScreen			; do all the screen updates that were skipped during VBlank now
-		jsr	(UpdateMusic).l				; update the sound driver
 		movem.l	(sp)+,d0-a6				; restore registers
 		rte						; return from horizontal interrupt and resume normal operation
 ; End of function HBlank
 
-; ===========================================================================
-
-HBlank_LZWater:
-		dc.w $62	; line 4, color 1-2-3
-		dc.w $68	; line 4, color 4-5-6
-		dc.w $7A	; line 4, color D-E-F
-		dc.w $6E	; line 4, color 7-8-9
-		dc.w $74	; line 4, color A-B-C
-
-		dc.w $42	; line 3, color 1-2-3
-		dc.w $48	; line 3, color 4-5-6
-		dc.w $4E	; line 3, color 7-8-9
-		dc.w $54	; line 3, color A-B-C
-		dc.w $5A	; line 3, color D-E-F
-
-		dc.w $02	; line 1, color 1-2-3
-		dc.w $08	; line 1, color 4-5-6
-		dc.w $0E	; line 1, color 7-8-9
-		dc.w $14	; line 1, color A-B-C
-		dc.w $1A	; line 1, color D-E-F
-
-		dc.w $34	; line 2, color A-B-C
-		dc.w $22	; line 2, color 1-2-3
-		dc.w $3A	; line 2, color D-E-F
-		dc.w $2E	; line 2, color 7-8-9
-		dc.w $28	; line 2, color 4-5-6
-HBlank_LZWater_End:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1091,7 +1026,6 @@ VDPSetupArray:
 		dc.w vreg_winypos|0				; window vertical position
 VDPSetupArray_End:
 
-
 ; ===========================================================================
 
 		include	"_inc/DMA-Queue.asm"
@@ -1164,40 +1098,69 @@ ClearScreen:
 		clearRAM v_spritetablebuffer,v_spritetablebuffer_end+4 ; clear sprite table buffer
 		clearRAM v_hscrolltablebuffer,v_hscrolltablebuffer_end_padded+4 ; clear H-Scroll table buffer
 	endif
-		ResetDMAQueue
+
 		clr.b	(v_draw_hud).w				; disable HUD drawing
-		rts						; return
+		; load character asset pointers into RAM
+		lea	CharactersAssets(pc),a1	; load character assets array to a1
+		moveq	#0,d0			; clear d0
+		move.b	(v_character).w,d0	; get current character ID
+		mulu.w	#4*5,d0			; multiply by $14 bytes per entry
+		adda.w	d0,a1			; get character assets for current character
+
+		lea	(v_characterassets).w,a2 ; load character asset pointer RAM buffer to a2
+		move.l	(a1)+,(a2)+		; write uncompressed art pointer
+		move.l	(a1)+,(a2)+		; write mappings pointer
+		move.l	(a1)+,(a2)+		; write DPLCs pointer
+		move.l	(a1)+,(a2)+		; write animation scripts pointer
+		move.l	(a1)+,(a2)+		; write palette IDs and HUD icon
+		rts
+
+; ===========================================================================
+CharactersAssets:
+		; Sonic normal
+		dc.l	Art_Sonic		; uncompressed art (4 bytes)
+		dc.l	Map_Sonic		; mappings (4 bytes)
+		dc.l	SonicDynPLC		; DPLCs (4 bytes)
+		dc.l	Ani_Sonic		; animation scripts (4 bytes)
+		dc.b	palid_Sonic		; main palette
+		dc.b	palid_LZSonWater	; underwater palette in LZ
+		dc.b	palid_SBZ3SonWat	; underwater palette in SBZ3
+		dc.b	plcid_HUDSonic		; PLC ID for lives icon HUD
+
+		; Tails
+		dc.l	Art_Tails
+		dc.l	Map__Tails
+		dc.l	TailsDynPLC
+		dc.l	TailsAniData
+		dc.b	palid_Sonic
+		dc.b	palid_LZSonWater
+		dc.b	palid_SBZ3SonWat
+		dc.b	plcid_HUDSonic
+
+		; Tails
+		dc.l	Art_Knuckles
+		dc.l	Map__Knuckles
+		dc.l	KnucklesDynPLC
+		dc.l	AniKnuckles_
+		dc.b	palid_Knuckles
+		dc.b	palid_LZSonWater
+		dc.b	palid_SBZ3SonWat
+		dc.b	plcid_HUDSonic
+; ===========================================================================
+
+Asset_SonicArt:		equ	0
+Asset_SonicMaps:	equ	4
+Asset_SonicDPLC:	equ	8
+Asset_SonicAnim:	equ	$C
+Asset_SonicPal_Main:	equ	$10
+Asset_SonicPal_LZ:	equ	$11
+Asset_SonicPal_SBZ3:	equ	$12
+Asset_SonicHUD:		equ	$13
 ; End of function ClearScreen
 
 ; ===========================================================================
-; ---------------------------------------------------------------------------
-; Subroutine to load the DAC driver
-; ---------------------------------------------------------------------------
 
-; SoundDriverLoad: <-- old misnomer
-DACDriverLoad:
-		nop						; delay
-		stopZ80						; request Z80 stop on
-		deassertZ80Reset				; request Z80 reset off
-		lea	(DACDriver).l,a0			; load compressed DAC driver address as source
-		lea	(z80_ram).l,a1				; set Z80 RAM address as target
-		bsr.w	KosDec					; decompress the DAC driver into Z80 RAM
-		assertZ80Reset					; request Z80 reset on
-		nop						; delay (while the Z80 resets)
-		nop						; ''
-		nop						; ''
-		nop						; ''
-		deassertZ80Reset				; request Z80 reset off
-		startZ80					; request Z80 stop off
-		rts						; return
-; End of function DACDriverLoad
-
-; ===========================================================================
-; >>> Subroutines to queue sound commands to be executed by the sound driver during VBlank
-	; includes QueueSound1, QueueSound2, QueueSound3
-	; (formerly called PlaySound, PlaySound_Special, PlaySound_Unknown)
-	include	"_inc/Queue Sound Routines.asm"
-
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Functions.asm"
 
 ; ===========================================================================
 ; >>> Subroutine to allow pausing the game
@@ -1240,27 +1203,38 @@ Tilemap_Cell:
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Subroutine to add all entries from a PLC list to the PLC queue
-; ---------------------------------------------------------------------------
+;
 ; Input:
 ;    d0 = index of PLC list
 ; ---------------------------------------------------------------------------
+
+; Update this equate if you change the UNDERLYING compression format
+; to something other than Kosinski (e.g. KosPlusDec for Kosinski+ Moduled).
 PLC_Decompressor:	equ KosPlusDec
+
 ; ---------------------------------------------------------------------------
 
-NewPLC:
-		bsr.s	ClearPLC				; like AddPLC, but clear the PLC queue first
+AddPLC_Direct:	; a1 = already points to the start of a PLC list (skip PLC ID system)
+		movem.l	a1-a2,-(sp)				; store register data
+		bra.s	AddPLC_ListSet				; PLC list was already set in a1
 ; ---------------------------------------------------------------------------
 
-AddPLC:
+NewPLC:		; like AddPLC, but clear the PLC queue first
+		bsr.s	ClearPLC				; clear previous PLC list
+; ---------------------------------------------------------------------------
+
+AddPLC:		; load a PLC list via the regular PLC ID system
 		movem.l	a1-a2,-(sp)				; store register data
 		lea	(ArtLoadCues).l,a1			; load PLC list address
 		add.w	d0,d0					; double for word-based indexing
 		move.w	(a1,d0.w),d0				; load correct relative add address
 		lea	(a1,d0.w),a1				; add and load actual address of list
+
+AddPLC_ListSet:
 		move.w	(a1)+,d0				; load size of list
 		bmi.s	.return					; if there is no list, branch
 
-		lea	(v_plc_buffer).w,a2			; load PLC process list		
+		lea	(v_plc_buffer).w,a2			; load PLC process list
 	.findspace:
 		tst.l	(a2)					; is this slot taken?
 		beq.s	.fillQueue				; if not, branch
@@ -1280,11 +1254,12 @@ AddPLC:
 ; ---------------------------------------------------------------------------
 
 .overflow:
-		; WARNING: This will just silently drop the new PLC request and move on
-		; like nothing happened. Ideally, you would raise an error here or some
-		; other debugging functionality to troubleshoot any queue overflows!
-		;RaiseError "PLC queue overflow"		; comment this in if you have vladikcomper's Debugger
+	ifdef RaiseError
+		RaiseError "PLC queue overflow"			; show a proper error message if vladikcomper's debugger is installed
+	else
+		; WARNING: This will just silently drop the new PLC request and move on like nothing happened!
 		bra.s	.return					; otherwise, just silently return...
+	endif
 ; End of function AddPLC
 
 ; ===========================================================================
@@ -1302,8 +1277,7 @@ ClearPLC:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Subroutine to directly load a full PLC list outside of VBlank (blocking).
-; Not recommended, but Sonic 1 does use this occasionally...
+; Subroutine to directly load a full PLC list, blocking until done.
 ; ---------------------------------------------------------------------------
 ; Input:
 ;    d0 = index of PLC list
@@ -1377,17 +1351,17 @@ ExecutePLC:
 .decompressAndQueueDMA:
 		movea.w	(v_plc_BufferPtr).w,a1			; a1 = decompression buffer
 		move.l	(v_plc_ArtPtr).w,a0			; a0 = compressed art pointer
-        
+
 		bsr.w	PLC_Decompressor			; decompress module to buffer using the specified decompressor
 
-	if PLC_Decompressor=KosDec
+	if PLC_Decompressor=KosDec ; <== DO NOT CHANGE! This special case is ONLY relevant for regular KosDec, it must NOT be used with KosPlusDec or any other format!
 		; Regular Kosinski-Moduled compression has a unique quirk not found in any other moduled compression:
 		; "[...] all modules but the last are padded out to a size which is a multiple of $10 bytes."
 		; Because of this, we need to manually adjust the compressed art pointer to account for it.
 		move.l	(v_plc_ArtPtr).w,d0			; get base compressed art offset before decompression began
 		sub.l	a0,d0					; subtract by actual end of pointer after compression
-		and.l	#$F,d0					; default limit is a maximum of 16 KosPM padding bytes
-		adda.l	d0,a0					; adjust final art pointer to account for KosPM padding
+		andi.l	#$F,d0					; default limit is a maximum of 16 KosM padding bytes
+		adda.l	d0,a0					; adjust final art pointer to account for KosM padding
 	endif
 		move.l	a0,(v_plc_ArtPtr).w			; remember compressed art pointer
 
@@ -1405,7 +1379,7 @@ ExecutePLC:
 		disable_ints					; need to disable interrupts while accessing DMA queue
 		jsr	(QueueDMATransfer).l			; queue decompressed art to be DMA'd
 		move.w	(sp)+,sr				; restore previous interrupt state
-		
+
 		subq.b	#1,(v_plc_Modules).w			; decrement number of remaining modules
 		bne.s	.return					; if this is a multi-module asset and more modules are left to do, branch
 		; all modules for this entry are completed, go to next PLC entry...
@@ -1415,7 +1389,7 @@ ExecutePLC:
 ; ---------------------------------------------------------------------------
 
 .entryCompleted:
-		; Shift the whole PLC queue 6 bytes to the left 
+		; Shift the whole PLC queue 6 bytes to the left
 		lea	(v_plc_buffer).w,a0			; load PLC process list
 		moveq	#(v_plc_buffer_only_end-v_plc_buffer-plc_slot_size)/4-1,d0 ; set size of list
 	.loop:	move.l	plc_slot_size(a0),(a0)+			; shift contents of PLC buffer up 6 bytes
@@ -1446,9 +1420,6 @@ ExecutePLC:
 ; End of function ExecutePLC
 
 ; ---------------------------------------------------------------------------
-; ===========================================================================
-
-
 ; ===========================================================================
 ; >>> Palette logic routines
 	include	"_inc/PaletteCycle.asm"
@@ -1701,10 +1672,9 @@ WaitForVBlank:
 ; >>> Subroutines for generic calculations
 	include	"_incObj/sub RandomNumber.asm"
 	include	"_incObj/sub CalcSine.asm"
-    if Revision=0
-		; Only in REV00, and even there it was never used
-	include	"_incObj/sub CalcSqrt.asm"
-    endif
+	if (Revision=0)&(UnusedOptimization=0)
+	include	"_incObj/sub CalcSqrt.asm" ; Only in REV00, and even there it was never used
+	endif
 	include	"_incObj/sub CalcAngle.asm"
 
 
@@ -1719,7 +1689,7 @@ GM_Sega:
 		move.b	#bgm_Stop,d0				; set stop music command
 		bsr.w	QueueSound2				; stop music
 		bsr.w	ClearPLC				; stop any potential in-progress PLC
-		bsr.w	PaletteFadeOut				; fade-out previous game mode
+		bsr.w	PaletteWhiteOut				; fade-out previous game mode
 ; ---------------------------------------------------------------------------
 
 		; screen setup and loading patterns
@@ -1756,8 +1726,10 @@ GM_Sega:
 		bsr.w	PalLoad					; ...directly to active palette (not fade-in buffer)
 		move.w	#-$A,(v_pcyc_num).w			; light scanning palette cycle effect start offset
 		move.w	#0,(v_pcyc_time).w			; clear palette fade-in counter
+	if UnusedOptimization=0
 		move.w	#0,(v_pal_buffer+$12).w			; clear some palcycle buffer (unused?)
 		move.w	#0,(v_pal_buffer+$10).w			; clear some palcycle buffer (unused?)
+	endif
 		enable_display					; enable screen output
 ; ---------------------------------------------------------------------------
 
@@ -1788,7 +1760,7 @@ Sega_WaitEnd:
 ; ---------------------------------------------------------------------------
 
 Sega_GotoTitle:		; transition to title screen
-		move.b	#id_MySplash,(v_gamemode).w		; go to title screen
+		move.b	#id_Title,(v_gamemode).w		; go to title screen
 		rts						; return to MainGameLoop
 ; End of function GM_Sega
 
@@ -1837,7 +1809,8 @@ GM_Title:		; fading out from previous game mode
 		copyTilemap v_ram_start,vram_fg,40,28		; transfer decompressed patterns from RAM buffer to VRAM
 
 		clearRAM v_palette_fading			; set palette fade-in buffer to all-black
-		moveq	#palid_Sonic,d0				; load Sonic's palette...
+		moveq	#0,d0
+		move.b	(v_characterassets+Asset_SonicPal_Main).w,d0	; load main palette for current character				; load Sonic's palette...
 		bsr.w	PalLoad_Fade				; ...into fade-in buffer
 		move.b	#id_CreditsText,(v_sonicteam).w		; load "SONIC TEAM PRESENTS" object
 		jsr	(ExecuteObjects).l			; execute objects to load STP object
@@ -1862,7 +1835,9 @@ Tit_LoadText:
 		move.b	#0,(v_lastlamp).w			; clear lamppost counter
 		move.w	#0,(v_debuguse).w			; exit debug mode if necessary
 		move.w	#0,(f_demo).w				; disable demo mode
+	if UnusedOptimization=0
 		move.w	#0,(v_unused2).w			; unused variable
+	endif
 		move.w	#id_GHZ_act1,(v_zone_act).w		; set level to GHZ1 (000)
 		move.w	#0,(v_pcyc_time).w			; disable palette cycling
 		bsr.w	LevelSizeLoad				; load level size (will use GHZ1's sizes)
@@ -1873,11 +1848,6 @@ Tit_LoadText:
 		move.l	#Blk256_Title,(v_rom_chunks).w		; set Blk256 pointer to use GHZ blocks
 
 		bsr.w	LevelLayoutLoad				; load level layout for the background
-		moveq	#60-1,d0				; frames to manually wait on STP screen
-	.delay:
-		move.b	#id_VBlank_Title,(v_vblank_routine).w
-		bsr.w	WaitForVBlank
-		dbf	d0,.delay
 		bsr.w	PaletteFadeOut				; fade-out "SONIC TEAM PRESENTS" screen
 ; ---------------------------------------------------------------------------
 
@@ -1965,6 +1935,16 @@ Tit_MainLoop:
 		jsr	(ExecuteObjects).l			; execute title screen objects
 		bsr.w	DeformLayers				; run background deformation
 		jsr	(BuildSprites).l			; display sprites
+		lea	(v_spritetablebuffer+4).w,a1	; fetch sprite table buffer, starting from tile IDs
+		moveq	#0,d0				; this will be our X-position
+		moveq	#sprites_max-1,d6		; iterate through the whole sprite table (80-1)
+	.maskLoop:
+		tst.w	(a1)				; does this sprite have tile ID $0000 (indicates either a mask or nothing)?
+		bne.s	.next				; if not, then this is a normal sprite, do not modify its X-position
+		bchg	#2,d0				; alternate between X-position of 0 and 4 (masks need a non X=0 higher priority sprite to mask)
+		move.w	d0,2(a1)			; write to X-position
+	.next:	addq.w	#8,a1				; go to next sprite
+		dbf	d6,.maskLoop			; loop
 		bsr.w	PalCycle_Title				; run title screen palette cycle
 
 		move.w	(v_player+obX).w,d0			; get current title screen position (big Sonic object)
@@ -2058,9 +2038,9 @@ Tit_ChkStartOrDemo:
 Tit_ChkLevSel:
 		jmp	(TitleMenu_SelectionMade).l
 		tst.b	(f_levselcheat).w			; check if level select code is on
-		beq.w	PlayLevel				; if not, begin game by playing normal level
+		beq.w	ContinuePlayLevel				; if not, begin game by playing normal level
 		btst	#bitA,(v_jpadhold1).w			; check if A was held while pressing Start
-		beq.w	PlayLevel				; if not, begin game by playing normal level
+		beq.w	ContinuePlayLevel				; if not, begin game by playing normal level
 ; ---------------------------------------------------------------------------
 
 Tit_EnterLevelSelect:
@@ -2071,7 +2051,19 @@ Tit_EnterLevelSelect:
 ; Level Select main loop
 ; ---------------------------------------------------------------------------
 
-PlayLevel:
+SetCharacterSonic:
+		move.b	#0,(v_character).w
+		bra.w	ContinuePlayLevel
+		
+SetCharacterTails:
+		move.b	#1,(v_character).w
+		bra.w	ContinuePlayLevel
+		
+SetCharacterKnux:
+		move.b	#2,(v_character).w
+		bra.w	ContinuePlayLevel
+
+ContinuePlayLevel:
 		move.b	#id_Level,(v_gamemode).w		; set screen mode to $0C (level)
 		move.b	#3,(v_lives).w				; set lives to 3
 		moveq	#0,d0					; set d0 to 0
@@ -2100,7 +2092,6 @@ LevSel_Ptrs:
 		dc.w id_GHZ_act1	; 0   GHZ 1
 		dc.w id_GHZ_act2	; 1   GHZ 2
 		dc.w id_GHZ_act3	; 2   GHZ 3
-		dc.w id_GHZ_act4	; 2.5   GHZ 4
 		dc.w id_MZ_act1		; 3   MZ 1
 		dc.w id_MZ_act2		; 4   MZ 2
 		dc.w id_MZ_act3		; 5   MZ 3
@@ -2118,34 +2109,33 @@ LevSel_Ptrs:
 		dc.w id_LZ_act4		; 17  Scrap Brain Zone 3
 		dc.w id_FZ		; 18  Final Zone
 		dc.w id_SS<<8		; 19  Special Stage
-		dc.b id_EndZ, 0		; Ending	
-		dc.w $8000		; 20  Sound Test (negative → LevelSelect_Return)
+		dc.b id_EndZ, 0		; 20  Ending
+		dc.w $8000		; 21  Sound Test (negative -> LevelSelect_Return)
 LevSel_PtrsEnd:	even
 
 LevelSelect_SwitchTable:
-		dc.b $F		; 0   GHZ1 → SBZ1
-		dc.b $10	; 1   GHZ2 → SBZ2
-		dc.b $11	; 2   GHZ3 → SBZ3/LZ4
-		dc.b $12	; 2.5   GHZ4 → SBZ3/LZ4
-		dc.b $12	; 3   MZ1  → FZ
-		dc.b $12	; 4   MZ2  → FZ
-		dc.b $12	; 5   MZ3  → FZ
-		dc.b $13	; 6   SYZ1 → Special
-		dc.b $13	; 7   SYZ2 → Special
-		dc.b $13	; 8   SYZ3 → Special
-		dc.b $14	; 9   LZ1  → Ending
-		dc.b $14	; $A  LZ2  → Ending
-		dc.b $14	; $B  LZ3  → Ending
-		dc.b $15	; $C  SLZ1 → Sound Test
-		dc.b $15	; $D  SLZ2 → Sound Test
-		dc.b $15	; $E  SLZ3 → Sound Test
-		dc.b 0		; $F  SBZ1 → GHZ1
-		dc.b 1		; $10 SBZ2 → GHZ2
-		dc.b 2		; $11 SBZ3/LZ4 → GHZ3
-		dc.b 3		; $12 FZ → MZ1
-		dc.b 6		; $13 Special → SYZ1
-		dc.b 9		; $14 Ending → LZ1
-		dc.b $C		; $15 Sound Test → SLZ1
+		dc.b $F		; 0   GHZ1 -> SBZ1
+		dc.b $10	; 1   GHZ2 -> SBZ2
+		dc.b $11	; 2   GHZ3 -> SBZ3/LZ4
+		dc.b $12	; 3   MZ1  -> FZ
+		dc.b $12	; 4   MZ2  -> FZ
+		dc.b $12	; 5   MZ3  -> FZ
+		dc.b $13	; 6   SYZ1 -> Special
+		dc.b $13	; 7   SYZ2 -> Special
+		dc.b $13	; 8   SYZ3 -> Special
+		dc.b $14	; 9   LZ1  -> Ending
+		dc.b $14	; $A  LZ2  -> Ending
+		dc.b $14	; $B  LZ3  -> Ending
+		dc.b $15	; $C  SLZ1 -> Sound Test
+		dc.b $15	; $D  SLZ2 -> Sound Test
+		dc.b $15	; $E  SLZ3 -> Sound Test
+		dc.b 0		; $F  SBZ1 -> GHZ1
+		dc.b 1		; $10 SBZ2 -> GHZ2
+		dc.b 2		; $11 SBZ3/LZ4 -> GHZ3
+		dc.b 3		; $12 FZ -> MZ1
+		dc.b 6		; $13 Special -> SYZ1
+		dc.b 9		; $14 Ending -> LZ1
+		dc.b $C		; $15 Sound Test -> SLZ1
 		even
 
 ; loc_95B8:
@@ -2206,7 +2196,7 @@ LevelSelect_MarkFields:
 		move.w	d0,(a6)
 
 .chksoundtest:
-		cmpi.w	#$16,(v_levselzone).w
+		cmpi.w	#$15,(v_levselzone).w
 		bne.s	.rts
 		bsr.w	LevelSelect_DrawSoundNumber
 .rts:
@@ -2218,7 +2208,6 @@ LevSel_MarkTable:	; 4 bytes per level select entry
 		dc.b   3,  6,  3,$24	; 0   GHZ1
 		dc.b   3,  6,  4,$24	; 1   GHZ2
 		dc.b   3,  6,  5,$24	; 2   GHZ3
-		dc.b   3,  6,  6,$24	; 3   GHZ4
 		dc.b   7,  6,  7,$24	; 3   MZ1
 		dc.b   7,  6,  8,$24	; 4   MZ2
 		dc.b   7,  6,  9,$24	; 5   MZ3
@@ -2275,7 +2264,7 @@ LevelSelect_DrawIcon:
 
 ; byte_96D8:
 LevSel_IconTable:
-		dc.b 0,0,0,0	; 0   GHZ
+		dc.b 0,0,0	; 0   GHZ
 		dc.b 1,1,1	; 3   MZ
 		dc.b 2,2,2	; 6   SYZ
 		dc.b 3,3,3	; 9   LZ
@@ -2444,13 +2433,13 @@ LevSelControls:
 		beq.s	.ChkDown
 		subq.w	#1,d0			; decrease by 1
 		bcc.s	.ChkDown		; >= 0?
-		moveq	#$16,d0			; set to $15
+		moveq	#$15,d0			; set to $15
 
 .ChkDown:
 		btst	#bitDn,d1
 		beq.s	.ChkUp
 		addq.w	#1,d0			; yes, add 1
-		cmpi.w	#$17,d0
+		cmpi.w	#$16,d0
 		blo.s	.ChkUp			; smaller than $16?
 		moveq	#0,d0			; if not, set to 0
 
@@ -2459,7 +2448,7 @@ LevSelControls:
 		rts
 ; ===========================================================================
 LevSelControls_CheckLR:
-		cmpi.w	#$16,(v_levselzone).w	; are we in the sound test?
+		cmpi.w	#$15,(v_levselzone).w	; are we in the sound test?
 		bne.s	LevSelControls_SwitchSide	; no
 		move.w	(v_levselsound).w,d0
 		move.b	(v_jpadpress1).w,d1
@@ -2544,7 +2533,7 @@ GM_LevelSelect:
 		ResetDMAQueue
 
 		; --- Load menu font and zone icon art ---
-		moveq	#plcid_S2LevSel,d0	; load patterns through PLC list
+		moveq	#plcid_S2LevSel,d0			; load patterns through PLC list
 		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		; Background - Load mappings first, tiles will be dynamically loaded
@@ -2674,7 +2663,7 @@ LevelSelect_Ending:
 LevelSelect_StartZone:
 		andi.w	#$3FFF,d0
 		move.w	d0,(v_zone).w
-		bra.w	PlayLevel
+		bra.w	ContinuePlayLevel
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -2775,27 +2764,27 @@ MusicList:
 		dc.b bgm_GHZ2		; GHZ 4 (unused)
 
 		dc.b bgm_LZ		; LZ 1
-		dc.b bgm_LZ		; LZ 2
-		dc.b bgm_LZ		; LZ 3
-		dc.b bgm_SBZ		; LZ 4 (SBZ act 3)
+		dc.b bgm_LZ2		; LZ 2
+		dc.b bgm_LZ3		; LZ 3
+		dc.b bgm_SBZ3		; LZ 4 (SBZ act 3)
 
 		dc.b bgm_MZ		; MZ 1
-		dc.b bgm_MZ		; MZ 2
-		dc.b bgm_MZ		; MZ 3
-		dc.b bgm_MZ		; MZ 4 (unused)
+		dc.b bgm_MZ2		; MZ 2
+		dc.b bgm_MZ3		; MZ 3
+		dc.b bgm_MZ2		; MZ 4 (unused)
 
 		dc.b bgm_SLZ		; SLZ 1
-		dc.b bgm_SLZ		; SLZ 2
-		dc.b bgm_SLZ		; SLZ 3
-		dc.b bgm_SLZ		; SLZ 4 (unused)
+		dc.b bgm_SLZ2		; SLZ 2
+		dc.b bgm_SLZ3		; SLZ 3
+		dc.b bgm_SLZ2		; SLZ 4 (unused)
 
 		dc.b bgm_SYZ		; SYZ 1
-		dc.b bgm_SYZ		; SYZ 2
-		dc.b bgm_SYZ		; SYZ 3
-		dc.b bgm_SYZ		; SYZ 4 (unused)
+		dc.b bgm_SYZ2		; SYZ 2
+		dc.b bgm_SYZ3		; SYZ 3
+		dc.b bgm_SYZ2		; SYZ 4 (unused)
 
 		dc.b bgm_SBZ		; SBZ 1
-		dc.b bgm_SBZ		; SBZ 2
+		dc.b bgm_SBZ2		; SBZ 2
 		dc.b bgm_FZ		; SBZ 3 (Final Zone)
 		dc.b bgm_SBZ		; SBZ 4 (unused)
 
@@ -2854,6 +2843,9 @@ Level_ClrRam:
 
 		disable_ints					; disable interrupts
 		bsr.w	ClearScreen				; wipe the screen
+		moveq	#0,d0				; clear d0
+		move.b	(v_characterassets+Asset_SonicHUD).w,d0	; load HUD PLC ID for current character
+		bsr.w	AddPLC				; queue PLC for HUD lives icon
 		lea	(vdp_control_port).l,a6			; load VDP control port
 		move.w	#vreg_mode3|%0011,(a6)			; line scroll mode (per-row horizontally, full-screen vertically)
 		move.w	#vreg_fgvram|(vram_fg>>10),(a6)		; set foreground nametable address
@@ -2884,14 +2876,15 @@ Level_LoadPal:
 		move.w	#30,(v_air).w				; set Sonic's air timer to 30 seconds
 		enable_ints					; enable interrupts
 
-		moveq	#palid_Sonic,d0				; load Sonic's palette...
+		moveq	#0,d0
+		move.b	(v_characterassets+Asset_SonicPal_Main).w,d0	; load main palette for current character				; load Sonic's palette...
 		bsr.w	PalLoad					; ...directly to active palette (for title cards)
 		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
 		bne.s	Level_GetBgm				; if not, branch
-		moveq	#palid_LZSonWater,d0			; palette number $F (LZ)
-		cmpi.b	#act4,(v_act).w				; check if on act 4 (for SBZ3/LZ4)?
-		bne.s	Level_WaterPal				; if not, branch
-		moveq	#palid_SBZ3SonWat,d0			; palette number $10 (SBZ3)
+		move.b	(v_characterassets+Asset_SonicPal_LZ).w,d0 ; LZ underwater palette
+		cmpi.b	#act4,(v_act).w			; check if on act 4 (for SBZ3/LZ4)?
+		bne.s	Level_WaterPal			; if not, branch
+		move.b	(v_characterassets+Asset_SonicPal_SBZ3).w,d0 ; SBZ3 underwater palette
 
 Level_WaterPal:
 		bsr.w	PalLoad_Fade_Water			; load underwater palette
@@ -2899,12 +2892,7 @@ Level_WaterPal:
 		beq.s	Level_GetBgm				; if not, branch
 		move.b	(v_lamp_wtrstat).w,(f_wtr_state).w	; restore water state from checkpoint
 
-
-
 Level_GetBgm:
-		move.b	#id_VBlank_TitleCards,(v_vblank_routine).w ; set VBlank routine to $0C
-		bsr.w	WaitForVBlank				; transfer data up to this point
-		bsr.w	LoadZoneTiles				; load main zone art (S2 Art Loader)
 		tst.w	(f_demo).w				; is this a credits demo?
 		bmi.s	Level_SkipTtlCard			; if yes, don't load title cards or change music
 
@@ -2959,14 +2947,17 @@ Level_CheckTtlCard:
 
 Level_SkipTtlCard:
 		bsr.w	InitRingFrame
-		moveq	#palid_Sonic,d0				; load Sonic's palette to fade-in buffer
+		moveq	#0,d0
+		move.b	(v_characterassets+Asset_SonicPal_Main).w,d0	; load main palette for current character				; load Sonic's palette to fade-in buffer
 		bsr.w	PalLoad_Fade				; (doesn't actually do anything, the PalFadeIn_Alt call below skips the first palette line)
 		bsr.w	LevelSizeLoad				; load level size and set default level boundaries
 		bsr.w	DeformLayers				; initialize background deformation
 		bset	#2,(v_fg_scroll_flags).w		; draw an extra column at the left side of the screen during level start
 		bsr.w	LevelDataLoad				; load block mappings and palettes
 		bsr.w	LoadTilesFromStart			; fully draw the foreground and background once before fade-in
+	if UnusedOptimization=0
 		jsr	(ConvertCollisionArray).l		; call a routine that immediately returns (this is a disabled development function)
+	endif
 		bsr.w	ColIndexLoad				; set collision index for current zone
 		bsr.w	LZWaterFeatures				; initialize water features if zone is LZ
 
@@ -2987,12 +2978,12 @@ Level_ChkWater:
 		move.w	#0,(v_jpadhold2).w			; clear button input states for Sonic player object
 		move.w	#0,(v_jpadhold1).w			; clear actual button input states for controller 1
 
-;		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-;		bne.s	Level_LoadObj				; if not, branch
-;		move.b	#id_WaterSurface,(v_watersurface1).w	; load water surface object A
-;		move.w	#$60,(v_watersurface1+obX).w		; set base X-position for surface A
-;		move.b	#id_WaterSurface,(v_watersurface2).w	; load water surface object B
-;		move.w	#$120,(v_watersurface2+obX).w		; set base X-position for surface B
+		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
+		bne.s	Level_LoadObj				; if not, branch
+		move.b	#id_WaterSurface,(v_watersurface1).w	; load water surface object A
+		move.w	#$60,(v_watersurface1+obX).w		; set base X-position for surface A
+		move.b	#id_WaterSurface,(v_watersurface2).w	; load water surface object B
+		move.w	#$120,(v_watersurface2+obX).w		; set base X-position for surface B
 
 Level_LoadObj:
 		cmpi.b	#id_SLZ,(v_zone).w	; are we in SLZ?
@@ -3015,14 +3006,17 @@ Level_LoadObj:
 Level_SkipClr:
 		move.b	d0,(f_timeover).w			; clear time over flag
 		move.b	d0,(v_shield).w				; clear shield
-		move.b	d0,(v_shieldtype).w				; clear shield type
 		move.b	d0,(v_invinc).w				; clear invincibility
 		move.b	d0,(v_shoes).w				; clear speed shoes
 		move.b	d0,(v_supersonic).w		; <-- add this
 		move.b	d0,(v_ssframe).w		; <-- add this
+	if UnusedOptimization=0
+		move.b	d0,(v_unused1).w			; clear unused flag (goggles?)
+	endif
 		move.w	d0,(v_debuguse).w			; exit debug mode if necessary
 		move.w	d0,(f_restart).w			; clear level restart flag
 		move.w	d0,(v_framecount).w			; reset frames since level start to 0
+		move.w	d0,(v_shieldtype).w		; clear any shield types
 		bsr.w	OscillateNumInit			; initialize oscillation values
 		move.b	#1,(f_scorecount).w			; update score counter
 		move.b	#1,(f_ringcount).w			; update rings counter
@@ -3065,6 +3059,13 @@ Level_WtrNotSbz:
 		bsr.w	PalLoad_Water				; load underwater palette to active palette
 
 Level_Delay:
+		move.w	#4-1,d1					; run 4 extra frames of VBlank to do palette transfers
+
+Level_DelayLoop:
+		move.b	#id_VBlank_Levels,(v_vblank_routine).w	; set VBlank routine to $08
+		bsr.w	WaitForVBlank				; wait until VBlank has finished
+		dbf	d1,Level_DelayLoop			; repeat for 4 frames in total
+
 		move.w	#$202F,(v_pfade_start).w		; set to fade in 2nd, 3rd & 4th palette lines
 		bsr.w	PalFadeIn_Alt				; fade-in main palette
 ; ---------------------------------------------------------------------------
@@ -3121,9 +3122,9 @@ Level_MainLoop:
 	endif
 
 		tst.w	(v_debuguse).w				; is debug mode being used?
-		bne.w	Level_DoScroll				; if yes, continue plane scrolling even when dying
-		;cmpi.b	#6,(v_player+obRoutine).w		; has Sonic just died?
-		;bhs.s	Level_SkipScroll			; if yes, don't do plane scrolling
+		bne.s	Level_DoScroll				; if yes, continue plane scrolling even when dying
+		cmpi.b	#6,(v_player+obRoutine).w		; has Sonic just died?
+		bhs.s	Level_SkipScroll			; if yes, don't do plane scrolling
 
 Level_DoScroll:
 		bsr.w	DeformLayers				; scroll planes and do background deformation
@@ -3214,6 +3215,7 @@ ColIndexLoad:
 ; >>> Routines to set and update values that change on a fixed timer
 	include	"_inc/Oscillatory Routines.asm"
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Queue ring frame graphics loading
 ; ---------------------------------------------------------------------------
@@ -3420,6 +3422,7 @@ GM_Special:		; white fade-out from previous game mode
 		move.l	#0,(v_screenposx).w			; reset X-camera position
 		move.l	#0,(v_screenposy).w			; reset Y-camera position
 		move.b	#id_SonicSpecial,(v_player).w		; load special stage Sonic object
+		move.b	#-1,(v_ssangleprev).w			; fill previous angle with obviously false value to force initial update
 		bsr.w	PalCycle_SS				; initialize palette cycle and background for fade-in
 		clr.w	(v_ssangle).w				; set stage angle to "upright"
 		move.w	#ss_rotatespeed,(v_ssrotate).w		; set initial stage rotation speed ($40, see object 09)
@@ -3737,12 +3740,9 @@ GM_Ending:
 		move.w	#id_EndZ_bad,(v_zone_act).w		; otherwise, set to bad ending (level number 601, no extra flowers)
 
 End_LoadData:
-		move.b	#id_VBlank_TitleCards,(v_vblank_routine).w ; set VBlank routine to $0C
-		bsr.w	WaitForVBlank				; transfer data up to this point
-		bsr.w	LoadZoneTiles				; load main zone art (S2 Art Loader)
 		moveq	#plcid_Ending,d0			; load ending sequence patterns (GHZ art, animals, etc.)
 		bsr.w	QuickPLC				; execute PLCs immediately (no queue)
-;		jsr	(Hud_Base).l				; load basic HUD graphics (only in levels, not in the ending demos)
+		jsr	(Hud_Base).l				; load basic HUD graphics (only in levels, not in the ending demos)
 		bsr.w	LevelSizeLoad				; load level size and set default level boundaries
 		bsr.w	DeformLayers				; initialize background deformation
 		bset	#2,(v_fg_scroll_flags).w		; draw an extra column at the left side of the screen during level start
@@ -3751,11 +3751,8 @@ End_LoadData:
 		move.l	#Col_GHZ,(v_collindex).w		; load collision index (hardcoded to GHZ instead of using ColIndexLoad)
 		enable_ints					; enable interrupts
 
-		lea	(Kos_EndFlowers).l,a0			; load extra flower patterns
-		lea	(v_ram_start_def+$4A*chunk_size).w,a1	; set RAM address to be used as decompression buffer (this overwrites unused chunk RAM)
-		bsr.w	KosDec					; decompress Kosinski-compressed chunks mappings to buffer
-
-		moveq	#palid_Sonic,d0				; load Sonic's palette...
+		moveq	#0,d0
+		move.b	(v_characterassets+Asset_SonicPal_Main).w,d0	; load main palette for current character				; load Sonic's palette...
 		bsr.w	PalLoad_Fade				; ...to fade-in buffer
 		move.w	#bgm_Ending,d0				; play ending sequence music
 		bsr.w	QueueSound1				; play it
@@ -3776,7 +3773,6 @@ End_LoadSonic:
 		move.w	#(btnL<<8),(v_jpadhold2).w		; simulate holding down the left D-Pad button to move Sonic (and clear v_jpadpress2)
 		move.w	#-$800,(v_player+obInertia).w		; set Sonic's initial speed (speed cap immediately limits this to -$600)
 
-;		move.b	#1,(v_draw_hud).w			; enable HUD drawing
 		jsr	(ObjPosLoad).l				; run the object manager to load level objects
 		jsr	(ExecuteObjects).l			; execute all objects in object RAM
 		jsr	(BuildSprites).l			; build sprite table
@@ -3786,18 +3782,23 @@ End_LoadSonic:
 		move.l	d0,(v_time).w				; clear time
 		move.b	d0,(v_lifecount).w			; clear extra lives flags when getting 100/200 rings
 		move.b	d0,(v_shield).w				; clear shield
-		move.b	d0,(v_shieldtype).w				; clear shield type
 		move.b	d0,(v_invinc).w				; clear invincibility
 		move.b	d0,(v_shoes).w				; clear speed shoes
+	if UnusedOptimization=0
+		move.b	d0,(v_unused1).w			; clear unused flag (goggles?)
+	endif
 		move.w	d0,(v_debuguse).w			; exit debug mode if necessary
 		move.w	d0,(f_restart).w			; clear level restart flag
 		move.w	d0,(v_framecount).w			; reset frames since level start to 0
+		move.b	d0,(v_shieldtype).w		; clear any shield types
 		bsr.w	OscillateNumInit			; initialize oscillation values
 		move.b	#1,(f_scorecount).w			; update score counter
 		move.b	#1,(f_ringcount).w			; update rings counter
 		move.b	#0,(f_timecount).w			; stop time counter for the ending sequence
 
+	if UnusedOptimization=0
 		move.w	#1800,(v_generictimer).w		; set generic timer to 30 seconds (unused in ending sequence)
+	endif
 		move.b	#id_VBlank_Ending,(v_vblank_routine).w	; set VBlank routine to $18
 		bsr.w	WaitForVBlank				; wait until VBlank has finished
 ; ---------------------------------------------------------------------------
@@ -3935,7 +3936,8 @@ End_MoveSon2:
 		move.w	d0,(v_player+obInertia).w		; clear ground speed to make Sonic stop immediately
 		move.b	#$81,(f_playerctrl).w			; set control ignore and disabled object interaction flags
 
-		move.b	#id_Victory,(v_player+obAnim).w ; use "standing" animation and prevent it from getting immediately restarted
+		move.b	#fr_Wait2,(v_player+obFrame).w		; force Sonic to a specific waiting frame
+		move.w	#(id_Wait<<8)+id_Wait,(v_player+obAnim).w ; use "standing" animation and prevent it from getting immediately restarted
 		move.b	#3,(v_player+obTimeFrame).w		; set a bit of an animation interval so Sonic keeps looking when he gets replaced on the next frame
 		rts						; return
 ; ===========================================================================
@@ -3958,7 +3960,55 @@ End_MoveSonExit:
 ; >>> Objects on the ending sequence
 	include	"_incObj/87, 88, 89 Ending Sequence Sonic, Emeralds, Logo.asm"
 
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Subroutine to load credits tile mappings to foreground Plane
+; ---------------------------------------------------------------------------
 
+Credits_LoadPageMappings:
+		move.w	(v_creditsnum).w,d0		; get current credits page index number
+		add.w	d0,d0				; double it for word-based indexing
+		move.w	Credits_EniMaps(pc,d0.w),d0	; get mappings table entry for page
+		lea	Credits_EniMaps(pc,d0.w),a0	; set location for Enigma-compressed credits page maps
+		lea	(v_ram_start).l,a1		; set decompression buffer
+		move.w	#ArtTile_Credits_Font,d0	; set start VRAM location for each mapping tile
+		jsr	(EniDec).l			; decompress Enigma-compressed mappings
+		copyTilemap v_ram_start,vram_fg,40,28	; transfer decompressed mappings to VRAM
+		rts					; mappings finished dumping to VRAM
+
+; ---------------------------------------------------------------------------
+
+Credits_EniMaps: mappingsTable
+	mappingsTableEntry.w .page1
+	mappingsTableEntry.w .page2
+	mappingsTableEntry.w .page3
+	mappingsTableEntry.w .page4
+	mappingsTableEntry.w .page5
+	mappingsTableEntry.w .page6
+	mappingsTableEntry.w .page7
+	mappingsTableEntry.w .page8
+	mappingsTableEntry.w .page9
+
+.page1:	binclude "Credits/page1.eni"
+	even
+.page2:	binclude "Credits/page2.eni"
+	even
+.page3:	binclude "Credits/page3.eni"
+	even
+.page4:	binclude "Credits/page4.eni"
+	even
+.page5:	binclude "Credits/page5.eni"
+	even
+.page6:	binclude "Credits/page6.eni"
+	even
+.page7:	binclude "Credits/page7.eni"
+	even
+.page8:	binclude "Credits/page8.eni"
+	even
+.page9:	binclude "Credits/page9.eni"
+	even
+; End of function Credits_LoadTilemapText
+; ---------------------------------------------------------------------------
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Credits ending sequence. This game mode works in tandem with the regular
@@ -3992,10 +4042,11 @@ GM_Credits:
 		bsr.w	QuickPLC			; decompress PLC list now and return once done
 
 		clearRAM v_palette_fading			; set palette fade-in buffer to all-black
-		moveq	#palid_Sonic,d0				; load Sonic's palette...
+		moveq	#0,d0
+		move.b	(v_characterassets+Asset_SonicPal_Main).w,d0	; load main palette for current character				; load Sonic's palette...
 		bsr.w	PalLoad_Fade				; ...into fade-in buffer
 
-		move.b	#id_CreditsText,(v_credits).w		; load credits text object
+		bsr.w	Credits_LoadPageMappings	; load plane mappings for current credits page
 		jsr	(ExecuteObjects).l			; execute objects to load credits text object
 		jsr	(BuildSprites).l			; build sprites for the credits text object
 
@@ -4035,69 +4086,6 @@ Cred_WaitLoop:		; while a credits page is displayed and graphics are getting dec
 		beq.w	TryAgainEnd				; if yes, go to Try Again/End screen instead
 		rts						; otherwise, return to MainGameLoop to enter Demo mode
 ; End of function GM_Credits
-
-; ===========================================================================
-; ---------------------------------------------------------------------------
-; Cool Awesome Splash Screen
-; ---------------------------------------------------------------------------
-GM_MySplash:
-		; fade-out
-		move.b  #bgm_Stop,d0			; set music to stop
-		bsr.w   QueueSound2			; queue music command
-		bsr.w   ClearPLC			; clear PLC queue
-		bsr.w   PaletteFadeOut			; fade out palette (takes 22 frames)
-
-		; initialize screen
-		disable_ints				; disable interrupts (this is important as we are directly writing to the VDP now)
-		lea     (vdp_control_port).l,a6		; set up VDP control port to a6
-		move.w  #$8004,(a6)			; use 8-color mode
-		move.w  #$8200+(vram_fg>>10),(a6)	; set foreground nametable address
-		move.w  #$8400+(vram_bg>>13),(a6)	; set background nametable address
-		move.w  #$8700,(a6)			; set background color (line 1; entry 0)
-		move.w  #$8B00,(a6)			; full-screen vertical scrolling
-		clr.b   (f_wtr_state).w			; clear water state
-		bsr.w   ClearScreen			; clear the screen (i.e. zero out the nametables)
-
-		; load KosinskiM-compressed tile data
-		moveq	#plcid_SplashScreen,d0	; load patterns through PLC list
-		bsr.w	QuickPLC			; decompress PLC list now and return once done
-
-		; load Enigma-compressed mapping data
-		lea     (v_ram_start).l,a1		; set a1 to point to $FFFF0000 (will be used as Enigma-decompression buffer)
-		lea     (Eni_MySplash).l,a0		; load compressed mapping data pointer to a0
-		move.w  #$0000,d0			; set starting art tile to 0 (since the tile data was decompressed to VRAM address $0000 and we use palette line 1)
-		bsr.w   EniDec				; decompress Enigma-compressed data to $FFFF0000
-		copyTilemap v_ram_start,vram_fg,40,28	; copy decompressed mappings to Plane A nametable (width 40, height 28)
-
-		; load palette
-		lea     (Pal_MySplash).l,a0		; load palette data
-		lea     (v_palette_fading).w,a1		; set destination to fade-in palette buffer
-		moveq   #(16/2)-1,d0			; set to write 16 colors to CRAM
-.write_Pal:	move.l  (a0)+,(a1)+			; copy two colors
-		dbf     d0,.write_Pal			; repeat until all colors are in the buffer
-
-		; fade-in
-		move.w  #bgm_ExtraLife,d0			; set emerald jingle
-		bsr.w   QueueSound2			; run music command
-
-		move.w  #3*60,(v_generictimer).w	; run screen for a maximum of 3 seconds (3 times 60 frames per second)
-		bsr.w   PaletteFadeIn			; fade in palette (takes 22 frames, interrupts are re-enabled here as well)
-
-MySplash_MainLoop:
-		move.b  #2,(v_vblank_routine).w		; set V-blank routine to VBla_02 (update sound driver, read joypads, and decrement v_generictimer)
-		bsr.w   WaitForVBlank			; wait for V-blank
-
-		tst.w   (v_generictimer).w		; has the generic timer been decremented to zero?
-		beq.s   MySplash_ExitScreen		; if yes, exit screen
-
-		move.b  (v_jpadpress1).w,d0		; get Player 1 joypad presses
-		andi.b  #btnStart,d0			; check if Start button is pressed
-		beq.s   MySplash_MainLoop		; if not, loop screen indefinitely
-                ; otherwise, exit screen
-
-MySplash_ExitScreen:
-		move.b  #id_Title,(v_gamemode).w	; resume to title screen
-		rts
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -4294,7 +4282,9 @@ Demo_EndGHZ2:	include	"demodata/Ending - GHZ2.asm"
 		include	"_incObj/15 Swinging Platforms.asm" ; includes "MvSonicOnPtfm" subroutine
 		include	"_incObj/17 GHZ Spiked Pole Helix.asm"
 		include	"_incObj/18 Platforms.asm"
-		include	"_incObj/19 Unused - Blank.asm" ; this was the rolling GHZ ball in the prototype
+	if UnusedOptimization=0
+		include	"_incObj/19 Unused - GHZ Ball.asm" ; this was the rolling GHZ ball in the prototype
+	endif
 Map_GBall:	include	"_maps/GHZ Ball.asm"
 		include	"_incObj/1A, 53 Collapsing Ledges and Floors.asm" ; includes "SlopeObject_AssumeStoodOn" subroutine
 		include	"_incObj/1C GHZ, SYZ Scenery.asm"
@@ -4306,11 +4296,15 @@ Map_GBall:	include	"_maps/GHZ Ball.asm"
 ; ===========================================================================
 ; >>> Badniks, explosions, and Badnik-related objects
 		include	"_incObj/1E, 20 Badnik - Ball Hog and Cannonball.asm"
+	if UnusedOptimization=0
 		include	"_incObj/24 Unused - Small Explosion.asm"
+	endif
 		include	"_incObj/27, 3F Explosions.asm"
 		include	"_anim/Ball Hog.asm"
 Map_Hog:	include	"_maps/Ball Hog.asm"
+	if UnusedOptimization=0
 Map_UnkExplode:	include	"_maps/Unused Explosion.asm"
+	endif
 		include	"_maps/Explosions.asm"
 		include	"_incObj/28, 29 Animals and Points.asm"
 		include	"_incObj/1F Badnik - Crabmeat.asm"
@@ -4345,9 +4339,13 @@ Map_GRing:	include	"_maps/Giant Ring.asm"
 Map_Fire:	include	"_maps/Fireballs.asm"
 		include	"_incObj/30 MZ Large Green Glass Blocks.asm"
 		include	"_incObj/31 MZ Chained Stompers.asm"
+	if UnusedOptimization=0
 		include	"_incObj/45 Unused - MZ Sideways Stomper.asm"
+	endif
 Map_CStom:	include	"_maps/Chained Stompers.asm"
+	if UnusedOptimization=0
 Map_SStom:	include	"_maps/Sideways Stomper.asm"
+	endif
 		include	"_incObj/32 Button.asm"
 		include	"_incObj/33 MZ, LZ Pushable Blocks.asm"
 
@@ -4404,7 +4402,9 @@ Map_PRock:	include	"_maps/Purple Rock.asm"
 Map_Geyser:	include	"_maps/Lava Geyser.asm"
 Map_LWall:	include	"_maps/Wall of Lava.asm"
 		include	"_incObj/40 Badnik - Moto Bug.asm" ; includes "_incObj/sub RememberState.asm" subroutine
-		include	"_incObj/4F Unused - Blank.asm" ; this was Splats in the prototype
+	if UnusedOptimization=0
+		include	"_incObj/4F Unused - Splats.asm" ; this was Splats in the prototype
+	endif
 		include	"_incObj/50 Badnik - Yadrin.asm"
 		include	"_incObj/sub SolidObject.asm"
 		include	"_incObj/51 MZ Smashable Green Block.asm"
@@ -4417,6 +4417,7 @@ Map_LWall:	include	"_maps/Wall of Lava.asm"
 		include	"_incObj/5A SLZ Circling Platform.asm"
 		include	"_incObj/5B SLZ Staircase.asm"
 		include	"_incObj/5C SLZ Foreground Pylon.asm"
+		include	"_incObj/1B LZ Water Surface.asm"
 		include	"_incObj/0B LZ Pole that Breaks.asm"
 		include	"_incObj/0C LZ Flapping Door.asm"
 		include	"_incObj/71 Invisible Solid Barriers.asm"
@@ -4430,31 +4431,34 @@ Map_LWall:	include	"_maps/Wall of Lava.asm"
 		include	"_incObj/63 LZ Conveyor.asm"
 		include	"_incObj/64 LZ Air Bubbles.asm"
 		include	"_incObj/65 LZ Waterfalls.asm"
-		include	"_incObj/05 SpinDust.asm"
-		include	"_maps/SpinDust.asm"
-		include	"_maps/SpinDust - Dynamic Gfx Script.asm"
 
 
 ; ===========================================================================
 ; >>> Main Sonic player object
 		include	"_incObj/01 Sonic.asm"
-		include	"_incObj/06 AfterImage.asm"
-
+		include	"_incObj/07 AfterImage.asm"
+		include	"_incObj/05 SpinDust.asm"
+		include	"_maps/SpinDust.asm"
+		include	"_maps/SpinDust - Dynamic Gfx Script.asm"
 
 ; ===========================================================================
 ; >>> Various unique objects
 		include	"_incObj/0A LZ Drowning Countdown.asm" ; includes ResumeMusic
 		include	"_incObj/38 Shield.asm"
-		include	"_incObj/03 Invincibility Stars.asm"
-		include	"_incObj/04 Super Sonic's star.asm"
+		include	"_incObj/02 Invincibility Stars.asm"
+		include	"_incObj/06 Super Sonic's star.asm"
 Map_SuperSonicStar:	include	"_maps/Super Sonic's star.asm"
+	if UnusedOptimization=0
 		include	"_incObj/4A Unused - Special Stage Entry.asm"
+	endif
 		include	"_incObj/08 LZ Water Splash.asm"
 		include	"_anim/Shield and Invincibility.asm"
 Map_Shield:	include	"_maps/Shield.asm"
 Map_Invincibility:	include	"_maps/Invincibility Stars.asm"
+	if UnusedOptimization=0
 		include	"_anim/Special Stage Entry (Unused).asm"
 Map_Vanish:	include	"_maps/Special Stage Entry (Unused).asm"
+	endif
 		include	"_anim/Water Splash.asm"
 Map_Splash:	include	"_maps/Water Splash.asm"
 
@@ -4463,7 +4467,9 @@ Map_Splash:	include	"_maps/Water Splash.asm"
 ; >>> Collision subroutines for Sonic and other objects
 		include	"_incObj/Sonic AnglePos.asm"
 		include	"_incObj/sub FindNearestTile & FindFloor & FindWall.asm"
+	if UnusedOptimization=0
 		include "_inc/ConvertCollisionArray (Unused).asm"
+	endif
 		include	"_incObj/Sonic Collision.asm"
 
 
@@ -4525,9 +4531,10 @@ Map_SS_Chaos:	include	"_maps/SS Chaos Emeralds.asm"
 
 
 ; ===========================================================================
+	if UnusedOptimization=0
 ; >>> Deleted, blank object that is randomly mixed in here
-		include	"_incObj/10 Unused - Blank.asm" ; this was an animation test object for Sonic in the prototype
-
+		include	"_incObj/10 Unused - Animation Test.asm" ; this was an animation test object for Sonic in the prototype
+	endif
 
 ; ===========================================================================
 ; >>> Subroutine for in-place level animations in VRAM
@@ -4550,6 +4557,12 @@ Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers o
 ; >>> Debug Mode
 		include	"_incObj/DebugMode.asm"
 
+
+		include	"_incObj/03 Fire Shield.asm"
+Map_FireShield:	include	"_maps/Fire Shield.asm"
+DPLC_FireShield:	include	"_maps/Fire Shield - Dynamic Gfx Script.asm"
+ArtUnc_FireShield:	binclude	"artunc/Fire Shield.unc"
+		even
 
 ; ===========================================================================
 ; >>> Level definitions
@@ -4627,13 +4640,34 @@ SonicDynPLC:	include	"_maps/Sonic - Dynamic Gfx Script.asm"
 
 Art_Sonic:	binclude	"artunc/Sonic.unc"
 		even
+
+; ---------------------------------------------------------------------------
+; Uncompressed graphics - Tails
+; ---------------------------------------------------------------------------
+Map__Tails:	include	"_maps/Tails.asm"
+
+TailsDynPLC:	include	"_maps/Tails DPLCS.asm"
+
+Art_Tails:	binclude	"artunc/Tails's art.unc"
+		even
+
+; ---------------------------------------------------------------------------
+; Uncompressed graphics - Knuckles
+; ---------------------------------------------------------------------------
+Map__Knuckles:	include	"_maps/Map - Knuckles.asm"
+
+KnucklesDynPLC:	include	"_maps/DPLC - Knuckles.asm"
+
+Art_Knuckles:	binclude	"artunc/Knuckles.unc"
+		even
+
 Art_SpinDust:	binclude	"artunc/SpinDust.unc"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
-	if Revision=0
+	if (Revision=0)&(UnusedOptimization=0)
 KosPM_Smoke:	binclude	"artkospm/Unused - Smoke.kospm"
 		even
 KosPM_SyzSparkle:	binclude	"artkospm/Unused - SYZ Sparkles.kospm"
@@ -4645,9 +4679,9 @@ Art_SuperSonicStarend:		even
 Art_Shield:	binclude	"artunc/Shield.unc"
 		even
 Art_Stars:	binclude	"artunc/Invincibility Stars.unc"
-Art_StarsEnd:	even
+Art_StarsEnd:		even
 
-	if Revision=0
+	if (Revision=0)&(UnusedOptimization=0)
 KosPM_LzSonic:	binclude	"artkospm/Unused - LZ Sonic.kospm" ; Sonic holding his breath
 		even
 KosPM_UnkFire:	binclude	"artkospm/Unused - Fireball.kospm" ; unused fireball
@@ -4663,7 +4697,7 @@ KosPM_Goggle:	binclude	"artkospm/Unused - Goggles.kospm" ; unused goggles
 ; ---------------------------------------------------------------------------
 Map_SSWalls:	include	"_maps/SS Walls.asm"
 
-KosPM_SSWalls:	binclude	"artkospm/Special Walls.kospm" ; special stage walls
+Art_SSWalls:	binclude	"artunc/Special Walls.unc" ; special stage walls (uncompressed)
 		even
 Eni_SSBg1:	binclude	"tilemaps/SS Background 1.eni" ; special stage background (mappings)
 		even
@@ -4717,14 +4751,18 @@ KosPM_Swing:	binclude	"artkospm/GHZ Swinging Platform.kospm"
 		even
 KosPM_Bridge:	binclude	"artkospm/GHZ Bridge.kospm"
 		even
+	if UnusedOptimization=0
 KosPM_GhzUnkBlock:binclude	"artkospm/Unused - GHZ Block.kospm"
 		even
+	endif
 KosPM_Ball:	binclude	"artkospm/GHZ Giant Ball.kospm"
 		even
 KosPM_Spikes:	binclude	"artkospm/Spikes.kospm"
 		even
+	if UnusedOptimization=0
 KosPM_GhzLog:	binclude	"artkospm/Unused - GHZ Log.kospm"
 		even
+	endif
 KosPM_SpikePole:	binclude	"artkospm/GHZ Spiked Log.kospm"
 		even
 KosPM_PplRock:	binclude	"artkospm/GHZ Purple Rock.kospm"
@@ -4737,6 +4775,8 @@ KosPM_GhzWall2:	binclude	"artkospm/GHZ Edge Wall.kospm"
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - LZ stuff
 ; ---------------------------------------------------------------------------
+KosPM_Water:	binclude	"artkospm/LZ Water Surface.kospm"
+		even
 KosPM_Splash:	binclude	"artkospm/LZ Water & Splashes.kospm"
 		even
 KosPM_LzSpikeBall:binclude	"artkospm/LZ Spiked Ball & Chain.kospm"
@@ -4777,16 +4817,20 @@ KosPM_MzSwitch:	binclude	"artkospm/MZ Switch.kospm"
 		even
 KosPM_MzGlass:	binclude	"artkospm/MZ Green Glass Block.kospm"
 		even
+	if UnusedOptimization=0
 KosPM_UnkGrass:	binclude	"artkospm/Unused - Grass.kospm"
 		even
+	endif
 KosPM_MzFire:	binclude	"artkospm/Fireballs.kospm"
 		even
 KosPM_Lava:	binclude	"artkospm/MZ Lava.kospm"
 		even
 KosPM_MzBlock:	binclude	"artkospm/MZ Green Pushable Block.kospm"
 		even
+	if UnusedOptimization=0
 KosPM_MzUnkBlock:	binclude	"artkospm/Unused - MZ Background.kospm"
 		even
+	endif
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SLZ stuff
@@ -4861,8 +4905,10 @@ KosPM_Crabmeat:	binclude	"artkospm/Enemy Crabmeat.kospm"
 		even
 KosPM_Buzz:	binclude	"artkospm/Enemy Buzz Bomber.kospm"
 		even
+	if UnusedOptimization=0
 KosPM_UnkExplode:	binclude	"artkospm/Unused - Explosion.kospm"
 		even
+	endif
 KosPM_Burrobot:	binclude	"artkospm/Enemy Burrobot.kospm"
 		even
 KosPM_Chopper:	binclude	"artkospm/Enemy Chopper.kospm"
@@ -4879,8 +4925,10 @@ KosPM_Yadrin:	binclude	"artkospm/Enemy Yadrin.kospm"
 		even
 KosPM_Basaran:	binclude	"artkospm/Enemy Basaran.kospm"
 		even
+	if UnusedOptimization=0
 KosPM_Splats:	binclude	"artkospm/Enemy Splats.kospm"
 		even
+	endif
 KosPM_Bomb:	binclude	"artkospm/Enemy Bomb.kospm"
 		even
 KosPM_Orbinaut:	binclude	"artkospm/Enemy Orbinaut.kospm"
@@ -4907,7 +4955,7 @@ KosPM_Explode:	binclude	"artkospm/Explosion.kospm"
 		even
 KosPM_ExplodeBoss: binclude	"artkospm/Explosion - Boss.kospm"
 		 even
-Art_Points:	binclude	"artunc/Points.unc"
+Art_Points:	binclude	"artunc/Points.unc" ; points from destroyed enemy or object
 		even
 KosPM_GameOver:	binclude	"artkospm/Game Over.kospm" ; game over / time over
 		even
@@ -4962,21 +5010,21 @@ Blk256_Title:	binclude	"map256/Title.unc"
 
 Blk16_GHZ:	binclude	"map16/GHZ.unc"
 		even
-Kos_GHZ:	binclude	"artkos/8x8 - GHZ.kos"	; GHZ patterns
+KosPM_GHZ:	binclude	"artkospm/8x8 - GHZ.kospm"	; GHZ patterns
 		even
 Blk256_GHZ:	binclude	"map256/GHZ.unc"
 		even
 
 Blk16_LZ:	binclude	"map16/LZ.unc"
 		even
-Kos_LZ:		binclude	"artkos/8x8 - LZ.kos" ; LZ primary patterns
+KosPM_LZ:		binclude	"artkospm/8x8 - LZ.kospm" ; LZ primary patterns
 		even
 Blk256_LZ:	binclude	"map256/LZ.unc"
 		even
 
 Blk16_MZ:	binclude	"map16/MZ.unc"
 		even
-Kos_MZ:		binclude	"artkos/8x8 - MZ.kos" ; MZ primary patterns
+KosPM_MZ:		binclude	"artkospm/8x8 - MZ.kospm" ; MZ primary patterns
 		even
 Blk256_MZ:
 	if Revision=0
@@ -4989,21 +5037,21 @@ Blk256_MZ:
 
 Blk16_SLZ:	binclude	"map16/SLZ.unc"
 		even
-Kos_SLZ:	binclude	"artkos/8x8 - SLZ.kos" ; SLZ primary patterns
+KosPM_SLZ:	binclude	"artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
 		even
 Blk256_SLZ:	binclude	"map256/SLZ.unc"
 		even
 
 Blk16_SYZ:	binclude	"map16/SYZ.unc"
 		even
-Kos_SYZ:	binclude	"artkos/8x8 - SYZ.kos" ; SYZ primary patterns
+KosPM_SYZ:	binclude	"artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
 		even
 Blk256_SYZ:	binclude	"map256/SYZ.unc"
 		even
 
 Blk16_SBZ:	binclude	"map16/SBZ.unc"
 		even
-Kos_SBZ:	binclude	"artkos/8x8 - SBZ.kos" ; SBZ primary patterns
+KosPM_SBZ:	binclude	"artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
 		even
 Blk256_SBZ:
 	if Revision=0
@@ -5037,16 +5085,18 @@ KosPM_EndSonic:	binclude	"artkospm/Ending - Sonic.kospm"
 		even
 KosPM_TryAgain:	binclude	"artkospm/Ending - Try Again.kospm"
 		even
-	if Revision=0
+	if (Revision=0)&(UnusedOptimization=0)
 KosPM_EndEggman:
 		binclude	"artkospm/Unused - Eggman Ending.kospm"
 		even
 	endif
-Kos_EndFlowers:	binclude	"artkos/Flowers at Ending.kos" ; ending sequence animated flowers
+Art_EndFlowers:	binclude	"artunc/Flowers at Ending.unc" ; ending sequence animated flowers
 		even
 KosPM_EndFlower:	binclude	"artkospm/Ending - Flowers.kospm"
 		even
 KosPM_CreditText:	binclude	"artkospm/Ending - Credits.kospm"
+		even
+KosPM_NewCredits:	binclude	"artkospm/Credits-16x16.kospm"
 		even
 KosPM_EndStH:	binclude	"artkospm/Ending - StH Logo.kospm"
 		even
@@ -5179,11 +5229,11 @@ Level_GHZ2:	binclude	"levels/ghz2.bin"
 Level_GHZ2Unk:	dc.l 0
 Level_GHZ3:	binclude	"levels/ghz3.bin"
 		even
+Level_GHZ4:	binclude	"levels/ghz4.bin"
+		even
 Level_GHZbg:	binclude	"levels/ghzbg.bin"
 		even
 Level_GHZ3Unk:	dc.l 0
-Level_GHZ4:	binclude	"levels/ghz4.bin"
-		even
 Level_GHZ4Unk:	dc.l 0
 
 Level_LZ1:	binclude	"levels/lz1.bin"
@@ -5266,13 +5316,6 @@ Art_BigRing:	binclude	"artunc/Giant Ring.unc"
 Art_BigRing_size:	equ	*-Art_BigRing
 		even
 
-KosPM_MySplash:   binclude        "MySplashScreen/Art.kospm"
-                even
-Eni_MySplash:   binclude        "MySplashScreen/Map.eni"
-                even
-Pal_MySplash:   binclude        "MySplashScreen/Palette.bin"
-                even
-
 ; ---------------------------------------------------------------------------
 
 		; ObjPos_Index starts at $6B000 in all revisions, which amounts
@@ -5349,6 +5392,7 @@ ObjPos_GHZ3:
 	endif
 ObjPos_GHZ4:	binclude	"objpos/ghz4.bin"
 		even
+
 ObjPos_LZ1:
 	if Revision=0
 		binclude	"objpos/lz1 (REV00).bin"
@@ -5465,8 +5509,7 @@ ObjPos_Null:	dc.b $FF, $FF, 0, 0, 0,	0
 
 		include	"_inc/Title Cards Extended.asm"
 
-SoundDriver:	include "s1.sounddriver.asm"
-		even
+		include "sound/Sonic-2-Clone-Driver-v2/engine/Sonic 2 Clone Driver v2.asm"
 
 ; ---------------------------------------------------------------------------
 

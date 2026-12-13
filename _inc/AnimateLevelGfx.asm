@@ -300,7 +300,7 @@ AniArt_Ending_BigFlower:
 
 		move.b	#8-1,(v_lani1_time).w			; time to display each frame
 		lea	(Art_GhzFlower1).l,a1			; load big flower patterns
-		lea	(v_ram_start_def+$4A*chunk_size).w,a2	; load 2nd big flower from RAM (overwriting unused chunk RAM)
+		lea	(Art_EndFlowers+$000).l,a2 ; load 2nd big flower from ROM ($000-$3FF)
 		move.b	(v_lani1_frame).w,d0			; get current frame ID
 		addq.b	#1,(v_lani1_frame).w			; increment frame counter
 		andi.w	#1,d0					; there are only 2 frames
@@ -357,7 +357,7 @@ AniArt_Ending_Flower3:
 		lsl.w	#8,d0					; multiply by $100
 		add.w	d0,d0					; multiply by 2
 		locVRAM	ArtTile_GHZ_Flower_3*tile_size		; VRAM address
-		lea	(v_ram_start_def+$4C*chunk_size).w,a1	; load special flower patterns from RAM (overwriting unused chunk RAM)
+		lea	(Art_EndFlowers+$400).l,a1 ; load special flower patterns A from ROM ($400-$9FF)
 		lea	(a1,d0.w),a1				; jump to appropriate tile
 		move.w	#.size-1,d1				; number of 8x8 tiles
 		bra.w	LoadTiles				; transfer tiles to VRAM
@@ -381,7 +381,7 @@ AniArt_Ending_Flower4:
 		lsl.w	#8,d0					; multiply by $100
 		add.w	d0,d0					; multiply by 2
 		locVRAM	ArtTile_GHZ_Flower_4*tile_size		; VRAM address
-		lea	(v_ram_start_def+$4F*chunk_size).w,a1	; load special flower patterns from RAM (overwriting unused chunk RAM)
+		lea	(Art_EndFlowers+$A00).l,a1 ; load special flower patterns B from ROM ($A00-$FFF)
 		lea	(a1,d0.w),a1				; jump to appropriate tile
 		move.w	#.size-1,d1				; number of 8x8 tiles
 		bra.w	LoadTiles				; transfer tiles to VRAM
@@ -563,4 +563,3 @@ AniArt_MZMagma:	dc.w	.magma_0123-AniArt_MZMagma		; 0 1 2 3
 		dbf	d1,.magma_F012				; repeat until the column is written
 		rts						; return
 ; End of function AniArt_MZMagma
-

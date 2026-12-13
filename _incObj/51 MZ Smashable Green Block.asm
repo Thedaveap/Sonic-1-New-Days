@@ -25,7 +25,7 @@ Smab_Main:	; Routine 0
 		move.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
 		move.b	#32/2,obActWid(a0)			; set sprite display width
 		move.b	#4,obPriority(a0)			; set sprite priority
-	if FixBugs=0
+	if UnusedOptimization=0
 		; This is very likely an unused leftover from a copy-paste job from Object 3C (GHZ smashable wall),
 		; where this line was used to set the correct frame out of three. However, here it makes no sense,
 		; as all it could ever do is use four sprite pieces for the unsmashed block for no reason.
@@ -42,7 +42,7 @@ Smab_Solid:	; Routine 2
 		move.w	#34/2,d3
 		move.w	obX(a0),d4
 		bsr.w	SolidObject				; check collision with Sonic and block
-		btst	#3,obStatus(a0)				; has Sonic landed on the block?
+		btst	#status_on_object_bit,obStatus(a0)	; has Sonic landed on the block?
 		bne.s	.smash					; if yes, branch
 
 	.return:
@@ -55,15 +55,15 @@ Smab_Solid:	; Routine 2
 
 		move.w	smab_combo(a0),(v_itembonus).w		; restore combo score chain
 
-		bset	#2,obStatus(a1)				; set Sonic's rolling flag
+		bset	#status_rolling_bit,obStatus(a1)	; set Sonic's rolling flag
 		move.b	#sonic_roll_height,obHeight(a1)		; set Sonic to rolling height
 		move.b	#sonic_roll_width,obWidth(a1)		; set Sonic to rolling width
 		move.b	#id_Roll,obAnim(a1)			; keep Sonic rolling
 		move.w	#-$300,obVelY(a1)			; rebound Sonic
-		bset	#1,obStatus(a1)				; set Sonic's airborne flag
-		bclr	#3,obStatus(a1)				; clear Sonic's on-platform flag
+		bset	#status_in_air_bit,obStatus(a1)		; set Sonic's airborne flag
+		bclr	#status_on_object_bit,obStatus(a1)	; clear Sonic's on-platform flag
 		move.b	#2,obRoutine(a1)			; force Sonic to Sonic_Control routine
-		bclr	#3,obStatus(a0)				; clear block's stood-on flag
+		bclr	#status_on_object_bit,obStatus(a0)	; clear block's stood-on flag
 		clr.b	obSolid(a0)				; clear block's solidity status
 
 		; There are two mapping frames for the smashable block, the first with two sprite pieces and the second with four.
@@ -75,9 +75,9 @@ Smab_Solid:	; Routine 2
 		move.w	#gravity,d2				; set counter-gravity for edge case in SmashObject
 		bsr.w	SmashObject				; smash the block into four fragment objects (set to routine 4, Smab_Fragment)
 
-		bsr.w	FindFreeObj				; find a free object slot for the points
-		bne.s	Smab_Fragment				; if object RAM is full, branch
-		_move.b	#id_Points,obID(a1)			; load floating points object
+		lea	(v_points).w,a1				; set target to reserved object slot for points
+		move.b	#id_Points,obID(a1)			; load points object
+		clr.b	obRoutine(a1)				; make sure point objects initializes
 		move.w	obX(a0),obX(a1)				; use block's X-position
 		move.w	obY(a0),obY(a1)				; use block's Y-position
 
@@ -105,6 +105,8 @@ Smab_Solid:	; Routine 2
 Smab_Fragment:	; Routine 4
 		bsr.w	SpeedToPos				; update fragment position based on speeds
 		addi.w	#gravity,obVelY(a0)			; make fragment fall
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
 
 	if FixBugs
 		; Objects should not call DisplaySprite and DeleteObject on

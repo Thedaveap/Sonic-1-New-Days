@@ -233,7 +233,7 @@ buildsprite:	macro xflip,yflip
 
 	endm
 
-
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Subroutine to convert a object mapping frame (with multiple sprite pieces)
 ; into valid, linked Mega Drive sprites and buffer them, with flipping.
@@ -390,6 +390,7 @@ BuildHUD:
 
 		move.w	#$80+$10,d3				; set X pos
 		move.w	#$80+$88,d2				; set Y pos
+
 		movea.w	#ArtTile_HUD,a3				; set art tile (prio flag is set from mappings themselves!)
 		bra.w	BuildSpr_Normal				; draw HUD directly to sprite buffer
 ; End of function BuildHUD

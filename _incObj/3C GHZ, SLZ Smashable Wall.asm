@@ -69,8 +69,8 @@ Smash_Solid:	; Routine 2
 
 	.smash:
 		move.w	obVelX(a1),obInertia(a1)		; copy speed before impact to Sonic's ground speed
-		bclr	#5,obStatus(a0)				; clear wall's pushed flag
-		bclr	#5,obStatus(a1)				; clear Sonic's pushing flag
+		bclr	#status_pushing_bit,obStatus(a0)	; clear wall's pushed flag
+		bclr	#status_pushing_bit,obStatus(a1)	; clear Sonic's pushing flag
 
 		moveq	#8-1,d1					; set number of fragments to load to 8 (number of sprite pieces in wall)
 		move.w	#gravity*2,d2				; set counter-gravity for edge case in SmashObject
@@ -81,6 +81,8 @@ Smash_Solid:	; Routine 2
 Smash_Fragment:	; Routine 4
 		bsr.w	SpeedToPos				; update fragment position based on speeds
 		addi.w	#gravity*2,obVelY(a0)			; make fragment fall faster (double gravity)
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
 
 	if FixBugs
 		; Objects should not call DisplaySprite and DeleteObject on

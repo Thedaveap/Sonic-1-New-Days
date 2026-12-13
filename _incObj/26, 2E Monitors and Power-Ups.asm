@@ -1,7 +1,15 @@
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Object 26 - monitors
+; Note: Due to invalid monitor subtypes being placed inside walls in SBZ2
+; that were meant to be invisible walls, modifying this object can cause graphical errors.
+; a fixed version of SBZ2's object layouts with the invalid monitors replaced with invisible walls
+; is provided in _Fixed Binary Files/objpos/sbz2.bin
 ; ---------------------------------------------------------------------------
+
+; A handy equate that will adjust the frame ID of the broken monitor
+; to make adding new monitor types a bit easier 
+monitor_types:	equ 8
 
 Monitor:
 		moveq	#0,d0					; clear d0
@@ -17,11 +25,10 @@ Mon_Index:	dc.w Mon_Main-Mon_Index				; 0 - init
 ; ===========================================================================
 
 Mon_Main:	; Routine 0
-		cmpi.b	#$A,obSubtype(a0)			; is monitor subtype valid? i.e. no higher than goggles monitor (ID 8)
-		bls.s	.valid					; if yes, branch
-		move.b	#4,obSubtype(a0)		; otherwise, convert this monitor to an invisible solid barrier
-
-.valid:
+;		cmpi.b	#8,obSubtype(a0)			; is monitor subtype valid? i.e. no higher than goggles monitor (ID 8)
+;		bls.s	.valid					; if yes, branch
+;		move.b	#4,obSubtype(a0)		; otherwise, convert this monitor to an invisible solid barrier
+;.valid:
 		addq.b	#2,obRoutine(a0)			; go to "Mon_Solid" next
 		move.b	#28/2,obHeight(a0)			; set height
 		move.b	#28/2,obWidth(a0)			; set width
@@ -36,7 +43,7 @@ Mon_Main:	; Routine 0
 		beq.s	.notbroken				; if not, branch
 
 		move.b	#8,obRoutine(a0)			; run "Mon_Display" routine
-		move.b	#$B,obFrame(a0)				; use broken monitor frame
+		move.b	#monitor_types+2+1,obFrame(a0)		; use broken monitor frame (add 2 for static frames and 1 for broken frame)
 		rts						; only start displaying next frame
 ; ===========================================================================
 
@@ -47,13 +54,15 @@ Mon_Main:	; Routine 0
 Mon_Solid:	; Routine 2
 		move.b	ob2ndRout(a0),d0			; is monitor set to fall or being stood on?
 		beq.s	.normal					; if not, branch
+		subq.b	#2,d0					; is monitor specifically set to fall?
+		bne.s	.fall					; if yes, branch
 
 		; 2nd Routine 2
 		moveq	#0,d1					; clear d1
 		move.b	obActWid(a0),d1				; get monitor's display width
 		addi.w	#sonic_solid_width,d1			; add Sonic's collision width for solids ($B)
 		bsr.w	ExitPlatform				; clear platform flags if Sonic was standing on the monitor
-		btst	#3,obStatus(a1)				; is Sonic still on top of the monitor?
+		btst	#status_on_object_bit,obStatus(a1)	; is Sonic still on top of the monitor?
 		bne.w	.ontop					; if yes, branch
 		clr.b	ob2ndRout(a0)				; clear special monitor subroutines
 		bra.w	Mon_Animate				; process monitor normally
@@ -64,21 +73,31 @@ Mon_Solid:	; Routine 2
 		move.w	obX(a0),d2				; get monitor's X position
 		bsr.w	MvSonicOnPtfm				; make Sonic run along the monitor like a platform
 		bra.w	Mon_Animate				; process monitor normally
+; ===========================================================================
 
+.fall:		; 2nd Routine 4
+		bsr.w	ObjectFall				; apply gravity and update monitor position
+		jsr	(ObjFloorDist).l			; get distance from monitor to floor
+		tst.w	d1					; has monitor hit the floor?
+		bpl.w	Mon_Animate				; if not, branch
+		add.w	d1,obY(a0)				; align monitor with surface
+		clr.w	obVelY(a0)				; stop monitor from falling
+		clr.b	ob2ndRout(a0)				; clear special monitor subroutines
+		bra.w	Mon_Animate				; process monitor normally
 ; ===========================================================================
 
 .normal:	; 2nd Routine 0
-		move.w	#28/2+sonic_solid_width,d1		; width/2
+		move.w	#30/2+sonic_solid_width,d1		; width/2
 		move.w	#30/2,d2				; height/2
 		bsr.w	Mon_SolidSides				; check collision (0 = none; 1 = side; -1 = top/bottom)
 		beq.w	.checkpush				; if not, branch
 
 		tst.w	obVelY(a1)				; is Sonic moving upwards?
 		bmi.s	.dontbreak				; if yes, branch
-		cmpi.b	#id_Roll,obAnim(a1)			; is Sonic rolling?
-		beq.s	.checkpush				; if yes, branch
 		tst.b	spindash_flag(a1)			; is spindash flag set?
 		bne.s	.checkpush				; if yes, branch
+		cmpi.b	#id_Roll,obAnim(a1)			; is Sonic rolling?
+		beq.s	.checkpush				; if yes, branch
 
 ; loc_A20A:
 .dontbreak:
@@ -115,16 +134,16 @@ Mon_Solid:	; Routine 2
 
 ; loc_A246:
 .push:
-		btst	#1,obStatus(a1)				; is Sonic airborne?
+		btst	#status_in_air_bit,obStatus(a1)		; is Sonic airborne?
 		bne.s	.stoppushing				; if yes, branch
-		bset	#5,obStatus(a1)				; set Sonic's pushing flag
-		bset	#5,obStatus(a0)				; set monitor's flag that it's being pushed
+		bset	#status_pushing_bit,obStatus(a1)	; set Sonic's pushing flag
+		bset	#status_pushing_bit,obStatus(a0)	; set monitor's flag that it's being pushed
 		bra.s	Mon_Animate				; process monitor normally
 ; ===========================================================================
 
 ; loc_A25C:
 .checkpush:
-		btst	#5,obStatus(a0)				; is Sonic still pushing against the monitor?
+		btst	#status_pushing_bit,obStatus(a0)	; is Sonic still pushing against the monitor?
 		beq.s	Mon_Animate				; if not, branch
 	if FixBugs=0
 		; This causes the infamous "walk-jump bug"
@@ -133,8 +152,8 @@ Mon_Solid:	; Routine 2
 
 ; loc_A26A:
 .stoppushing:
-		bclr	#5,obStatus(a0)				; clear pushing flag for monitor
-		bclr	#5,obStatus(a1)				; clear pushing flag for Sonic
+		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag for monitor
+		bclr	#status_pushing_bit,obStatus(a1)	; clear pushing flag for Sonic
 
 Mon_Animate:	; Routine 6
 		lea	(Ani_Monitor).l,a1			; get animation script for monitor
@@ -169,7 +188,7 @@ Mon_RememberBroken:
 		bset	#0,(a2)
 .broken:
 
-		move.b	#9,obAnim(a0)				; set monitor animation to broken
+		move.b	#monitor_types+1,obAnim(a0)		; set monitor animation to broken
 		bra.w	DisplaySprite				; keep displaying broken monitor
 
 
@@ -254,7 +273,6 @@ Pow_ChkShoes:
 		jne	Pow_NoMusic		; if yes, skip (add this)
 
 		move.b	#1,(v_shoes).w				; set speed shoes flag (used for reverting when time ran out)
-		move.b	#id_AfterImage,(v_afterimage).w		; load after image object
 		move.w	#20*60,(v_player+shoetime).w		; set time limit for speed shoes to 20 seconds
 
 		move.w	#son_maxspeed*2,(v_sonspeedmax).w	; double Sonic's top speed
@@ -354,45 +372,9 @@ Pow_ChkS:
 
 Pow_ChkGoggles:
 ; Uncomment these lines to set up the goggles monitor to work with it
-		cmpi.b	#8,d0					; does monitor contain goggles?
-		bne.s	Pow_ChkFShield				; if not, branch
-		nop						; goggles do nothing by default
-; ===========================================================================
-
-Pow_ChkFShield:
-		cmpi.b	#$A,d0				; does monitor contain a shield?
-		bne.s	Pow_ChkLShield			; if not, branch
-
-		move.b	#1,(v_shield).w			; give Sonic a shield
-		clr.b	(v_shieldtype).w		; clear any shield types
-		bset	#Status_FireShield,(v_shieldtype).w		; add the fire shield
-		move.b	#id_ShieldItem,(v_shieldobj).w	; load shield object ($38)
-		move.w	#sfx_FireShield,d0			; set shield sound effect
-		jmp	(QueueSound1).l			; play it
-; ===========================================================================
-
-Pow_ChkLShield:
-		cmpi.b	#$B,d0				; does monitor contain a shield?
-		bne.s	Pow_ChkBShield			; if not, branch
-
-		move.b	#1,(v_shield).w			; give Sonic a shield
-		clr.b	(v_shieldtype).w		; clear any shield types
-		bset	#Status_LightningShield,(v_shieldtype).w		; add the lightning shield
-		move.b	#id_ShieldItem,(v_shieldobj).w	; load shield object ($38)
-		move.w	#sfx_ElectricShield,d0			; set shield sound effect
-		jmp	(QueueSound1).l			; play it
-; ===========================================================================
-
-Pow_ChkBShield:
-		cmpi.b	#$C,d0				; does monitor contain a shield?
-		bne.s	Pow_ChkEnd			; if not, branch
-
-		move.b	#1,(v_shield).w			; give Sonic a shield
-		clr.b	(v_shieldtype).w		; clear any shield types
-		bset	#Status_BubbleShield,(v_shieldtype).w		; add the bubble shield
-		move.b	#id_ShieldItem,(v_shieldobj).w	; load shield object ($38)
-	  move.w	#sfx_BubbleShield,d0			; set shield sound effect
-	   jmp	(QueueSound1).l			; play it
+	;	cmpi.b	#8,d0					; does monitor contain goggles?
+	;	bne.s	Pow_ChkEnd				; if not, branch
+	;	nop						; goggles do nothing by default
 ; ===========================================================================
 
 Pow_ChkEnd:

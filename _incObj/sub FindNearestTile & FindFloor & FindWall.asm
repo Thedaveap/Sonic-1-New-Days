@@ -114,7 +114,7 @@ FindNearestTile:
 ; ---------------------------------------------------------------------------
 
 FindFloor:
-		jsr	FindNearestTile				; a1 = address within 256x256 mappings of 16x16 block being stood on
+		bsr.w	FindNearestTile				; a1 = address within 256x256 mappings of 16x16 block being stood on
 		move.w	(a1),d0					; get value for solidness, orientation and 16x16 block number
 		move.w	d0,d4
 		andi.w	#$7FF,d0				; ignore solid/orientation bits

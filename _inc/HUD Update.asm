@@ -45,12 +45,10 @@ HUD_Update:
 		lea	(v_time).w,a1				; load current time as pointer
 		cmpi.l	#(9*$10000)+(59*$100)+59,(a1)+		; is the time 9:59:59? (and advance pointer by 4)
 		jeq	TimeOver				; if yes, kill Sonic from a time over
-		tst.b	(v_gamemode).w				; is level still fading in?
-		bmi.w	.updatetime				; if yes, don't yet update time
 
 		addq.b	#1,-(a1)				; increment 1/60s counter (v_timecent)
 		cmpi.b	#60,(a1)				; check if passed 60
-		blo.s	.updatetime		; if not, branch (and skip updating time in VRAM entirely)
+		blo.s	.updatetime				; if not, branch (and skip updating time in VRAM entirely)
 		move.b	#0,(a1)					; reset 1/60s counter to 0
 
 		addq.b	#1,-(a1)				; increment seconds counter (v_timesec)
@@ -248,9 +246,8 @@ Hud_Init_8x16Digits:
 Hud_Base_Score:	dc.b $16,  -1,  -1,  -1,  -1,  -1,  -1,	  0	; score (E______0)
 Hud_Base_Time:	dc.b   0, $14,   0,   0				; time  (0:00)
 Hud_Base_Rings:	dc.b  -1,  -1,   0				; rings (__0)
-Hud_Base_End:	even
 Hud_Base_Centi:	dc.b $14, 0, 0					; centiseconds (:00)
-		even
+Hud_Base_End:	even
 ; ===========================================================================
 
 ; ===========================================================================
@@ -468,7 +465,7 @@ Hud_Write_8x16Digits_WithLeading:
 	.digitfound:
 		add.l	d3,d1					; undo last decrement
 
-	if FixBugs=0
+	if UnusedOptimization=0
 		; This appears to be a leftover from a dirty copy-paste job of Hud_Write_8x16Digits_SkipLeading,
 		; as it still checks for leading zeroes, but doesn't do anything with that information.
 		tst.w	d2					; was resulting target digit 0?

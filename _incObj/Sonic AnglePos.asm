@@ -4,7 +4,7 @@
 ; ---------------------------------------------------------------------------
 
 Sonic_AnglePos:
-		btst	#3,obStatus(a0)
+		btst	#status_on_object_bit,obStatus(a0)
 		beq.s	.not_on_platform			; branch if Sonic isn't on a platform
 		moveq	#0,d0
 		move.b	d0,(v_anglebuffer).w			; clear angle hotspots
@@ -110,8 +110,8 @@ Sonic_AnglePos:
 .in_air:
 		tst.b	sticktoconvex(a0)
 		bne.s	.on_disc				; branch if Sonic is on a SBZ disc
-		bset	#1,obStatus(a0)
-		bclr	#5,obStatus(a0)
+		bset	#status_in_air_bit,obStatus(a0)
+		bclr	#status_pushing_bit,obStatus(a0)
 		move.b	#id_Run,obPrevAni(a0)			; restart Sonic's animation
 		rts
 ; ===========================================================================
@@ -121,6 +121,7 @@ Sonic_BelowFloor:
 		rts
 
 ; ===========================================================================
+	if UnusedOptimization=0
 		; dead code
 		move.l	obX(a0),d2
 		move.w	obVelX(a0),d0
@@ -134,6 +135,7 @@ Sonic_BelowFloor:
 		sub.l	d0,d3
 		move.l	d3,obY(a0)
 		rts
+	endif
 ; ===========================================================================
 
 ; locret_1470A:
@@ -141,6 +143,7 @@ Sonic_InsideWall:
 		rts
 
 ; ===========================================================================
+	if UnusedOptimization=0
 		; dead code
 		move.l	obY(a0),d3
 		move.w	obVelY(a0),d0
@@ -168,6 +171,7 @@ Sonic_InsideWall:
 		move.l	d2,obX(a0)
 		move.l	d3,obY(a0)
 		rts
+	endif
 ; End of function Sonic_AnglePos
 
 ; ===========================================================================
@@ -273,8 +277,8 @@ Sonic_WalkVertR:
 .in_air:
 		tst.b	sticktoconvex(a0)
 		bne.s	.on_disc				; branch if Sonic is on a SBZ disc
-		bset	#1,obStatus(a0)
-		bclr	#5,obStatus(a0)
+		bset	#status_in_air_bit,obStatus(a0)
+		bclr	#status_pushing_bit,obStatus(a0)
 		move.b	#id_Run,obPrevAni(a0)			; restart Sonic's animation
 		rts
 ; End of function Sonic_WalkVertR
@@ -346,8 +350,8 @@ Sonic_WalkCeiling:
 .in_air:
 		tst.b	sticktoconvex(a0)
 		bne.s	.on_disc				; branch if Sonic is on a SBZ disc
-		bset	#1,obStatus(a0)
-		bclr	#5,obStatus(a0)
+		bset	#status_in_air_bit,obStatus(a0)
+		bclr	#status_pushing_bit,obStatus(a0)
 		move.b	#id_Run,obPrevAni(a0)			; restart Sonic's animation
 		rts
 ; End of function Sonic_WalkCeiling
@@ -419,8 +423,8 @@ Sonic_WalkVertL:
 .in_air:
 		tst.b	sticktoconvex(a0)
 		bne.s	.on_disc				; branch if Sonic is on a SBZ disc
-		bset	#1,obStatus(a0)
-		bclr	#5,obStatus(a0)
+		bset	#status_in_air_bit,obStatus(a0)
+		bclr	#status_pushing_bit,obStatus(a0)
 		move.b	#id_Run,obPrevAni(a0)			; restart Sonic's animation
 		rts
 ; End of function Sonic_WalkVertL

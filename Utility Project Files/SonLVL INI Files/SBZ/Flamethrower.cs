@@ -11,7 +11,7 @@ namespace S1ObjectDefinitions.SBZ
 
 		public override void Init(ObjectData data)
 		{
-			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/SBZ Flaming Pipe.kospm", CompressionType.KosinskiPlusM);
+			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/SBZ Flaming Pipe.kospm", CompressionType.kospmesis);
 			for (int i = 0; i < labels.Length; i++)
 				imgs.Add(ObjectHelper.MapASMToBmp(artfile, "../../_maps/Flamethrower.asm", labels[i], 0));
 		}

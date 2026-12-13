@@ -50,7 +50,7 @@ BossLabyrinth_Loop:
 		move.w	obY(a0),obY(a1)
 
 BossLabyrinth_LoadBoss:
-		bclr	#0,obStatus(a0)				; clear X flip
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X flip
 		clr.b	ob2ndRout(a1)				; clear secondary object routine
 		move.b	(a2)+,obRoutine(a1)			; load objdata table into boss' copy routine table and increment
 		move.b	(a2)+,obAnim(a1)			; load animation into boss' copy and increment
@@ -70,9 +70,13 @@ BossLabyrinth_ShipMain:	; Routine 2
 		jsr	BossLabyrinth_ShipIndex(pc,d1.w)	; jump into the table and use our offset to pick a routine in the index to go to
 		lea	(Ani_Eggman).l,a1			; load animations
 		jsr	(AnimateSprite).l
-		moveq	#sprite_xflip|sprite_yflip,d0		; move first 2 bits into d0
+		moveq	#status_xflip|status_yflip,d0		; move first 2 bits into d0
 		and.b	obStatus(a0),d0				; AND with obStatus so now d0 contains X and Y logical flip bits only
 		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a0) ; clear the x and y flip
+
+		static_assert (sprite_xflip=status_xflip),ASSERT_CONSTANTS_EQ
+		static_assert (sprite_yflip=status_yflip),ASSERT_CONSTANTS_EQ
+
 		or.b	d0,obRender(a0)				; OR the two together, so now DisplaySprite has X and Y orientation and above render bits
 		jmp	(DisplaySprite).l
 ; ===========================================================================
@@ -106,6 +110,9 @@ BLZ_MoveBoss:
 BLZ_ShipUpdate:
 		tst.b	BossLabyrinth_EarlyDefeatFlag(a0)	; has Eggman been defeated while traversing upwards?
 		bne.s	.defeated				; if yes, branch
+
+		static_assert (status_defeated_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obStatus(a0)				; has Eggman's defeated flag been set?
 		bmi.s	.setDefeatFlag				; if yes, branch
 		tst.b	obColType(a0)				; is the boss hittable?
@@ -227,13 +234,13 @@ BLZ_ShipMove3:
 
 ; loc_1804E:
 .setDirection:
-		bset	#0,obStatus(a0)				; make Eggman face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; make Eggman face to the right
 		addq.b	#2,BossLabyrinth_SineCounter(a0)	; increment sine counter
 		move.b	BossLabyrinth_SineCounter(a0),d0	; copy and go to calculate vertical bob
 		jsr	(CalcSine).l
 		tst.w	d1					; check cosine sign
 		bpl.s	.trackDistance				; if positive, we are moving to the right
-		bclr	#0,obStatus(a0)				; if negative, we are moving to the left, so make Eggman face left
+		bclr	#status_xflip_bit,obStatus(a0)		; if negative, we are moving to the left, so make Eggman face left
 
 ; loc_1806C:
 .trackDistance:
@@ -293,7 +300,7 @@ BLZ_ShipAtTop:
 .checkConditions:
 		bne.s	.moveBoss				; have we met BOTH conditions? if not, branch and keep moving
 		addq.b	#2,ob2ndRout(a0)			; increment secound routine counter
-		bclr	#0,obStatus(a0)				; clear X flip (face to the left)
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X flip (face to the left)
 
 ; loc_180F2:
 .moveBoss:
@@ -317,7 +324,7 @@ BLZ_ShipWait:
 	if Revision<>0
 		clr.b	(f_lockscreen).w
 	endif
-		bset	#0,obStatus(a0)				; face to the right
+		bset	#status_xflip_bit,obStatus(a0)		; face to the right
 		addq.b	#2,ob2ndRout(a0)			; increment second routine counter
 
 ; loc_18126:
@@ -355,6 +362,9 @@ BLZ_Escape2:
 
 ;loc_18160:
 .checkOffscreen:
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has Eggman left the screen (is bit 7 clear)?
 		bpl.s	BossLabyrinth_ShipDel			; yes, bit 7 is cleared, so we can delete the object (this leverages signed numbers!)
 
@@ -416,6 +426,9 @@ BossLabyrinth_FaceMain:	; Routine 4
 		cmpi.b	#$E,d0					; are we currently in Escape2?
 		bne.s	.skip					; if not, branch
 		move.b	#6,obAnim(a0)				; set animation to facepanic
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has Eggman's face left the screen?
 		bpl.s	BossLabyrinth_FaceDel			; yes, delete his face
 
@@ -446,6 +459,9 @@ BossLabyrinth_FlameMain:; Routine 6
 		bne.s	.skip
 	endif
 		move.b	#$B,obAnim(a0)				; set thruster animation for taking off
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; what is our screen status?
 		bpl.s	BossLabyrinth_FlameDel			; off screen, delete (bit 7 would be 1 if we were on screen, therefore a negative number due to sign)
 		bra.s	.skip					; on screen, display
@@ -471,8 +487,12 @@ BossLabyrinth_Display:
 		move.w	obX(a1),obX(a0)				; move positions to rendered positions
 		move.w	obY(a1),obY(a0)
 		move.b	obStatus(a1),obStatus(a0)		; move object status to boss status
-		moveq	#sprite_xflip|sprite_yflip,d0		; move first 2 bits into d0
+		moveq	#status_xflip|status_yflip,d0		; move first 2 bits into d0
 		and.b	obStatus(a0),d0				; AND with obStatus so now d0 contains X and Y logical flip bits only
 		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a0) ; clear the x and y flip
+
+		static_assert (sprite_xflip=status_xflip),ASSERT_CONSTANTS_EQ
+		static_assert (sprite_yflip=status_yflip),ASSERT_CONSTANTS_EQ
+
 		or.b	d0,obRender(a0)				; OR the two together, so now DisplaySprite has X and Y orientation and above render bits
 		jmp	(DisplaySprite).l

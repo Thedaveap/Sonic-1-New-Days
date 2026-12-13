@@ -1,6 +1,6 @@
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Object 38 - shield and invincibility stars
+; Object 38 - shield
 ; ---------------------------------------------------------------------------
 
 shistar_prev:	equ objoff_32		; previous frame, used to check if graphics need updating
@@ -52,5 +52,6 @@ Shi_Shield:	; Routine 2
 
 	.delete:
 		jmp	(DeleteObject).l			; delete shield object
-
+		
 ShieldStarDynPLC:	include "_maps/Shield - Dynamic Gfx Script.asm"
+		

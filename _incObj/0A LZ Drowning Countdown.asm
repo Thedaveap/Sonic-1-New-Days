@@ -104,6 +104,9 @@ Drown_ChkWater:	; Routine 4
 		bsr.s	Drown_ShowNumber			; handle number bubbles
 
 		jsr	(SpeedToPos).l				; update bubble position
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has bubble gone offscreen?
 		bpl.s	.delete					; if yes, delete it
 		jmp	(DisplaySprite).l			; display bubble
@@ -138,6 +141,9 @@ Drown_AirLeft:	; Routine $C
 	.display:
 		lea	(Ani_Drown).l,a1
 		jsr	(AnimateSprite).l
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; has bubble gone offscreen?
 		bpl.s	.delete					; if yes, delete it
 		jmp	(DisplaySprite).l			; display bubble
@@ -197,7 +203,7 @@ Drown_WobbleData:
 		dc.b -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4
 		dc.b -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -3
 		dc.b -3, -3, -3, -3, -3, -3, -2, -2, -2, -2, -2, -1, -1, -1, -1, -1
-		endr
+	    endr
 	endif
 ; ===========================================================================
 
@@ -263,7 +269,7 @@ Drown_Countdown:; Routine $A
 		lea	(v_player).w,a0				; load Sonic player object
 		bsr.w	Sonic_ResetOnFloor			; reset Sonic's state to grounded
 		move.b	#id_Drown,obAnim(a0)			; use Sonic's drowning animation
-		bset	#1,obStatus(a0)				; set Sonic to in-air
+		bset	#status_in_air_bit,obStatus(a0)		; set Sonic to in-air
 		bset	#7,obGfx(a0)				; make Sonic's sprite high priority
 		move.w	#0,obVelY(a0)				; cancel Y-speed
 		move.w	#0,obVelX(a0)				; cancel X-speed

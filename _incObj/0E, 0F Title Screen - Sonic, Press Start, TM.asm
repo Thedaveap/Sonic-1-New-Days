@@ -94,6 +94,10 @@ PSB_Main:	; Routine 0
 
 		cmpi.b	#2,obFrame(a0)				; is object "PRESS START"?
 		blo.s	PSB_PrsStart				; if yes, branch
+		; Set up sprite mask to hide Sonic's torso
+		clr.w	obGfx(a0)				; force art tile ID $0000
+		clr.w	obX(a0)					; force X-position 0 to activate masking
+		move.w	#$80+104,obScreenY(a0)			; set Y-position to cover Sonic's torso to 104px
 
 		; Object is either TM or masking sprites
 		addq.b	#2,obRoutine(a0)			; advance to PSB_Exit (static)
@@ -173,16 +177,16 @@ PSB_TitleMenu:
 ; Note: Each text must be EXACTLY 16 characters including spaces!
 TitleMenu_Entries:
 		; Selection 0
-		dc.l	PlayLevel
-		dc.b	"START GAME      "
+		dc.l	SetCharacterSonic
+		dc.b	"SONIC           "
 
 		; Selection 1
-		dc.l	PlayLevel
-		dc.b	"CONTINUE GAME   "
+		dc.l	SetCharacterTails
+		dc.b	"TAILS           "
 
 		; Selection 2
-		dc.l	Tit_EnterLevelSelect
-		dc.b	"OPTIONS         "
+		dc.l	SetCharacterKnux
+		dc.b	"KNUCKLES        "
 
 		; Selection 3
 		dc.l	Tit_EnterLevelSelect

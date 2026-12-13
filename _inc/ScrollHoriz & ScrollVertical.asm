@@ -30,6 +30,7 @@ ScrollHoriz:
 		rts						; return
 ; ===========================================================================
 
+; ScrollHoriz2:
 MoveScreenHoriz:
 		move.w	(v_cam_x_delay).w,d1			; get current horizontal camera delay value
 		beq.s	.normal					; if there is none, branch (move camera normally)
@@ -105,6 +106,7 @@ SH_MoveCameraLeft:
 ; End of function ScrollHoriz
 ; ===========================================================================
 
+	if UnusedOptimization=0
 ; Dead, unused code.
 AutoScroll_Unused:
 		; This appears to be some sort of autoscrolling logic that moves
@@ -123,6 +125,7 @@ AutoScroll_Unused:
 		move.w	#2,d0					; move camera to the right
 		bra.s	SH_MoveCameraRight			; go to right-moving logic
 ; End of function AutoScroll_Unused
+	endif
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -138,7 +141,6 @@ ScrollVertical:
 		bpl.s	.noWrap					; if not, branch
 		andi.w	#$7FF,d0				; wrap Y position
 	.noWrap:
-
 		btst	#2,(v_player+obStatus).w		; is Sonic rolling?
 		beq.s	.checkInAir				; if not, branch
 		subq.w	#sonic_height-sonic_roll_height,d0	; adjust distance for roll height
@@ -189,7 +191,7 @@ SV_OutsideMid:
 SV_ScrollMedium:
 		move.w	#6<<8,d1				; scroll 6px up/down
 		cmpi.w	#6,d0					; is Sonic 6px below middle area?
-		jgt	SV_MoveCameraDown			; if yes, branch
+		bgt.s	SV_MoveCameraDown			; if yes, branch
 		cmpi.w	#-6,d0					; is Sonic 6px above middle area?
 		blt.s	SV_MoveCameraUp				; if yes, branch
 		bra.s	SV_SweetSpot				; branch if in sweet spot
@@ -244,10 +246,6 @@ SV_TopBoundary:
 		bgt.s	SV_SetScreen				; if not, branch
 		cmpi.w	#-$100,d1				; does level wrap vertically? (top boundary set to -$100)
 		bgt.s	.noWrap					; if not, branch
-		andi.w	#$7FF,d1				; wrap expected new camera Y-position
-		andi.w	#$7FF,(v_player+obY).w			; wrap Sonic vertically
-		andi.w	#$7FF,(v_screenposy).w			; wrap camera Y-position
-		andi.w	#$3FF,(v_bgscreenposy).w		; wrap background Y-position
 		andi.w	#$7FF,d1				; wrap Y position
 		bset	#0,(v_fg_scroll_flags).w		; force a row redraw at the top to avoid visual glitches from wrapping
 		bra.s	SV_SetScreen				; set updated screen position
@@ -272,9 +270,6 @@ SV_BottomBoundary:
 		blt.s	SV_SetScreen				; if not, branch
 		subi.w	#$7FF+1,d1				; does level wrap vertically? (bottom boundary set to $800)
 		bcs.s	.noWrap					; if not, branch
-		andi.w	#$7FF,(v_player+obY).w			; wrap Sonic vertically
-		subi.w	#$7FF+1,(v_screenposy).w		; move camera back to top +1
-		andi.w	#$3FF,(v_bgscreenposy).w		; wrap background Y-position
 		subi.w	#$7FF+1,(v_screenposy).w		; move camera back to top +1
 		bset	#1,(v_fg_scroll_flags).w		; force a row redraw at the bottom to avoid visual glitches from wrapping
 		bra.s	SV_SetScreen				; set updated screen position

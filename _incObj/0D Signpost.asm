@@ -2,97 +2,111 @@
 ; ---------------------------------------------------------------------------
 ; Object 0D - signpost at the end of a level
 ; ---------------------------------------------------------------------------
+
 Signpost:
-		moveq	 #0,d0
-		move.b	 obRoutine(a0),d0
-		move.w	 Sign_Index(pc,d0.w),d1
-		jsr	 Sign_Index(pc,d1.w)
-		lea	 (Ani_Sign).l,a1
-		bsr.w	 AnimateSprite
-		out_of_range.w	 DeleteObject
-		bsr.w	 Sign_LoadGfx
-		bra.w	 DisplaySprite
+		moveq	#0,d0
+		move.b	obRoutine(a0),d0
+		move.w	Sign_Index(pc,d0.w),d1
+		jsr	Sign_Index(pc,d1.w)
+		lea	(Ani_Sign).l,a1
+		bsr.w	AnimateSprite
+		out_of_range.w	DeleteObject
+		bsr.w	Sign_LoadGfx
+		bra.w	DisplaySprite
 ; ===========================================================================
-Sign_Index:	 dc.w Sign_Main-Sign_Index
+Sign_Index:	dc.w Sign_Main-Sign_Index
 		dc.w Sign_Touch-Sign_Index
 		dc.w Sign_Spin-Sign_Index
 		dc.w Sign_SonicRun-Sign_Index
 		dc.w Sign_Exit-Sign_Index
-spintime:	 equ $30		; time for signpost to spin
-sparkletime:	 equ $32		; time between sparkles
-sparkle_id:	 equ $34		; counter to keep track of sparkles
-; ===========================================================================
-Sign_Main:	 ; Routine 0
-		addq.b	 #2,obRoutine(a0)
-		move.l	 #Map_Sign,obMap(a0)
-		move.w	 #$680,obGfx(a0)
-		move.b	 #4,obRender(a0)
-		move.b	 #$18,obActWid(a0)
-		move.b	 #4,obPriority(a0)
-Sign_Touch:	 ; Routine 2
-		move.w	 (v_player+obX).w,d0
-		sub.w	 obX(a0),d0
-		bcs.s	 .notouch
-		cmpi.w	 #$20,d0		; is Sonic within $20 pixels of	 the signpost?
-		bhs.s	 .notouch	 ; if not, branch
-		move.w	 #sfx_Signpost,d0
-		jsr	 (QueueSound1).l	 ; play signpost sound
-		clr.b	 (f_timecount).w	 ; stop time counter
-		move.w	 (v_limitright2).w,(v_limitleft2).w ; lock screen position
-		addq.b	 #2,obRoutine(a0)
 
-.notouch:
-		rts
+spintime:	equ objoff_30		; time for signpost to spin
+sparkletime:	equ objoff_32		; time between sparkles
+sparkle_id:	equ objoff_34		; counter to keep track of sparkles
 ; ===========================================================================
-Sign_Spin:	 ; Routine 4
-		move.w	 #$600,(v_sonspeedmax).w
-		move.w	 #$C,(v_sonspeedacc).w
-		move.w	 #$80,(v_sonspeeddec).w
-		subq.w	 #1,spintime(a0)	 ; subtract 1 from spin time
-		bpl.s	 .chksparkle	 ; if time remains, branch
-		move.w	 #60,spintime(a0) ; set spin cycle time to 1 second
-		addq.b	 #1,obAnim(a0)	 ; next spin cycle
-		cmpi.b	 #3,obAnim(a0)	 ; have 3 spin cycles completed?
-		bne.s	 .chksparkle	 ; if not, branch
-		addq.b	 #2,obRoutine(a0)
-	 .chksparkle:
-		subq.w	 #1,sparkletime(a0) ; subtract 1 from time delay
-		bpl.s	 .fail		; if time remains, branch
-		move.w	 #$B,sparkletime(a0) ; set time between sparkles to $B frames
-		moveq	 #0,d0
-		move.b	 sparkle_id(a0),d0 ; get sparkle id
-		addq.b	 #2,sparkle_id(a0) ; increment sparkle counter
-		andi.b	 #$E,sparkle_id(a0)
-		lea	 Sign_SparkPos(pc,d0.w),a2 ; load sparkle position data
-		bsr.w	 FindFreeObj
-		bne.s	 .fail
-		move.b	 #id_Rings,0(a1)	 ; load rings object
-		move.b	 #6,obRoutine(a1) ; jump to ring sparkle subroutine
-		move.b	 (a2)+,d0
-		ext.w	 d0
-		add.w	 obX(a0),d0
-		move.w	 d0,obX(a1)
-		move.b	 (a2)+,d0
-		ext.w	 d0
-		add.w	 obY(a0),d0
-		move.w	 d0,obY(a1)
-		move.l	 #Map_Ring,obMap(a1)
-		move.w	 #$27B2,obGfx(a1)
-		move.b	 #4,obRender(a1)
-		move.b	 #2,obPriority(a1)
-		move.b	 #8,obActWid(a1)
-	 .fail:
-		rts
+
+Sign_Main:	; Routine 0
+		addq.b	#2,obRoutine(a0)		; advance to Sign_Touch
+		move.l	#Map_Sign,obMap(a0)		; set mappings
+		move.w	#ArtTile_Signpost,obGfx(a0)		; set art tile
+		move.b	#sprite_cam_field,obRender(a0)		; set to playfield positioning mode
+		move.b	#48/2,obActWid(a0)		; set display width
+		move.b	#4,obPriority(a0)		; set sprite priority
+
+Sign_Touch:	; Routine 2
+		move.w	(v_player+obX).w,d0		; get Sonic's X-position
+		sub.w	obX(a0),d0			; subtract signpost's X-position
+		blo.s	.notouch			; if Sonic is to the left of signpost, branch
+		cmpi.w	#32,d0				; is Sonic within 32 pixels of the signpost?
+		bhs.s	.notouch			; if not, branch
+
+		; Touched
+		move.w	#sfx_Signpost,d0		; set signpost sound
+		jsr	(QueueSound1).l			; play play it
+		clr.b	(f_timecount).w			; stop time counter
+		move.w	(v_limitright2).w,(v_limitleft2).w	; lock screen position
+		addq.b	#2,obRoutine(a0)		; advance to Sign_Spin
+
+	.notouch:
+		rts				; return
 ; ===========================================================================
-Sign_SparkPos:	 dc.b -$18,-$10		; x-position, y-position
-		dc.b	 8,	8
-		dc.b -$10,	0
-		dc.b	$18,	-8
-		dc.b	 0,	-8
-		dc.b	$10,	0
-		dc.b -$18,	8
-		dc.b	$18, $10
+
+Sign_Spin:	; Routine 4
+		subq.w	#1,spintime(a0)			; subtract 1 from spin time
+		bpl.s	.chksparkle			; if time remains, branch
+
+		move.w	#60,spintime(a0)		; set spin cycle time to 1 second
+		addq.b	#1,obAnim(a0)			; next spin cycle
+		cmpi.b	#3,obAnim(a0)			; have 3 spin cycles completed?
+		bne.s	.chksparkle			; if not, branch
+		addq.b	#2,obRoutine(a0)		; advance to Sign_SonicRun
+
+	.chksparkle:
+		subq.w	#1,sparkletime(a0)		; subtract 1 from time delay
+		bpl.s	.return				; if time remains, branch
+		move.w	#12-1,sparkletime(a0)		; set time between sparkles
+
+		moveq	#0,d0				; clear d0 (sparkle_id is a byte)
+		move.b	sparkle_id(a0),d0		; get sparkle id
+		addq.b	#2,sparkle_id(a0)		; increment sparkle counter
+		andi.b	#$E,sparkle_id(a0)		; limit to entries in Sign_SparkPos
+		lea	Sign_SparkPos(pc,d0.w),a2		; load sparkle position data
+
+		bsr.w	FindFreeObj			; find a free object slot
+		bne.s	.return				; if object RAM is full, branch
+		_move.b	#id_Rings,obID(a1)		; load rings object to use as sparkle effect
+		move.b	#6,obRoutine(a1)		; set to Ring_Sparkle routine
+
+		move.b	(a2)+,d0			; get next X-position from Sign_SparkPos
+		ext.w	d0				; extend position delta to word
+		add.w	obX(a0),d0			; add signposts's base X-position
+		move.w	d0,obX(a1)			; set result as X-position for sparkle
+		move.b	(a2)+,d0			; get next Y-position from Sign_SparkPos
+		ext.w	d0				; extend position delta to word
+		add.w	obY(a0),d0			; add signposts's base Y-position
+		move.w	d0,obY(a1)			; set result as Y-position for sparkle
+
+		move.l	#Map_Ring,obMap(a1)		; set sparkle mappings
+		move.w	#ArtTile_Ring|Tile_Pal2,obGfx(a1)	; set sparkle art tile
+		move.b	#sprite_cam_field,obRender(a1)		; set to playfield positioning mode
+		move.b	#2,obPriority(a1)		; set sprite priority
+		move.b	#8,obActWid(a1)			; set display width
+
+	.return:
+		rts				; return to display
+
 ; ===========================================================================
+Sign_SparkPos:	; x-pos, y-pos
+		dc.b -$18,-$10	; $0
+		dc.b	8,   8	; $2
+		dc.b -$10,   0	; $4
+		dc.b  $18,  -8	; $6
+		dc.b	0,  -8	; $8
+		dc.b  $10,   0	; $A
+		dc.b -$18,   8	; $C
+		dc.b  $18, $10	; $E
+; ===========================================================================
+
 Sign_SonicRun:	; Routine 6
 		move.b	#1,(f_lockctrl).w	; lock controls
 		clr.w	(v_jpadhold2).w		; clear inputs before locking controls
@@ -101,7 +115,7 @@ Sign_SonicRun:	; Routine 6
 		tst.b	obID(a1)		; has Sonic been deleted (because he entered the giant ring)?
 		beq.s	Sign_LoadEndCards		; if yes, branch
 		btst	#1,obStatus(a1)		; is Sonic still in the air?
-		bne.w	locret_ECEE			; if yes, wait until he has landed
+		bne.w	Sign_Return			; if yes, wait until he has landed
 
 		moveq	#0,d0			; set d0 to 0
 		move.w	d0,obInertia(a1)	; clear Sonic's ground inertia
@@ -112,88 +126,131 @@ Sign_SonicRun:	; Routine 6
 Sign_LoadEndCards:
 		addq.b	#2,obRoutine(a0)			; advance to Sign_Exit (GotThroughAct is only run once)
 		; continue to GotThroughAct...
+
 ; ---------------------------------------------------------------------------
-; Subroutine to	 set up bonuses at the end of an	 act
+; Subroutine to set up bonuses at the end of an act
 ; ---------------------------------------------------------------------------
-; ||||||||||||||| S U B	 R O U T	 I N E |||||||||||||||||||||||||||||||||||||||
+
 GotThroughAct:
-		tst.b	 (v_endcard).w
-		bne.s	 locret_ECEE
-		move.w	 (v_limitright2).w,(v_limitleft2).w
-		clr.b	 (v_invinc).w	 ; disable invincibility
-		clr.b	(v_supersonic).w			; <-- add: revert Super Sonic
-		clr.w	(v_ssframe).w				; <-- add: clear ring-drain timer
+		tst.b	(v_endcard).w			; are end cards already loaded?
+		bne.s	Sign_Return			; if yes, don't load them again
+
+		; Setup end card sequence
+		move.w	(v_limitright2).w,(v_limitleft2).w	; set left level boundary to be the same as the right one
+		clr.b	(v_invinc).w			; disable invincibility
+
+		clr.b	(v_supersonic).w		; <-- add: revert Super Sonic
+		clr.w	(v_ssframe).w			; <-- add: clear ring-drain timer
 		move.w	#son_maxspeed,(v_sonspeedmax).w		; <-- add: restore normal top speed
 		move.w	#son_acceleration,(v_sonspeedacc).w	; <-- add: restore normal acceleration
 		move.w	#son_deceleration,(v_sonspeeddec).w	; <-- add: restore normal deceleration
-		clr.b	 (f_timecount).w	 ; stop time counter
-		move.b	 #id_GotThroughCard,(v_endcard).w
-		jsr	(Got_LoadArt).l				; load end-of-level title card graphics
-		move.b	 #1,(f_endactbonus).w
-		moveq	 #0,d0
-		move.b	 (v_timemin).w,d0
-		mulu.w	 #60,d0		; convert minutes to seconds
-		moveq	 #0,d1
-		move.b	 (v_timesec).w,d1
-		add.w	 d1,d0		; add up your time
-		divu.w	 #15,d0		; divide by 15
-		moveq	 #$14,d1
-		cmp.w	 d1,d0		; is time 5 minutes or higher?
-		bcs.s	 .hastimebonus	 ; if not, branch
-		move.w	 d1,d0		; use minimum time bonus (0)
-	 .hastimebonus:
-		add.w	 d0,d0
-		move.w	 TimeBonuses(pc,d0.w),(v_timebonus).w ; set time bonus
-		move.w	 (v_rings).w,d0	 ; load number of rings
-		mulu.w	 #10,d0		; multiply by 10
-		move.w	 d0,(v_ringbonus).w ; set ring bonus
-		move.w	#bgm_Fade,d0
-		jsr	(QueueSound2).l	; fade-out music
-locret_ECEE:
-		rts
+
+		clr.b	(f_timecount).w			; stop time counter
+		move.b	#id_GotThroughCard,(v_endcard).w	; load end card object (and prevent this routine from running again)
+		jsr	(Got_LoadArt).l			; load end-of-level title card graphics
+		move.b	#1,(f_endactbonus).w		; update bonus HUD for pre-tally display
+
+	; Time Bonus
+	if FixBugs
+		; Time doesn't update while Debug Mode is enabled, which always results
+		; in an annoying, unskippable 50,000 points time bonus with it enabled.
+		tst.w	(f_debugmode).w			; is debug mode enabled?
+		bne.s	.ringBonus			; if yes, skip time bonus
+	endif
+		moveq	#0,d0				; clear d0 (minutes are a byte)
+		move.b	(v_timemin).w,d0		; get minutes part of time counter
+		mulu.w	#60,d0				; convert minutes to seconds
+		moveq	#0,d1				; clear d1 (seconds are a byte)
+		move.b	(v_timesec).w,d1		; get seconds part of time counter
+		add.w	d1,d0				; d0 = total time in seconds level took to beat
+		divu.w	#15,d0				; divide by 15 seconds per time bonus entry, d0 is now an index
+		moveq	#(NoTimeBonus-TimeBonuses)/2,d1		; get number of time bonus array entries (=20)
+		cmp.w	d1,d0				; did level take more than 5 minutes to beat?
+		blo.s	.getTimeBonus			; if not, branch
+		move.w	d1,d0				; use last time bonus entry (0 points)
+	.getTimeBonus:
+		add.w	d0,d0				; double for word-based indexing
+		move.w	TimeBonuses(pc,d0.w),(v_timebonus).w	; retrieve time bonus value
+
+	; Ring Bonus
+	.ringBonus:
+		move.w	(v_rings).w,d0			; load number of rings
+		mulu.w	#10,d0				; multiply by 10
+		move.w	d0,(v_ringbonus).w		; set ring bonus
+
+		; SFX
+		move.w	#bgm_GotThrough,d0		; set "Sonic got through" music
+		jsr	(QueueSound2).l			; play it
+
+; locret_ECEE:
+Sign_Return:
+		rts				; return to display
 ; End of function GotThroughAct
+
 ; ===========================================================================
-TimeBonuses:	 dc.w 5000, 5000, 1000, 500, 400, 400, 300, 300,	 200, 200
-		dc.w 200, 200, 100, 100, 100, 100, 50, 50, 50, 50, 0
+TimeBonuses:	dc.w 5000	; 0:00 - 0:14
+		dc.w 5000	; 0:15 - 0:29
+		dc.w 1000	; 0:30 - 0:44
+		dc.w 500	; 0:45 - 0:59
+		dc.w 400	; 1:00 - 1:14
+		dc.w 400	; 1:15 - 1:29
+		dc.w 300	; 1:30 - 1:44
+		dc.w 300	; 1:45 - 1:59
+		dc.w 200	; 2:00 - 2:14
+		dc.w 200	; 2:15 - 2:29
+		dc.w 200	; 2:30 - 2:44
+		dc.w 200	; 2:45 - 2:59
+		dc.w 100	; 3:00 - 3:14
+		dc.w 100	; 3:15 - 3:29
+		dc.w 100	; 3:30 - 3:44
+		dc.w 100	; 3:45 - 3:59
+		dc.w 50		; 4:00 - 4:14
+		dc.w 50		; 4:15 - 4:29
+		dc.w 50		; 4:30 - 4:44
+		dc.w 50		; 4:45 - 4:59
+NoTimeBonus:	dc.w 0		; 5:00 - 9:59 (no points)
 ; ===========================================================================
-Sign_Exit:	 ; Routine 8
-		rts
+
 ; ---------------------------------------------------------------------------
 ; Signpost dynamic pattern loading subroutine
 ; ---------------------------------------------------------------------------
 Sign_LoadGfx:
-		moveq	#0,d0
-		move.b	obFrame(a0),d0	 ; load frame number
-		move.l	#Art_SignPost,d6
-		lea	(DPLC_Sign).l,a2
-		add.w	d0,d0
-		adda.w	(a2,d0.w),a2
-		moveq	#0,d5
-		move.b	(a2)+,d5		; read "number of entries" value
-		subq.w	#1,d5
-		bmi.s	.Return ; if zero, branch
-		move.w	#$D000,d4
+		moveq   #0,d0
+		move.b  obFrame(a0),d0	; load frame number
+		move.l  #Art_SignPost,d6
+		lea	 (DPLC_Sign).l,a2
+		add.w   d0,d0
+		adda.w  (a2,d0.w),a2
+		moveq   #0,d5
+		move.b  (a2)+,d5		  ; read "number of entries" value
+		subq.w  #1,d5
+		bmi.s   .Return ; if zero, branch
+		move.w  #$D000,d4
 .ReadEntry:
-		moveq	#0,d1
-		move.b	(a2)+,d1
-		lsl.w	#8,d1
-		move.b	(a2)+,d1
-		move.w	d1,d3
-		lsr.w	#8,d3
-		andi.w	#$F0,d3
-		addi.w	#$10,d3
-		andi.w	#$FFF,d1
-		lsl.l	#5,d1
-		add.l	d6,d1
-		move.w	d4,d2
-		add.w	d3,d4
-		add.w	d3,d4
-		jsr	(QueueDMATransfer).l		 ; Change to "Add_To_Dma" or "DMA_68KtoVRAM", if you use another DMA Queue
-		dbf	d5,.ReadEntry	; repeat for number of entries
+		moveq   #0,d1
+		move.b  (a2)+,d1
+		lsl.w   #8,d1
+		move.b  (a2)+,d1
+		move.w  d1,d3
+		lsr.w   #8,d3
+		andi.w  #$F0,d3
+		addi.w  #$10,d3
+		andi.w  #$FFF,d1
+		lsl.l   #5,d1
+		add.l   d6,d1
+		move.w  d4,d2
+		add.w   d3,d4
+		add.w   d3,d4
+		jsr	 (QueueDMATransfer).l		   ; Change to "Add_To_Dma" or "DMA_68KtoVRAM", if you use another DMA Queue
+		dbf	 d5,.ReadEntry  ; repeat for number of entries
 .Return:
 		rts
 ; ===========================================================================
 
+Sign_Exit:	; Routine 8
+		rts				; return to display
+; ===========================================================================
+
 		include	"_anim/Signpost.asm"
 Map_Sign:	include	"_maps/Signpost.asm"
-DPLC_Sign:	include	"_maps\Signpost - Dynamic Gfx Script.asm"
+DPLC_Sign:	include	"_maps/Signpost - Dynamic Gfx Script.asm"

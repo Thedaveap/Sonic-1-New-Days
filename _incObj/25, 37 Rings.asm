@@ -87,7 +87,6 @@ Ring_Main:	; Routine 0
 		move.w	obY(a0),d3				; remember base Y-position
 		lsr.b	#1,d4					; shift out first ring collected bit
 		bcs.s	Ring_NextRing				; has the first ring already been collected? if yes, skip spawning it
-		bclr	#7,(a2)					; clear respawn block flag so ring group can spawn again
 		bra.s	Ring_SpawnRing				; spawn first ring object
 ; ===========================================================================
 
@@ -128,7 +127,7 @@ Ring_SpawningDone:
 ; ---------------------------------------------------------------------------
 
 Ring_Animate:
-		bsr.w	DisplaySprite
+		bra.w	DisplaySprite
 
 		tst.b	$35(a0)
 		bne.s	RingCheckAttractedAgain
@@ -163,16 +162,16 @@ RingCheckAttractedAgain:
 		bne.s	MakeAttractedRingsMove
 		move.b	#$37,obID(a0)		; If not, change object
 		move.b	#2,obRoutine(a0)
+		move.b	#-1,(v_ani3_time).w
 MakeAttractedRingsMove:
 		bra.w	AttractedRing_Move
 Ring_AnimatePart2:
-		out_of_range.s	.offscreen,ring_origX(a0)
-		bra.w	DisplaySprite
+		out_of_range.w	.offscreen,ring_origX(a0)
 
 .offscreen:
-		respawn_entry.w	DeleteObject
+		respawn_entry.w	Ring_Delete
 		bclr	#7,(a2)
-		bra.w	DeleteObject
+		bra.w	Ring_Delete
 ; ===========================================================================
 
 Ring_Collect:	; Routine 4 (set from ReactToItem)
@@ -196,51 +195,51 @@ Ring_Delete:	; Routine 8
 		bra.w	DeleteObject				; delete this ring
 
 AttractedRing_Move:
-		; Move on X axis
-		move.w	#$30,d1
-		move.w	(v_player+obX).w,d0
-		cmp.w	obX(a0),d0
-		bhs.s	AttractedRing_MoveRight	; If ring is to the left of the player, branch
+        ; Move on X axis
+        move.w    #$30,d1
+        move.w    (v_player+obX).w,d0
+        cmp.w    obX(a0),d0
+        bhs.s    AttractedRing_MoveRight    ; If ring is to the left of the player, branch
 
-		neg.w	d1
-		tst.w	obVelX(a0)
-		bmi.s	AttractedRing_ApplyMovementX
-		add.w	d1,d1
-		add.w	d1,d1
-		bra.s	AttractedRing_ApplyMovementX
+        neg.w    d1
+        tst.w    obVelX(a0)
+        bmi.s    AttractedRing_ApplyMovementX
+        add.w    d1,d1
+        add.w    d1,d1
+        bra.s    AttractedRing_ApplyMovementX
 ; ---------------------------------------------------------------------------
 
 AttractedRing_MoveRight:
-		tst.w	obVelX(a0)
-		bpl.s	AttractedRing_ApplyMovementX
-		add.w	d1,d1
-		add.w	d1,d1
+        tst.w    obVelX(a0)
+        bpl.s    AttractedRing_ApplyMovementX
+        add.w    d1,d1
+        add.w    d1,d1
 
 AttractedRing_ApplyMovementX:
-		add.w	d1,obVelX(a0)
-		; Move on Y axis
-		move.w	#$30,d1
-		move.w	(v_player+obY).w,d0
-		cmp.w	obY(a0),d0
-		bhs.s	AttractedRing_MoveUp	; If ring is below the player, branch
+        add.w    d1,obVelX(a0)
+        ; Move on Y axis
+        move.w    #$30,d1
+        move.w    (v_player+obY).w,d0
+        cmp.w    obY(a0),d0
+        bhs.s    AttractedRing_MoveUp    ; If ring is below the player, branch
 
-		neg.w	d1
-		tst.w	obVelY(a0)
-		bmi.s	AttractedRing_ApplyMovementY
-		add.w	d1,d1
-		add.w	d1,d1
-		bra.s	AttractedRing_ApplyMovementY
+        neg.w    d1
+        tst.w    obVelY(a0)
+        bmi.s    AttractedRing_ApplyMovementY
+        add.w    d1,d1
+        add.w    d1,d1
+        bra.s    AttractedRing_ApplyMovementY
 ; ---------------------------------------------------------------------------
 
 AttractedRing_MoveUp:
-		tst.w	obVelY(a0)
-		bpl.s	AttractedRing_ApplyMovementY
-		add.w	d1,d1
-		add.w	d1,d1
+        tst.w    obVelY(a0)
+        bpl.s    AttractedRing_ApplyMovementY
+        add.w    d1,d1
+        add.w    d1,d1
 
 AttractedRing_ApplyMovementY:
-		add.w	d1,obVelY(a0)
-		jmp	(SpeedToPos).l
+        add.w    d1,obVelY(a0)
+        jmp    (SpeedToPos).l
 ; End of function AttractedRing_Move
 
 ; ===========================================================================
@@ -426,6 +425,13 @@ RLoss_Bounce:	; Routine 2
 	else
 		blo.s	RLoss_Delete				; if yes, delete ring
 	endif
+		move.b	obDelayAni(a0),d0			; get remaining lifetime for ring
+		cmpi.b	#80,d0					; is ring close to despawning? (80 frames = roughly 1.3 seconds)
+		bhs.s	.show					; if not, show ring
+		andi.b	#1,d0					; are we currently on an even frame?
+		beq.s	.show					; if yes, show ring
+		rts						; otherwise, hide ring this frame
+.show:
 		bra.w	DisplaySprite				; display this ring
 ; ===========================================================================
 

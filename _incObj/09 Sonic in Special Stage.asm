@@ -43,14 +43,13 @@ SonicSS_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)			; set to SonicSS_Control
 		move.b	#sonic_roll_height,obHeight(a0)		; set rolling height
 		move.b	#sonic_roll_width,obWidth(a0)		; set rolling width
-		move.l	#Map_Sonic,obMap(a0)			; set mappings
+		move.l	(v_characterassets+Asset_SonicMaps).w,obMap(a0)	; load character mappings
 		move.w	#ArtTile_Sonic,obGfx(a0)		; set VRAM location
 		move.b	#sprite_cam_field,obRender(a0)		; set to playfield-positioned mode
 		move.b	#0,obPriority(a0)			; set sprite priority to top
-
 		move.b	#id_Roll,obAnim(a0)			; set to rolling animation
-		bset	#2,obStatus(a0)				; set rolling flag
-		bset	#1,obStatus(a0)				; set in-air flag
+		bset	#status_rolling_bit,obStatus(a0)	; set rolling flag
+		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag
 ; ---------------------------------------------------------------------------
 
 ; Obj09_ChkDebug: SonicSS_ChkDebug:
@@ -74,7 +73,7 @@ SonicSS_NoDebug:
 
 		moveq	#0,d0					; clear d0
 		move.b	obStatus(a0),d0				; get Sonic's status flags
-		andi.w	#%0010,d0				; limit to "is in air" flag
+		andi.w	#status_in_air,d0			; limit to "is in air" flag
 		move.w	SonicSS_Modes(pc,d0.w),d1		; use that as routine counter for the correct mode
 		jsr	SonicSS_Modes(pc,d1.w)			; jump to that mode
 
@@ -102,7 +101,7 @@ SonicSS_OnWall:	; While Sonic is touching a solid block
 
 ; Obj09_InAir:
 SonicSS_InAir:	; While Sonic is airborne from jumping or falling
-		bsr.w	SonicSS_JumpHeight
+		bsr.w	SonicSS_JumpHeight		; (disabled code) would have allowed to granularly control jump height
 		bsr.w	SonicSS_Move				; update position based on button inputs
 		bsr.w	SonicSS_Fall				; apply gravity based on stage rotation
 ; ---------------------------------------------------------------------------
@@ -211,7 +210,7 @@ SonicSS_AngleSpeed:
 
 ; Obj09_MoveLeft:
 SonicSS_MoveLeft:
-		bset	#0,obStatus(a0)				; set X-flip flag (Sonic is facing left)
+		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (Sonic is facing left)
 
 		move.w	obInertia(a0),d0			; get Sonic's current ground speed
 		beq.s	.accelerate				; is Sonic standing still? if yes, branch
@@ -252,7 +251,7 @@ SonicSS_MoveLeft:
 
 ; Obj09_MoveRight:
 SonicSS_MoveRight:
-		bclr	#0,obStatus(a0)				; clear X-flip flag (Sonic is facing right)
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (Sonic is facing right)
 
 		move.w	obInertia(a0),d0			; get Sonic's current ground speed
 		bmi.s	.changedirection			; has Sonic changed direction? if yes, branch
@@ -298,6 +297,7 @@ SonicSS_Jump:
 		beq.s	SonicSS_NoJump				; if not, branch
 
 		move.b	(v_ssangle).w,d0			; get current angle of the special stage rotation
+;		andi.b	#$FC,d0					; snap to nearest multiple of 4 to match stage rotation
 		neg.b	d0					; negate for sine calculation
 		subi.b	#$40,d0					; rotate it perpendicularly for jump trajectory
 		jsr	(CalcSine).l				; get sine and cosine values based on angle
@@ -308,7 +308,7 @@ SonicSS_Jump:
 		asr.l	#8,d0					; shift result to lower word
 		move.w	d0,obVelY(a0)				; set result as new Y speed
 
-		bset	#1,obStatus(a0)				; set in-air flag
+		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag
 		bset	#7,obStatus(a0)	; set "Sonic has jumped" flag
 
 		move.w	#sfx_Jump,d0				; set jump sound
@@ -327,14 +327,13 @@ SonicSS_NoJump:
 
 ; Obj09_JumpHeight:
 SonicSS_JumpHeight:
-                tst.b   (f_demo).w                        ; are we on demo(or in ending)?
-                bne.s   .return                      ; if yes, branch
 		move.b	(v_jpadhold2).w,d0	; is the jump button up?
 		andi.b	#btnABC,d0
 		bne.s	.return			; if not, branch to return
 		btst	#7,obStatus(a0)		; did Sonic jump or is he just falling or hit by a bumper?
 		beq.s	.return			; if not, branch to return
 		move.b	(v_ssangle).w,d0	; get SS angle
+;		andi.b	#$FC,d0
 		neg.b	d0
 		subi.b	#$40,d0
 		jsr	(CalcSine).l			
@@ -348,6 +347,7 @@ SonicSS_JumpHeight:
 		cmpi.w	#$400,d1		; compare the combined speed with the jump release speed
 		ble.s	.return			; if it's less, branch to return
 		move.b	(v_ssangle).w,d0
+;		andi.b	#$FC,d0
 		neg.b	d0
 		subi.b	#$40,d0
 		jsr	(CalcSine).l
@@ -362,7 +362,6 @@ SonicSS_JumpHeight:
 	.return:
 		rts
 ; End of function SonicSS_JumpHeight
-
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -461,6 +460,7 @@ SonicSS_Fall:
 		move.l	obY(a0),d2				; get Sonic's current Y position
 		move.l	obX(a0),d3				; get Sonic's current X position
 		move.b	(v_ssangle).w,d0			; get current angle of the special stage rotation
+;		andi.b	#$FC,d0					; snap to nearest multiple of 4 to match stage rotation
 		jsr	(CalcSine).l				; get sine and cosine values based on angle
 
 		move.w	obVelX(a0),d4				; get Sonic's current X velocity
@@ -480,7 +480,7 @@ SonicSS_Fall:
 		sub.l	d0,d3					; undo X delta addition
 		moveq	#0,d0					; clear d0
 		move.w	d0,obVelX(a0)				; stop Sonic's horizonal momentum
-		bclr	#1,obStatus(a0)				; clear in-air flag
+		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
 
 		add.l	d1,d2					; add new Y delta to target Y position
 		bsr.w	SonicSS_FindWall			; check if the new result would make Sonic clip through a floor wall
@@ -499,7 +499,7 @@ SonicSS_Fall:
 		sub.l	d1,d2					; undo Y delta addition
 		moveq	#0,d1					; clear d1
 		move.w	d1,obVelY(a0)				; stop Sonic's vertical momentum
-		bclr	#1,obStatus(a0)				; clear in-air flag
+		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
 
 ; loc_1BCC6:
 .nofloor:
@@ -516,7 +516,7 @@ SonicSS_Fall:
 		asr.l	#8,d1					; shift new Y speed back to word range
 		move.w	d0,obVelX(a0)				; set new X velocity
 		move.w	d1,obVelY(a0)				; set new Y velocity
-		bset	#1,obStatus(a0)				; set in-air flag
+		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag
 		rts						; return
 ; End of function SonicSS_Fall
 
@@ -822,7 +822,7 @@ SonicSS_ChkBumper:
 		asr.l	#8,d0					; move result to lower word
 		move.w	d0,obVelY(a0)				; set final result to Sonic's Y-speed
 
-		bset	#1,obStatus(a0)				; set in-air flag
+		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag
 		bclr	#7,obStatus(a0)	; clear "Sonic has jumped" flag
 
 		bsr.w	SS_FindFreeAnimationSlot		; find a free animation slot

@@ -18,47 +18,47 @@
 ; - Special Stage Results Text must only be 20 characters or less
 ; ---------------------------------------------------------------------------
 
-TitleCard_GHZ1:	equ "GREEN HILL"
-TitleCard_GHZ2:	equ "GREEN HILL"
-TitleCard_GHZ3:	equ "GREEN HILL"
-TitleCard_GHZ4:	equ "GREEN HILL"
+TitleCard_GHZ1:	equ "Green Hill"
+TitleCard_GHZ2:	equ "Green Hill"
+TitleCard_GHZ3:	equ "Green Hill"
+TitleCard_GHZ4:	equ "Green Hill"
 
-TitleCard_MZ1:	equ "MARBLE"
-TitleCard_MZ2:	equ "MARBLE"
-TitleCard_MZ3:	equ "MARBLE"
-TitleCard_MZ4:	equ "MARBLE"
+TitleCard_MZ1:	equ "Marble"
+TitleCard_MZ2:	equ "Marble"
+TitleCard_MZ3:	equ "Marble"
+TitleCard_MZ4:	equ "Marble"
 
-TitleCard_SYZ1:	equ "SPRING YARD"
-TitleCard_SYZ2:	equ "SPRING YARD"
-TitleCard_SYZ3:	equ "SPRING YARD"
-TitleCard_SYZ4:	equ "SPRING YARD"
+TitleCard_SYZ1:	equ "Spring Yard"
+TitleCard_SYZ2:	equ "Spring Yard"
+TitleCard_SYZ3:	equ "Spring Yard"
+TitleCard_SYZ4:	equ "Spring Yard"
 
-TitleCard_LZ1:	equ "LABYRINTH"
-TitleCard_LZ2:	equ "LABYRINTH"
-TitleCard_LZ3:	equ "LABYRINTH"
-TitleCard_LZ4:	equ "SCRAP BRAIN"	; LZ4 is SBZ3
+TitleCard_LZ1:	equ "Labyrinth"
+TitleCard_LZ2:	equ "Labyrinth"
+TitleCard_LZ3:	equ "Labyrinth"
+TitleCard_LZ4:	equ "Scrap Brain"	; LZ4 is SBZ3
 
-TitleCard_SLZ1:	equ "STAR LIGHT"
-TitleCard_SLZ2:	equ "STAR LIGHT"
-TitleCard_SLZ3:	equ "STAR LIGHT"
-TitleCard_SLZ4:	equ "STAR LIGHT"
+TitleCard_SLZ1:	equ "Star Light"
+TitleCard_SLZ2:	equ "Star Light"
+TitleCard_SLZ3:	equ "Star Light"
+TitleCard_SLZ4:	equ "Star Light"
 
-TitleCard_SBZ1:	equ "SCRAP BRAIN"
-TitleCard_SBZ2:	equ "SCRAP BRAIN"
-TitleCard_SBZ3:	equ "FINAL"		; SBZ3 is FZ
-TitleCard_SBZ4:	equ "SCRAP BRAIN"
+TitleCard_SBZ1:	equ "Scrap Brain"
+TitleCard_SBZ2:	equ "Scrap Brain"
+TitleCard_SBZ3:	equ "Final"		; SBZ3 is FZ
+TitleCard_SBZ4:	equ "Scrap Brain"
 
-TitleCard_Zone:	equ "ZONE"
-TitleCard_UseLowerAct: equ 0	; 0 = ACT // 1 = Act
+TitleCard_Zone:	equ "Zone"
+TitleCard_UseLowerAct: equ 1	; 0 = ACT // 1 = Act
 
 ; ---------------------------------------------------------------------------
 
-TitleCard_SonicHas:	equ "SONIC HAS"
-TitleCard_Passed:	equ "PASSED"
+TitleCard_SonicHas:	equ "Sonic Has"
+TitleCard_Passed:	equ "Passed"
 
-TitleCard_SpecialStage:	 equ "YOU FAILED"
-TitleCard_ChaosEmeralds: equ "CHAOS EMERALD"
-TitleCard_GotThemAll:	 equ "SONIC GOT THEM ALL"
+TitleCard_SpecialStage:	 equ "Special Stage"
+TitleCard_ChaosEmeralds: equ "Chaos Emeralds"
+TitleCard_GotThemAll:	 equ "Sonic Got Them All"
 
 ; ---------------------------------------------------------------------------
 ; ===========================================================================
@@ -397,30 +397,30 @@ __LABEL___ConData: label *	; create ConData
 ; ---------------------------------------------------------------------------
 
 Map_Card:	mappingsTable
-	mappingsTableEntry.w	TTLCard_GHZ1	; GREEN HILL Zone 1
-	mappingsTableEntry.w	TTLCard_GHZ2	; GREEN HILL Zone 2
-	mappingsTableEntry.w	TTLCard_GHZ3	; GREEN HILL Zone 3
-	mappingsTableEntry.w	TTLCard_GHZ4	; GREEN HILL Zone 4
-	mappingsTableEntry.w	TTLCard_LZ1	; LABYRINTH Zone 1
-	mappingsTableEntry.w	TTLCard_LZ2	; LABYRINTH Zone 2
-	mappingsTableEntry.w	TTLCard_LZ3	; LABYRINTH Zone 3
-	mappingsTableEntry.w	TTLCard_LZ4	; LABYRINTH Zone 4 (SCRAP BRAIN Zone 3)
-	mappingsTableEntry.w	TTLCard_MZ1	; MARBLE Zone 1
-	mappingsTableEntry.w	TTLCard_MZ2	; MARBLE Zone 2
-	mappingsTableEntry.w	TTLCard_MZ3	; MARBLE Zone 3
-	mappingsTableEntry.w	TTLCard_MZ4	; MARBLE Zone 4
-	mappingsTableEntry.w	TTLCard_SLZ1	; STAR LIGHT Zone 1
-	mappingsTableEntry.w	TTLCard_SLZ2	; STAR LIGHT Zone 2
-	mappingsTableEntry.w	TTLCard_SLZ3	; STAR LIGHT Zone 3
-	mappingsTableEntry.w	TTLCard_SLZ4	; STAR LIGHT Zone 4
-	mappingsTableEntry.w	TTLCard_SYZ1	; SPRING YARD Zone 1
-	mappingsTableEntry.w	TTLCard_SYZ2	; SPRING YARD Zone 2
-	mappingsTableEntry.w	TTLCard_SYZ3	; SPRING YARD Zone 3
-	mappingsTableEntry.w	TTLCard_SYZ4	; SPRING YARD Zone 4
-	mappingsTableEntry.w	TTLCard_SBZ1	; SCRAP BRAIN Zone 1
-	mappingsTableEntry.w	TTLCard_SBZ2	; SCRAP BRAIN Zone 2
-	mappingsTableEntry.w	TTLCard_SBZ3	; SCRAP BRAIN Zone 3 (Final Zone)
-	mappingsTableEntry.w	TTLCard_SBZ4	; SCRAP BRAIN Zone 4
+	mappingsTableEntry.w	TTLCard_GHZ1	; Green Hill Zone 1
+	mappingsTableEntry.w	TTLCard_GHZ2	; Green Hill Zone 2
+	mappingsTableEntry.w	TTLCard_GHZ3	; Green Hill Zone 3
+	mappingsTableEntry.w	TTLCard_GHZ4	; Green Hill Zone 4
+	mappingsTableEntry.w	TTLCard_LZ1	; Labyrinth Zone 1
+	mappingsTableEntry.w	TTLCard_LZ2	; Labyrinth Zone 2
+	mappingsTableEntry.w	TTLCard_LZ3	; Labyrinth Zone 3
+	mappingsTableEntry.w	TTLCard_LZ4	; Labyrinth Zone 4 (Scrap Brain Zone 3)
+	mappingsTableEntry.w	TTLCard_MZ1	; Marble Zone 1
+	mappingsTableEntry.w	TTLCard_MZ2	; Marble Zone 2
+	mappingsTableEntry.w	TTLCard_MZ3	; Marble Zone 3
+	mappingsTableEntry.w	TTLCard_MZ4	; Marble Zone 4
+	mappingsTableEntry.w	TTLCard_SLZ1	; Star Light Zone 1
+	mappingsTableEntry.w	TTLCard_SLZ2	; Star Light Zone 2
+	mappingsTableEntry.w	TTLCard_SLZ3	; Star Light Zone 3
+	mappingsTableEntry.w	TTLCard_SLZ4	; Star Light Zone 4
+	mappingsTableEntry.w	TTLCard_SYZ1	; Spring Yard Zone 1
+	mappingsTableEntry.w	TTLCard_SYZ2	; Spring Yard Zone 2
+	mappingsTableEntry.w	TTLCard_SYZ3	; Spring Yard Zone 3
+	mappingsTableEntry.w	TTLCard_SYZ4	; Spring Yard Zone 4
+	mappingsTableEntry.w	TTLCard_SBZ1	; Scrap Brain Zone 1
+	mappingsTableEntry.w	TTLCard_SBZ2	; Scrap Brain Zone 2
+	mappingsTableEntry.w	TTLCard_SBZ3	; Scrap Brain Zone 3 (Final Zone)
+	mappingsTableEntry.w	TTLCard_SBZ4	; Scrap Brain Zone 4
 	zonewarning Map_Card,4*2
 	mappingsTableEntry.w	TTLCard_Zone	; "ZONE" text
 	mappingsTableEntry.w	TTLCard_Act	; Act number
@@ -454,7 +454,7 @@ TTLCard_Zone:	maketitlecard TitleCard_Zone,1,1	; ZONE label (alternate tile offs
 
 TTLCard_Act:	spriteHeader	; "ACT" and number 1/2/3/4
 	spritePiece	-$14, 4, 3, 1, TTL_OvalTiles, 0, 0, 0, 0
-	spritePiece	 $08, -$C, 2, 3, TTL_OvalTiles+TTL_ActTxtTiles, 0, 0, 0, 0
+	spritePiece	 $08, -$C, 2, 3, TTL_OvalTiles+TTL_ActTxtTiles, 0, 0, 1, 0
 TTLCard_Act_End
 
 TTLCard_Oval:	spriteHeader	; Blue oval, updated tile offsets
@@ -536,32 +536,32 @@ TTLCard_Got_SonicHas:	maketitlecard TitleCard_SonicHas,1,1
 TTLCard_Got_Passed:	maketitlecard TitleCard_Passed,1,2
 
 TTLCard_Got_Score:	spriteHeader		; SCORE
-	spritePiece	-$50, -8, 4, 2, $14A, 0, 0, 1, 0	; "SCOR"
-	spritePiece	-$30, -8, 1, 2, $160, 0, 0, 1, 0	; "E"
+	spritePiece	-$50, -8, 4, 2, $14A, 0, 0, 0, 0	; "SCOR"
+	spritePiece	-$30, -8, 1, 2, $160, 0, 0, 0, 0	; "E"
 	spritePiece	-$33, -9, 2, 1, TTL_SmOval, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$34, -1, 2, 1, TTL_SmOval, 1, 1, 0, 0	; Small oval (lower half)
-	spritePiece	 $18, -8, 3, 2, $164, 0, 0, 1, 0	; Tally (first four digits)
-	spritePiece	 $30, -8, 4, 2, $16A, 0, 0, 1, 0	; Tally (last four digits)
+	spritePiece	 $18, -8, 3, 2, $164, 0, 0, 0, 0	; Tally (first four digits)
+	spritePiece	 $30, -8, 4, 2, $16A, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_Got_Score_End
 
 TTLCard_Got_TBonus:	spriteHeader		; TIME BONUS
-	spritePiece	-$50, -8, 4, 2, $15A, 0, 0, 1, 0	; "TIME"
-	spritePiece	-$27, -7, 4, 2, TTL_BONU, 0, 0, 1, 0	; "BONU"
-	spritePiece	-$08, -8, 1, 2, $14A, 0, 0, 1, 0	; "S"
+	spritePiece	-$50, -8, 4, 2, $15A, 0, 0, 0, 0	; "TIME"
+	spritePiece	-$27, -7, 4, 2, TTL_BONU, 0, 0, 0, 0	; "BONU"
+	spritePiece	-$07, -8, 1, 2, $14A, 0, 0, 0, 0	; "S"
 	spritePiece	-$0A, -9, 2, 1, TTL_SmOval, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$0B, -1, 2, 1, TTL_SmOval, 1, 1, 0, 0	; Small oval (lower half)
-	spritePiece	 $28, -$8, 4, 2, -$10, 0, 0, 1, 0	; Tally (first four digits)
-	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 1, 0	; Tally (last four digits)
+	spritePiece	 $28, -$8, 4, 2, -$10, 0, 0, 0, 0	; Tally (first four digits)
+	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_Got_TBonus_End
 
 TTLCard_Got_RBonus:	spriteHeader		; RING BONUS
-	spritePiece	-$50, -8, 4, 2, $152, 0, 0, 1, 0	; "RING"
-	spritePiece	-$27, -7, 4, 2, TTL_BONU, 0, 0, 1, 0	; "BONU"
-	spritePiece	-$08, -8, 1, 2, $14A, 0, 0, 1, 0	; "S"
+	spritePiece	-$50, -8, 4, 2, $152, 0, 0, 0, 0	; "RING"
+	spritePiece	-$27, -7, 4, 2, TTL_BONU, 0, 0, 0, 0	; "BONU"
+	spritePiece	-$07, -8, 1, 2, $14A, 0, 0, 0, 0	; "S"
 	spritePiece	-$0A, -9, 2, 1, TTL_SmOval, 0, 0, 0, 0	; Small oval (upper half)
 	spritePiece	-$0B, -1, 2, 1, TTL_SmOval, 1, 1, 0, 0	; Small oval (lower half)
-	spritePiece	 $28, -$8, 4, 2, -8, 0, 0, 1, 0		; Tally (first four digits)
-	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 1, 0	; Tally (last four digits)
+	spritePiece	 $28, -$8, 4, 2, -8, 0, 0, 0, 0		; Tally (first four digits)
+	spritePiece	 $48, -8, 1, 2, $170, 0, 0, 0, 0	; Tally (last four digits)
 TTLCard_Got_RBonus_End
 	even
 

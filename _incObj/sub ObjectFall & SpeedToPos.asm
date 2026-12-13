@@ -11,8 +11,8 @@ ObjectFall:
 		add.l	d0,obX(a0)				; add X speed to X position (note this affects the subpixel position)
 		asl.l	#8,d2					; shift velocity to line up with the middle 16 bits of the 32-bit position
 		add.l	d2,obY(a0)				; add Y speed to Y position (note this affects the subpixel position)
-		add.w	#$38,obVelY(a0)				; increase vertical speed (apply gravity)
-		rts					; return
+		add.w	#gravity,obVelY(a0)				; increase vertical speed (apply gravity)
+		rts
 ; End of function ObjectFall
 
 

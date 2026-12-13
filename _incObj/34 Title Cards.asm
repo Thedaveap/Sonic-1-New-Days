@@ -26,6 +26,7 @@ Card_LoadForZone:	; Routine 0
 		movea.l	a0,a1					; set this root object to become the level name card
 
 		moveq	#0,d0					; clear d0 (zone is a byte, we need words)
+		moveq	#0,d0					; clear d0 (zone is a byte, we need words)
 		move.b	(v_zone).w,d0				; get current zone ID and use it as index for mappings and config data
 		lsl.b	#2,d0					; quadruple (4 acts per zone)
 		add.b	(v_act).w,d0				; add act number
@@ -62,12 +63,7 @@ Card_Loop:
 
 ; Card_ChkPos:
 Card_MoveIn:	; Routine 2
-		move.w	card_mainX(a0),d1			; get target moving-in X-position
-		sub.w	obX(a0),d1				; calculate difference to current X-position
-		bpl.s	.pos					; is result positive? if yes, branch
-		neg.w	d1					; otherwise, make it positive
-	.pos:	lsr.w	#3,d1					; divide difference by 8
-		addq.w	#1,d1					; set lower cap speed to 1px/frame
+		moveq	#$10,d1					; set horizontal move-in speed
 		move.w	card_mainX(a0),d0			; get target moving in X-position
 		cmp.w	obX(a0),d0				; has item reached its target position?
 		beq.s	.checkOffScreen				; if yes, branch
@@ -108,15 +104,13 @@ Card_Wait:	; Routine 4/6
 
 ; Card_ChkPos2:
 Card_MoveOut:
+
+		static_assert (sprite_rendered_bit=7),ASSERT_BIT_EQ_7
+
 		tst.b	obRender(a0)				; is card off screen?
 		bpl.s	Card_ChangeArt				; if yes, branch
 
-		move.w	card_mainX(a0),d1			; get target moving-in X-position
-		sub.w	obX(a0),d1				; calculate difference to current X-position
-		bpl.s	.pos					; is result positive? if yes, branch
-		neg.w	d1					; otherwise, make it positive
-	.pos:	lsr.w	#2,d1					; divide difference by 4
-		addq.w	#1,d1					; set lower cap speed to 1px/frame
+		moveq	#2*$10,d1				; set horizontal move-out speed (twice as fast as moving in)
 		move.w	card_finalX(a0),d0			; get target moving-out X-position
 		cmp.w	obX(a0),d0				; has card reached the finish position?
 		beq.s	Card_ChangeArt				; if yes, branch
@@ -128,11 +122,21 @@ Card_MoveOut:
 
 	; .checkOffScreen:
 		move.w	obX(a0),d0				; get current x-position of card
+		bmi.s	.return					; if it's negative, don't display
 		cmpi.w	#$80+320+64,d0				; has card moved beyond $200 on x-axis (to the right)?
-		bgt.s	Card_ChangeArt				; if yes, branch
+	if FixBugs
+		; See above.
+		bgt.s	.return					; if yes, branch
 		cmpi.w	#$80-64+16,d0				; has card moved beyond $50 on the x-axis (to the left)?
-		ble.s	Card_ChangeArt				; if yes, branch
-		bra.w	DisplaySprite				; otherwise, keep displaying card
+		bgt.w	DisplaySprite				; if not, display card
+	else
+		bhs.s	.return					; if yes, branch
+		bra.w	DisplaySprite				; display card
+	endif
+
+	; locret_C412:
+	.return:
+		rts						; don't display card
 ; ===========================================================================
 
 Card_ChangeArt:
@@ -154,6 +158,13 @@ Card_ChangeArt:
 ; ===========================================================================
 
 
+; ===========================================================================
+; ---------------------------------------------------------------------------
+; Title card element setup data. Format:
+; - Y-position
+; - base routine number
+; - frame ID
+; ---------------------------------------------------------------------------
 Card_ItemData:
 		; Level Name
 		dc.w $D0
@@ -174,5 +185,3 @@ Card_ItemData:
 		dc.w $E0
 		dc.b 2
 		dc.b (ZoneCount*4)+2
-
-

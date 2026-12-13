@@ -19,10 +19,6 @@ local improved_dac_driver_compression = true
 
 local common = require "build_tools.lua.common"
 
--- Produce PCM and DPCM data.
-common.convert_pcm_files_in_directory("sound/dac/pcm")
-common.convert_dpcm_files_in_directory("sound/dac/dpcm")
-
 -- Build the ROM.
 local compression = improved_dac_driver_compression and "kosinski-optimised" or "kosinski"
 common.build_rom_and_handle_failure("sonic", "s1built", "", "-p=FF -z=0," .. compression .. ",Size_of_DAC_driver_guess,after", false, "https://github.com/sonicretro/s1disasm")
@@ -33,7 +29,6 @@ if not extra_tools then
     os.exit(false)
 end
 os.execute(extra_tools.convsym .. " sonic.lst s1built.bin -input as_lst -range 0 FFFFFF -exclude -filter \"(z.+)|(id_.+)|(plcid_.+)|(palid_.+)|(col_[0-9]+x.+)\" -a")
-
 
 -- Correct the ROM's header with a proper checksum and end-of-ROM value.
 common.fix_header("s1built.bin")

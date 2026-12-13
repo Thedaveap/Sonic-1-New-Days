@@ -3,9 +3,6 @@
 ; Constants
 ; ---------------------------------------------------------------------------
 
-Size_of_SegaPCM:	  equ $6978
-Size_of_DAC_driver_guess: equ $1760
-
 ; Clocks
 Master_Clock:		equ 53693175
 M68000_Clock:		equ Master_Clock/7
@@ -84,10 +81,6 @@ mapper_bank_7:		equ $A130FF
 security_addr:		equ $A14000
 security_flag:		equ $A14101
 
-; SRAM
-sram_start:		equ $200000+(AddressSRAM&1)
-sram_end:		equ $210000
-
 ; VDP registers
 vreg_mode1:		equ $8000				; mode 1 options register
 vreg_mode2:		equ $8100				; mode 2 options register
@@ -151,7 +144,7 @@ act4:			equ 3
 id_GHZ_act1:		equ (id_GHZ<<8)+act1			; $0000
 id_GHZ_act2:		equ (id_GHZ<<8)+act2			; $0001
 id_GHZ_act3:		equ (id_GHZ<<8)+act3			; $0002
-id_GHZ_act4:		equ (id_GHZ<<8)+act4	; $0003
+id_GHZ_act4:	equ (id_GHZ<<8)+act4	; $0003
 
 id_LZ_act1:		equ (id_LZ<<8)+act1			; $0100
 id_LZ_act2:		equ (id_LZ<<8)+act2			; $0101
@@ -236,6 +229,35 @@ sprite_customheight:	equ 1<<sprite_customheight_bit
 sprite_rawmappings:	equ 1<<sprite_rawmappings_bit
 sprite_rendered:	equ 1<<sprite_rendered_bit
 
+; Flags used by obStatus for most objects
+status_xflip_bit:	equ 0					; object's X-orientation. Does not affect sprite rendering
+status_yflip_bit:	equ 1					; object's Y-orientation. Does not affect sprite rendering
+;			equ 2					; unused
+status_on_object_bit:	equ 3					; set when Sonic is standing on the object
+;			equ 4					; unused
+status_pushing_bit:	equ 5					; set when Sonic is pushing the object
+;			equ 6					; unused
+status_defeated_bit:	equ 7					; set when the object is destroyed/defeated
+status_no_balance_bit:	equ status_defeated_bit			; don't play balancing animation when Sonic is at the object's edge
+
+status_xflip:		equ 1<<status_xflip_bit
+status_yflip:		equ 1<<status_yflip_bit
+status_on_object:	equ 1<<status_on_object_bit
+status_pushing:		equ 1<<status_pushing_bit
+status_defeated:	equ 1<<status_defeated_bit
+status_no_balance:	equ 1<<status_no_balance_bit
+
+; Flags used differently by Sonic's obStatus
+status_in_air_bit:	equ status_yflip_bit			; Sonic is in the air. Also used by block that floats in lava in MZ (see PushBlock and GeyserMaker)
+status_rolling_bit:	equ 2					; Sonic is in ball form, such as from jumping or rolling
+status_rolljumping_bit:	equ 4					; locks Sonic's horizontal control after jumping while rolling on the ground
+status_underwater_bit:	equ 6					; Sonic is under water
+
+status_in_air:		equ 1<<status_in_air_bit
+status_rolling:		equ 1<<status_rolling_bit
+status_rolljumping:	equ 1<<status_rolljumping_bit
+status_underwater:	equ 1<<status_underwater_bit
+
 ; Object variables
 obID:			equ 0					; object ID number
 obRender:		equ 1					; bitfield for x/y flip, display mode
@@ -305,8 +327,8 @@ sub9_mapframe:		equ subspr_data+next_subspr*7+5	; objoff_3F
 ; End of Sonic 2 variables
 
 ; Object variables used by Sonic
-double_jump_flag:	equ $2E					; flag for elemental shields
 victorypose:		equ $29					; flag set when Sonic should do his Sonic 3-styled victory pose
+double_jump_flag:	equ $2E					; flag for elemental shields
 homingattack:		equ $2F					; flag set during a homing attack / jump dash
 flashtime:		equ $30					; time between flashes after getting hit (2 bytes)
 invtime:		equ $32					; time left for invincibility (2 bytes)
@@ -321,6 +343,7 @@ restartime:		equ $3A					; time left before level restarts after dying (2 bytes)
 jumping:		equ $3C					; flag set while Sonic is jumping
 standonobject:		equ $3D					; object index Sonic stands on
 locktime:		equ $3E					; temporary D-Pad control lock timer (2 bytes)
+
 
 ; Sonic's collision sizes
 sonic_width:		equ 18/2				; Sonic's width
@@ -376,113 +399,6 @@ af2ndRoutine:		equ $FA	; increment 2nd routine counter
 
 aniXFlip:		equ $20 ; horizontally mirrors the current frame
 aniYFlip:		equ $40 ; vertically mirrors the current frame
-
-; Background music
-bgm__First:		equ $01
-bgm_GHZ:		equ ((ptr_mus81-MusicIndex)/4)+bgm__First
-bgm_LZ:			equ ((ptr_mus82-MusicIndex)/4)+bgm__First
-bgm_MZ:			equ ((ptr_mus83-MusicIndex)/4)+bgm__First
-bgm_SLZ:		equ ((ptr_mus84-MusicIndex)/4)+bgm__First
-bgm_SYZ:		equ ((ptr_mus85-MusicIndex)/4)+bgm__First
-bgm_SBZ:		equ ((ptr_mus86-MusicIndex)/4)+bgm__First
-bgm_Invincible:		equ ((ptr_mus87-MusicIndex)/4)+bgm__First
-bgm_ExtraLife:		equ ((ptr_mus88-MusicIndex)/4)+bgm__First
-bgm_SS:			equ ((ptr_mus89-MusicIndex)/4)+bgm__First
-bgm_Title:		equ ((ptr_mus8A-MusicIndex)/4)+bgm__First
-bgm_Ending:		equ ((ptr_mus8B-MusicIndex)/4)+bgm__First
-bgm_Boss:		equ ((ptr_mus8C-MusicIndex)/4)+bgm__First
-bgm_FZ:			equ ((ptr_mus8D-MusicIndex)/4)+bgm__First
-bgm_GotThrough:		equ ((ptr_mus8E-MusicIndex)/4)+bgm__First
-bgm_GameOver:		equ ((ptr_mus8F-MusicIndex)/4)+bgm__First
-bgm_Continue:		equ ((ptr_mus90-MusicIndex)/4)+bgm__First
-bgm_Credits:		equ ((ptr_mus91-MusicIndex)/4)+bgm__First
-bgm_Drowning:		equ ((ptr_mus92-MusicIndex)/4)+bgm__First
-bgm_Emerald:		equ ((ptr_mus93-MusicIndex)/4)+bgm__First
-bgm_SuperSonic:		equ ((ptr_mus94-MusicIndex)/4)+bgm__First
-bgm_Options:		equ ((ptr_mus95-MusicIndex)/4)+bgm__First
-bgm_GHZ2:		equ ((ptr_mus96-MusicIndex)/4)+bgm__First
-bgm_GHZ3:		equ ((ptr_mus97-MusicIndex)/4)+bgm__First
-bgm_SHZ:		equ ((ptr_mus98-MusicIndex)/4)+bgm__First
-bgm__Last:		equ ((ptr_musend-MusicIndex-4)/4)+bgm__First
-
-; Sound effects
-sfx__First:		equ $A0
-sfx_Jump:		equ ((ptr_sndA0-SoundIndex)/4)+sfx__First
-sfx_Lamppost:		equ ((ptr_sndA1-SoundIndex)/4)+sfx__First
-sfx_A2:			equ ((ptr_sndA2-SoundIndex)/4)+sfx__First
-sfx_Death:		equ ((ptr_sndA3-SoundIndex)/4)+sfx__First
-sfx_Skid:		equ ((ptr_sndA4-SoundIndex)/4)+sfx__First
-sfx_A5:			equ ((ptr_sndA5-SoundIndex)/4)+sfx__First
-sfx_HitSpikes:		equ ((ptr_sndA6-SoundIndex)/4)+sfx__First
-sfx_Push:		equ ((ptr_sndA7-SoundIndex)/4)+sfx__First
-sfx_SSGoal:		equ ((ptr_sndA8-SoundIndex)/4)+sfx__First
-sfx_SSItem:		equ ((ptr_sndA9-SoundIndex)/4)+sfx__First
-sfx_Splash:		equ ((ptr_sndAA-SoundIndex)/4)+sfx__First
-sfx_AB:			equ ((ptr_sndAB-SoundIndex)/4)+sfx__First
-sfx_HitBoss:		equ ((ptr_sndAC-SoundIndex)/4)+sfx__First
-sfx_Bubble:		equ ((ptr_sndAD-SoundIndex)/4)+sfx__First
-sfx_Fireball:		equ ((ptr_sndAE-SoundIndex)/4)+sfx__First
-sfx_Shield:		equ ((ptr_sndAF-SoundIndex)/4)+sfx__First
-sfx_Saw:		equ ((ptr_sndB0-SoundIndex)/4)+sfx__First
-sfx_Electric:		equ ((ptr_sndB1-SoundIndex)/4)+sfx__First
-sfx_Drown:		equ ((ptr_sndB2-SoundIndex)/4)+sfx__First
-sfx_Flamethrower:	equ ((ptr_sndB3-SoundIndex)/4)+sfx__First
-sfx_Bumper:		equ ((ptr_sndB4-SoundIndex)/4)+sfx__First
-sfx_Ring:		equ ((ptr_sndB5-SoundIndex)/4)+sfx__First
-sfx_SpikesMove:		equ ((ptr_sndB6-SoundIndex)/4)+sfx__First
-sfx_Rumbling:		equ ((ptr_sndB7-SoundIndex)/4)+sfx__First
-sfx_B8:			equ ((ptr_sndB8-SoundIndex)/4)+sfx__First
-sfx_Collapse:		equ ((ptr_sndB9-SoundIndex)/4)+sfx__First
-sfx_SSGlass:		equ ((ptr_sndBA-SoundIndex)/4)+sfx__First
-sfx_Door:		equ ((ptr_sndBB-SoundIndex)/4)+sfx__First
-sfx_Teleport:		equ ((ptr_sndBC-SoundIndex)/4)+sfx__First
-sfx_ChainStomp:		equ ((ptr_sndBD-SoundIndex)/4)+sfx__First
-sfx_Roll:		equ ((ptr_sndBE-SoundIndex)/4)+sfx__First
-sfx_Continue:		equ ((ptr_sndBF-SoundIndex)/4)+sfx__First
-sfx_Basaran:		equ ((ptr_sndC0-SoundIndex)/4)+sfx__First
-sfx_BreakItem:		equ ((ptr_sndC1-SoundIndex)/4)+sfx__First
-sfx_Warning:		equ ((ptr_sndC2-SoundIndex)/4)+sfx__First
-sfx_GiantRing:		equ ((ptr_sndC3-SoundIndex)/4)+sfx__First
-sfx_Bomb:		equ ((ptr_sndC4-SoundIndex)/4)+sfx__First
-sfx_Cash:		equ ((ptr_sndC5-SoundIndex)/4)+sfx__First
-sfx_RingLoss:		equ ((ptr_sndC6-SoundIndex)/4)+sfx__First
-sfx_ChainRise:		equ ((ptr_sndC7-SoundIndex)/4)+sfx__First
-sfx_Burning:		equ ((ptr_sndC8-SoundIndex)/4)+sfx__First
-sfx_Bonus:		equ ((ptr_sndC9-SoundIndex)/4)+sfx__First
-sfx_EnterSS:		equ ((ptr_sndCA-SoundIndex)/4)+sfx__First
-sfx_WallSmash:		equ ((ptr_sndCB-SoundIndex)/4)+sfx__First
-sfx_Spring:		equ ((ptr_sndCC-SoundIndex)/4)+sfx__First
-sfx_Switch:		equ ((ptr_sndCD-SoundIndex)/4)+sfx__First
-sfx_RingLeft:		equ ((ptr_sndCE-SoundIndex)/4)+sfx__First
-sfx_Signpost:		equ ((ptr_sndCF-SoundIndex)/4)+sfx__First
-sfx__Last:		equ ((ptr_sndend-SoundIndex-4)/4)+sfx__First
-
-; Special sound effects
-spec__First:		equ $FA
-sfx_Waterfall:		equ ((ptr_sndD0-SpecSoundIndex)/4)+spec__First
-spec__Last:		equ ((ptr_specend-SpecSoundIndex-4)/4)+spec__First
-
-; New Sounds
-sfx_SpinDash:		equ ((ptr_sndD1-SoundIndex)/4)+sfx__First
-sfx_PeelCharge:		equ ((ptr_sndD2-SoundIndex)/4)+sfx__First
-sfx_PeelRelease:	equ ((ptr_sndD3-SoundIndex)/4)+sfx__First
-sfx_PeelStop:		equ ((ptr_sndD4-SoundIndex)/4)+sfx__First
-sfx_Transform:		equ ((ptr_sndD5-SoundIndex)/4)+sfx__First
-sfx_FireShield:	equ ((ptr_sndD6-SoundIndex)/4)+sfx__First
-sfx_FireAttack:	equ ((ptr_sndD7-SoundIndex)/4)+sfx__First
-sfx_BubbleShield:	equ ((ptr_sndD8-SoundIndex)/4)+sfx__First
-sfx_BubbleAttack:	equ ((ptr_sndD9-SoundIndex)/4)+sfx__First
-sfx_ElectricShield:	equ ((ptr_sndDA-SoundIndex)/4)+sfx__First
-sfx_ElectricAttack:	equ ((ptr_sndDB-SoundIndex)/4)+sfx__First
-
-; Sound commands
-flg__First:		equ $FB
-bgm_Fade:		equ ((ptr_flgE0-Sound_ExIndex)/4)+flg__First
-sfx_Sega:		equ ((ptr_flgE1-Sound_ExIndex)/4)+flg__First
-bgm_Speedup:		equ ((ptr_flgE2-Sound_ExIndex)/4)+flg__First
-bgm_Slowdown:		equ ((ptr_flgE3-Sound_ExIndex)/4)+flg__First
-bgm_Stop:		equ ((ptr_flgE4-Sound_ExIndex)/4)+flg__First
-flg__Last:		equ ((ptr_flgend-Sound_ExIndex-4)/4)+flg__First
 	
 ; Boss locations
 ; The main values are based on where the camera boundaries mainly lie
@@ -563,6 +479,7 @@ ArtTile_LZ_Block_1:		equ $1E0
 ArtTile_LZ_Block_2:		equ $1F0
 ArtTile_LZ_Splash:		equ $259
 ArtTile_LZ_Gargoyle:		equ $2E9
+ArtTile_LZ_Water_Surface:	equ $300
 ArtTile_LZ_Spikeball_Chain:	equ $310
 ArtTile_LZ_Flapping_Door:	equ $328
 ArtTile_LZ_Bubbles:		equ $348
@@ -636,8 +553,8 @@ ArtTile_Spikes:			equ $51B
 ArtTile_Spring_Horizontal:	equ $523
 ArtTile_Spring_Vertical:	equ $533
 ArtTile_Shield:			equ $541
-ArtTile_SuperSonicStar:		equ ArtTile_Invincibility
 ArtTile_Invincibility:		equ ArtTile_Shield
+ArtTile_SuperSonicStar:		equ ArtTile_Invincibility
 ArtTile_Game_Over:		equ $55E
 ArtTile_Title_Card:		equ $580
 ArtTile_Animal_1:		equ $580
@@ -689,8 +606,8 @@ ArtTile_Title_Japanese_Text:	equ $000
 ArtTile_Title_Foreground:	equ $200
 ArtTile_Title_Sonic:		equ $300
 ArtTile_Title_Trademark:	equ $510
-ArtTile_Title_Menu:		equ $5C0
 ArtTile_Level_Select_Font:	equ $680
+ArtTile_Title_Menu:		equ $5C0
 
 ; Continue Screen
 ArtTile_Continue_Sonic:		equ $500
@@ -747,7 +664,7 @@ ArtTile_SS_Results_Emeralds:	equ $541
 
 ; Font
 ArtTile_Sonic_Team_Font:	equ $0A6
-ArtTile_Credits_Font:		equ $5A0
+ArtTile_Credits_Font:		equ $594
 
 ; Error Handler
 ArtTile_Error_Handler_Font:	equ $7C0
@@ -761,3 +678,14 @@ ArtTile_LevelSelectIcons:	equ $400	; zone icon art
 Status_FireShield	= 1
 Status_LightningShield	= 2
 Status_BubbleShield	= 3
+
+; SRAM
+sram_header:	equ $200001
+sram_checksum:	equ $200009
+sram_start:	equ $20000D	; start of actual save data
+sram_zone:	equ $20000D
+sram_act:	equ $20000F
+sram_score:	equ $200011
+sram_lives:	equ $200019
+sram_continues:	equ $20001B
+sram_end:	equ $20001B	; end of actual save data

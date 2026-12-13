@@ -217,6 +217,7 @@ PalCycle_SYZ:
 		lea	(v_palette_line_4+($B*2)).w,a1		; target palette line 4, colors B-C
 		move.w	(a0,d1.w),(a1)				; write 1 color
 		move.w	2(a0,d1.w),4(a1)			; write 1 color
+
 		lea	(v_palette_line_4+(7*2)).w,a0
 		moveq	#4-1,d0
 		bra.w	PaletteRotation_Reverse
@@ -297,6 +298,7 @@ PalCycle_SBZ:
 		rts						; return
 ; End of function PalCycle_SBZ
 
+; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Super Sonic palette cycling routine
 ; ---------------------------------------------------------------------------
@@ -407,7 +409,9 @@ Pal_LZCyc_Waterfall:	binclude	"palette/Cycle - LZ Waterfall.bin"
 Pal_LZCyc_Conveyor:	binclude	"palette/Cycle - LZ Conveyor Belt.bin"
 Pal_LZCyc_ConveyorUW:	binclude	"palette/Cycle - LZ Conveyor Belt Underwater.bin"
 Pal_SBZ3Cyc_Waterfall:	binclude	"palette/Cycle - SBZ3 Waterfall.bin"
+	if UnusedOptimization=0
 Pal_MZCyc_Unused:	binclude	"palette/Cycle - MZ (Unused).bin"
+	endif
 Pal_SLZCyc_Lights:	binclude	"palette/Cycle - SLZ.bin"
 Pal_SYZCyc_BlackYellow:	binclude	"palette/Cycle - SYZ1.bin"
 Pal_SYZCyc_RedWhite:	binclude	"palette/Cycle - SYZ2.bin"
@@ -437,6 +441,9 @@ Pal_SBZCycList_Act1: mSBZh
 		mSBZp	12,  8, Pal_SBZCyc5,   v_palette_line_4+(8*2)	; BG slow red pulse
 		mSBZp	 8,  8, Pal_SBZCyc6,   v_palette_line_4+(9*2)	; BG slow teal pulse
 		mSBZp	29, 16, Pal_SBZCyc7,   v_palette_line_4+($F*2)	; BG very slow yellow/cyan pulse
+		mSBZp	 4,  3, Pal_SBZCyc8,   v_palette_line_4+($C*2)	; electrocutor pink/purple 1
+		mSBZp	 4,  3, Pal_SBZCyc8+2, v_palette_line_4+($D*2)	; electrocutor pink/purple 2
+		mSBZp	 4,  3, Pal_SBZCyc8+4, v_palette_line_4+($E*2)	; electrocutor pink/purple 3
 Pal_SBZCycList_Act1_end:
 		even
 
@@ -445,6 +452,9 @@ Pal_SBZCycList_Act2FZ: mSBZh
 		mSBZp	14,  8, Pal_SBZCyc2,   v_palette_line_3+(9*2)	; FG slow red/yellow pulse
 		mSBZp	10,  8, Pal_SBZCyc9,   v_palette_line_4+(8*2)	; BG multi-colored small blinking lights
 		mSBZp	 8,  8, Pal_SBZCyc6,   v_palette_line_4+(9*2)	; BG slow teal pulse
+		mSBZp	 4,  3, Pal_SBZCyc8,   v_palette_line_4+($C*2)	; electrocutor pink/purple & BG pink square 1
+		mSBZp	 4,  3, Pal_SBZCyc8+2, v_palette_line_4+($D*2)	; electrocutor pink/purple & BG pink square 2
+		mSBZp	 4,  3, Pal_SBZCyc8+4, v_palette_line_4+($E*2)	; electrocutor pink/purple & BG pink square 3
 Pal_SBZCycList_Act2FZ_end:
 		even
 
@@ -455,10 +465,13 @@ Pal_SBZCycList_Act2FZ_end:
 Pal_SBZCyc1:		binclude	"palette/Cycle - SBZ 1.bin"	; FG multi-colored small blinking lights
 Pal_SBZCyc2:		binclude	"palette/Cycle - SBZ 2.bin"	; FG slow red/yellow pulse
 Pal_SBZCyc3:		binclude	"palette/Cycle - SBZ 3.bin"	; BG very slow red pulse
+Pal_SBZCyc_ConveyAct1:	binclude	"palette/Cycle - SBZ 4.bin"	; conveyor belts in act 1
 Pal_SBZCyc5:		binclude	"palette/Cycle - SBZ 5.bin"	; BG slow red pulse
 Pal_SBZCyc6:		binclude	"palette/Cycle - SBZ 6.bin"	; BG slow teal pulse
 Pal_SBZCyc7:		binclude	"palette/Cycle - SBZ 7.bin"	; BG very slow yellow/cyan pulse
+Pal_SBZCyc8:		binclude	"palette/Cycle - SBZ 8.bin"	; electrocutor pink/purple & act 2 BG pink square
 Pal_SBZCyc9:		binclude	"palette/Cycle - SBZ 9.bin"	; BG multi-colored small blinking lights (act 2 only)
+Pal_SBZCyc_ConveyAct2:	binclude	"palette/Cycle - SBZ 10.bin"	; conveyor belts in act 2 / FZ
 Pal_SuperSonicCyc:		binclude	"palette/Cycle - Super Sonic.bin"
 Pal_SuperSonicCyc_LZ:		binclude	"palette/Cycle - Super Sonic (Labyrinth Underwater).bin"
 Pal_SuperSonicCyc_SBZ3:		binclude	"palette/Cycle - Super Sonic (Scrap Brain 3 Underwater).bin"

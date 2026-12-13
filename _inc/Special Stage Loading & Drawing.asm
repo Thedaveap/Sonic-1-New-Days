@@ -13,6 +13,7 @@ SS_ShowLayout:
 
 		lea	(v_ss_rotationmatrix).w,a1		; set start of rotation buffer (each entry is two words per cell, X/Y axis)
 		move.b	(v_ssangle).w,d0			; get current angle of the special stage rotation
+;		andi.b	#$FC,d0					; snap to nearest multiple of 4 to match stage rotation
 		jsr	(CalcSine).l				; get sine and cosine values based on angle
 		move.w	d0,d4					; backup sine result
 		move.w	d1,d5					; backup cosine result
@@ -155,6 +156,9 @@ SS_AnimateBlocks:
 		move.b	(v_ssangle).w,d0			; get current rotation angle
 		lsr.b	#2,d0					; divide by 4 (walls are snapped to multiples of 4 degrees)
 		andi.w	#$F,d0					; limit to 16 rotations
+		beq.s	.straight				; is this a straight frame? if yes, branch (frame 0)
+		moveq	#1,d0					; force to frame 1 for angled walls
+	.straight:
 		moveq	#id_SS_WallGreen_8-1,d1			; rotate all wall blocks (id_SS_WallGreen_8 = last one = $24)
 	.rotateWalls:
 		move.w	d0,(a1)					; set new frame ID to rotated one
@@ -610,3 +614,33 @@ SS_LoadData:
 
 		rts						; return
 ; End of function SS_Load
+
+; ---------------------------------------------------------------------------
+; Subroutine to dynamically load wall graphics into VRAM
+; ---------------------------------------------------------------------------
+
+SS_LoadWalls:
+		moveq	#0,d0					; clear d0
+		move.b	(v_ssangle).w,d0			; get the Special Stage angle
+		lsr.b	#2,d0					; divide by four so it can be used as frame ID
+		andi.w	#$F,d0					; mask to a maximum of 16 frames
+		cmp.b	(v_ssangleprev).w,d0			; does the modified angle match the recorded value?
+		beq.w	.return					; if so, branch
+		move.b	d0,(v_ssangleprev).w			; record the modified angle for future comparison
+
+		lea	(Art_SSWalls).l,a1			; load wall art
+		lsl.w	#8,d0					; multiply by $200 because...
+		add.w	d0,d0					; ...tile_size ($20) * 16 sprites (extra add because lsl 9 doesn't work)
+		beq.s	.straight				; is current angle straight? if yes, branch
+		subi.w	#7*tile_size,d0				; start 7 tiles earlier for non-angled sprites (straight is 3x3, others 4x4)
+	.straight:
+		adda.w	d0,a1					; a1 = offset to current wall sprite for angle
+		
+		lea	(vdp_data_port).l,a6			; load VDP data port
+		locVRAM	ArtTile_SS_Wall*tile_size		; set target VRAM location for wall graphics
+		moveq	#16-1,d1				; write $10 8x8 tiles
+		jmp	(LoadTiles).l				; write tiles to VRAM
+
+	.return:
+		rts						; return
+; End of function SS_LoadWalls

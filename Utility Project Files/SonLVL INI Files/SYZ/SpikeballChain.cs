@@ -12,7 +12,7 @@ namespace S1ObjectDefinitions.SYZ
 
 		public override void Init(ObjectData data)
 		{
-			img = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../artkospm/SYZ Small Spikeball.kospm", CompressionType.KosinskiPlusM), "../../_maps/Spiked Ball and Chain (SYZ).asm", 0, 0);
+			img = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../artkospm/SYZ Small Spikeball.kospm", CompressionType.kospmesis), "../../_maps/Spiked Ball and Chain (SYZ).asm", 0, 0);
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

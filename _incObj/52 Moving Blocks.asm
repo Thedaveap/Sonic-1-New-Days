@@ -83,9 +83,17 @@ MBlock_StandOn:	; Routine 4
 		jsr	(ExitPlatform).l			; allow exiting platform (can set obRoutine = 2, MBlock_Platform)
 
 	if FixBugs
-		; MBlock_SecretLZ1Raft manipulates the stack pointer, potentially
-		; resulting in a crash. To avoid this, don't store data on
-		; the stack. We can use object scratch RAM instead.
+		; MBlock_SecretLZ1Raft manipulates the stack pointer so that
+		; the platform doesn't appear until the switch has been
+		; pressed. Normally this is not an issue, because this
+		; routine is called when the player is actively standing on
+		; the platform, which is impossible, since PlatformObject
+		; in the other routine is also skipped, and when the platform
+		; appears, it's given a different subtype that doesn't
+		; manipulate the stack pointer. However, it's still better
+		; practice to not store data on the stack in this instance
+		; to avoid any potential crash, so we just use object scratch
+		; RAM instead.
 		move.w	obX(a0),mblock_fix_storeX(a0)		; backup current X-position before calling MBlock_Move (scratch RAM)
 		bsr.w	MBlock_Move				; execute platform movement behavior
 		move.w	mblock_fix_storeX(a0),d2		; restore previous X-position as input for MvSonicOnPtfm2 (scratch RAM)
@@ -139,7 +147,7 @@ MBlock_Stationary:
 MBlock_LeftRight:
 		move.b	(v_oscillate+$E).w,d0			; get oscillatory value (frequency 2, middle value $30)
 		move.w	#$60,d1					; adjustment offset for X-flipped platforms (oscillation range * 2)
-		btst	#0,obStatus(a0)				; is platform X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is platform X-flipped?
 		beq.s	.setX					; if not, branch
 		neg.w	d0					; reverse oscillated offset direction
 		add.w	d1,d0					; keep flipped platforms in the same $60px range
@@ -231,7 +239,7 @@ MBlock_SecretLZ1Raft:
 MBlock_UpDown:
 		move.b	(v_oscillate+$1E).w,d0			; get oscillatory value (frequency 4, middle value $40)
 		move.w	#$80,d1					; adjustment offset for X-flipped platforms (oscillation range * 2)
-		btst	#0,obStatus(a0)				; is platform X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is platform X-flipped?
 		beq.s	.setY					; if not, branch
 		neg.w	d0					; reverse oscillated offset direction
 		add.w	d1,d0					; keep flipped platforms in the same $80px range
@@ -249,7 +257,7 @@ MBlock_SlideFast:
 		move.b	obActWid(a0),d3				; get platform half-width
 		add.w	d3,d3					; double to full-width (will be the total slide distance)
 		moveq	#8,d1					; slide platform to the right
-		btst	#0,obStatus(a0)				; is platform X-flipped?
+		btst	#status_xflip_bit,obStatus(a0)		; is platform X-flipped?
 		beq.s	.slide					; if not, branch
 		neg.w	d1					; slide platform to the left instead
 		neg.w	d3					; check target distance to the left instead

@@ -2,12 +2,10 @@
 ; ---------------------------------------------------------------------------
 ; Object 01 - Sonic the Hedgehog
 ; ---------------------------------------------------------------------------
-son_maxspeed:		equ	$600				; Sonic's max speed
+son_maxspeed:		equ	$680				; Sonic's max speed
 son_acceleration:	equ	$C				; Sonic's acceleration
 son_deceleration:	equ	$80				; Sonic's deceleration
 son_jumpspeed:		equ	$680				; Sonic's jump speed
-son_spindashrev:		equ	$200				; Sonic's jump speed
-son_spindashmax:		equ	$800				; Sonic's jump speed
 ; ---------------------------------------------------------------------------
 
 ; Obj01:
@@ -39,7 +37,7 @@ Sonic_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)			; set to Sonic_Control
 		move.b	#sonic_height,obHeight(a0)		; set default height
 		move.b	#sonic_width,obWidth(a0)		; set default width
-		move.l	#Map_Sonic,obMap(a0)			; set mappings
+		move.l	(v_characterassets+Asset_SonicMaps).w,obMap(a0)	; load character mappings
 		move.w	#ArtTile_Sonic,obGfx(a0)		; set VRAM location
 		move.b	#2,obPriority(a0)			; set sprite priority
 		move.b	#48/2,obActWid(a0)			; set render width
@@ -72,21 +70,20 @@ Sonic_Control:	; Routine 2
 
 ; loc_12C64:
 .ignorecontrols:
-		tst.w	(v_limittop2).w				; is vertical wrapping enabled?
-		bpl.s	.noWrap					; if not, branch
-		andi.w	#$7FF,obY(a0)				; wrap Sonic's Y position
-	.noWrap:
 		btst	#0,(f_playerctrl).w			; is control override flag set?
 		bne.s	.ignoremodes				; if yes, don't run Sonic_Modes
-
 		moveq	#0,d0					; clear d0
 		move.b	obStatus(a0),d0				; get Sonic's status flags
-		andi.w	#%0110,d0				; limit to "is in air" and "rolling" flags
+		andi.w	#status_in_air|status_rolling,d0	; limit to "is in air" and "rolling" flags
 		move.w	Sonic_Modes(pc,d0.w),d1			; use the those as routine counter for the correct mode
 		jsr	Sonic_Modes(pc,d1.w)			; jump to that mode
 
 ; loc_12C7E:
 .ignoremodes:
+		tst.w	(v_limittop2).w				; is vertical wrapping enabled?
+		bpl.s	.noWrap					; if not, branch
+		andi.w	#$7FF,obY(a0)				; wrap Sonic's Y position
+	.noWrap:
 		bsr.s	Sonic_Display				; display Sonic sprite and handle power-up expiration
 		bsr.w	Sonic_Super
 		bsr.w	Sonic_RecordPosition			; record Sonic's previous position for the invincibility stars trail
@@ -132,6 +129,7 @@ Sonic_Modes:	dc.w Sonic_MdNormal-Sonic_Modes			; 0 - while on the ground and not
 ; ---------------------------------------------------------------------------
 
 Sonic_Display:
+		move.b	#id_AfterImage,(v_afterimage).w		; load after image object
 		move.w	flashtime(a0),d0			; get Sonic's remaining invulnerability frames after getting hurt
 		beq.s	.display				; if there are none, branch
 		subq.w	#1,flashtime(a0)			; decrease invulnerability frames
@@ -160,7 +158,6 @@ Sonic_Display:
 ; Obj01_RmvInvin:
 .removeinvincible:
 		move.b	#0,(v_invinc).w				; cancel invincibility
-		move.w	#$78,flashtime(a0)
 
 ; Obj01_ChkShoes:
 .chkshoes:
@@ -182,9 +179,12 @@ Sonic_Display:
 		move.w	#son_maxspeed,(v_sonspeedmax).w		; restore Sonic's max speed
 		move.w	#son_acceleration,(v_sonspeedacc).w	; restore Sonic's acceleration
 		move.w	#son_deceleration,(v_sonspeeddec).w	; restore Sonic's deceleration
+		move.w	#son_maxspeed,(v_sonspeedmax).w		; restore Sonic's max speed
+		move.w	#son_acceleration,(v_sonspeedacc).w	; restore Sonic's acceleration
+		move.w	#son_deceleration,(v_sonspeeddec).w	; restore Sonic's deceleration
 	if FixBugs
 		; Fix speed shoes for underwater state.
-		btst	#6,obStatus(a0)				; is Sonic underwater?
+		btst	#status_underwater_bit,obStatus(a0)	; is Sonic underwater?
 		beq.s	.notunderwater				; if not, branch
 		move.w	#son_maxspeed/2,(v_sonspeedmax).w	; change Sonic's top speed (half of regular)
 		move.w	#son_acceleration/2,(v_sonspeedacc).w	; change Sonic's acceleration (half or regular)
@@ -241,7 +241,7 @@ Sonic_Water:
 		move.w	(v_waterpos1).w,d0			; get current water height
 		cmp.w	obY(a0),d0				; is Sonic above the water?
 		bge.s	.abovewater				; if yes, branch
-		bset	#6,obStatus(a0)				; set underwater flag
+		bset	#status_underwater_bit,obStatus(a0)	; set underwater flag
 		bne.s	.return					; was Sonic already underwater? if yes, nothing to do
 
 		bsr.w	ResumeMusic				; replenish air (music won't resume here, we've only just entered water...)
@@ -276,7 +276,7 @@ Sonic_Water:
 
 ; Obj01_OutWater:
 .abovewater:
-		bclr	#6,obStatus(a0)				; clear underwater flag
+		bclr	#status_underwater_bit,obStatus(a0)	; clear underwater flag
 		jeq	.return					; was Sonic already above water? if yes, nothing to do
 
 		bsr.w	ResumeMusic				; replenish air and resume music if necessary
@@ -334,14 +334,14 @@ Sonic_MdNormal:	; While Sonic is on the ground and not rolling
 
 ; Obj01_MdJump:
 Sonic_MdJump:	; While Sonic is in the air but not rolling
-		bsr.w	Sonic_AirRoll
-		bsr.w	Sonic_Fall
 		bclr	#0,spindash_flag(a0)			; clear Spin Dash flag 
+		bsr.w	Sonic_Fall
+		bsr.w	Sonic_AirRoll
 		bsr.w	Sonic_JumpHeight			; handle Sonic's jump height based on whether the jump button is still held
 		bsr.w	Sonic_JumpDirection			; handle midair direction adjustments while jumping
 		bsr.w	Sonic_LevelBound			; make sure Sonic stays within level bounds and handle bottomless pits
 		jsr	(ObjectFall).l				; apply gravity and update Sonic's position based on his current velocities
-		btst	#6,obStatus(a0)				; is Sonic underwater?
+		btst	#status_underwater_bit,obStatus(a0)	; is Sonic underwater?
 		beq.s	.notunderwater				; if not, branch
 		subi.w	#gravity-$10,obVelY(a0)			; reduce falling speed (ObjectFall applies $38, so this subtraction makes it $10)
 
@@ -367,12 +367,13 @@ Sonic_MdRoll:	; While Sonic is on the ground and rolling
 ; Obj01_MdJump2:
 Sonic_MdJump2:	; While Sonic is in the air and rolling (usually, but not limited to, jumping)
 		bclr	#0,spindash_flag(a0)			; clear Spin Dash flag 
+		bsr.w	Sonic_DoMidAirMoves
 		bsr.w	Sonic_HomingAttack
 		bsr.w	Sonic_JumpHeight			; handle Sonic's jump height based on whether the jump button is still held
 		bsr.w	Sonic_JumpDirection			; handle midair direction adjustments while jumping
 		bsr.w	Sonic_LevelBound			; make sure Sonic stays within level bounds and handle bottomless pits
 		jsr	(ObjectFall).l				; apply gravity and update Sonic's position based on his current velocities
-		btst	#6,obStatus(a0)				; is Sonic underwater?
+		btst	#status_underwater_bit,obStatus(a0)	; is Sonic underwater?
 		beq.s	.notunderwater				; if not, branch
 		subi.w	#gravity-$10,obVelY(a0)			; reduce falling speed (ObjectFall applies $38, so this subtraction makes it $10)
 
@@ -417,21 +418,24 @@ Sonic_Move:
 
 		tst.w	obInertia(a0)				; is Sonic standing still?
 		bne.w	Sonic_ResetScr				; if not, branch
-		bclr	#5,obStatus(a0)				; clear pushing flag
+		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 		move.b	#id_Wait,obAnim(a0)			; use "standing" animation
 		tst.b	victorypose(a0)				; is victory pose flag set?
 		beq.s	.notVictory				; if not, branch
 		move.b	#id_Victory,obAnim(a0)			; use "victory" animation instead
 .notVictory:
-		btst	#3,obStatus(a0)				; is Sonic standing on a platform object?
-		beq.s	Sonic_Balance				; if not, branch
+		btst	#status_on_object_bit,obStatus(a0)	; is Sonic standing on a platform object?
+		beq.s	.chkbalance				; if not, branch
 
 		moveq	#0,d0					; clear d0
 		move.b	standonobject(a0),d0			; get OST index of object Sonic is currently standing on
 		lsl.w	#object_size_bits,d0			; multiply by $40 (object_size)
 		lea	(v_objspace).w,a1			; load object space
 		lea	(a1,d0.w),a1				; load stood-on object
-		tst.b	obStatus(a1)				; was the object an enemy/boss that was destroyed? (see React_Enemy)
+
+		static_assert (status_no_balance_bit=7),ASSERT_BIT_EQ_7
+
+		tst.b	obStatus(a1)				; does the object block Sonic's balancing animation?
 		bmi.s	Sonic_LookUp				; if yes, skip over balance check
 
 		moveq	#0,d1					; clear d1
@@ -441,38 +445,39 @@ Sonic_Move:
 		subq.w	#4,d2					; minus 4
 		add.w	obX(a0),d1				; get Sonic's current X-position
 		sub.w	obX(a1),d1				; subtract stood-on object's X-position
-
 		cmpi.w	#4,d1					; is Sonic within 4px of the object's left edge?
-		blt.s	Balance_Left				; if yes, branch
+		blt.s	.leftbalance				; if yes, branch
 		cmp.w	d2,d1					; is Sonic within 4px of the object's right edge?
-		bge.s	Balance_Right				; if yes, branch
+		bge.s	.rightbalance				; if yes, branch
 		bra.s	Sonic_LookUp				; skip over (no balancing)
 ; ===========================================================================
 
-Sonic_Balance:
+; Sonic_Balance:
+.chkbalance:
 		jsr	(ObjFloorDist).l			; get distance of Sonic to nearest floor
 		cmpi.w	#12,d1					; is he within 12px to floor?
 		blt.s	Sonic_LookUp				; if yes, don't do balance animation (would look awkward)
-
 		cmpi.b	#3,angleright(a0)			; is Sonic at the right edge of the floor?
-		beq.s	Balance_Right				; if not, check for the left edge
+		bne.s	.chkleftedge				; if not, check for the left edge
+
+; loc_12F5A:
+.rightbalance:
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (make Sonic face right)
+		bra.s	.balance				; do balance animation
+; ===========================================================================
+
+; loc_12F62:
+.chkleftedge:
 		cmpi.b	#3,angleleft(a0)			; is Sonic at the left edge of the floor?
 		bne.s	Sonic_LookUp				; if not, branch (no balancing)
 
-Balance_Left:
-		btst	#0,obStatus(a0)				; is Sonic facing left?
-		beq.s	Balance_Backwards			; if not, use backwards balancing animation
-		move.b	#id_BalanceForward,obAnim(a0)		; use forwards balancing animation
-		bra.s	Sonic_ResetScr				; prevent looking up/down
+; loc_12F6A:
+.leftbalance:
+		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (make Sonic face left)
 
-Balance_Right:
-		btst	#0,obStatus(a0)				; is Sonic facing right?
-		bne.s	Balance_Backwards			; if not, use backwards balancing animation
-		move.b	#id_BalanceForward,obAnim(a0)		; use forwards balancing animation
-		bra.s	Sonic_ResetScr				; prevent looking up/down
-
-Balance_Backwards:
-		move.b	#id_BalanceBack,obAnim(a0)		; use "balancing" animation
+; loc_12F70:
+.balance:
+		move.b	#id_Balance,obAnim(a0)			; use "balancing" animation
 		bra.s	Sonic_ResetScr				; prevent looking up/down
 ; ===========================================================================
 
@@ -608,13 +613,13 @@ Sonic_WallSpeedAdjust:
 		; in the opposite direction, you'd enter the pushing animation
 		; while moving away.
 		move.w	#0,obInertia(a0)			; clear ground speed
-		btst	#0,obStatus(a0)				; is Sonic facing the wall?
+		btst	#status_xflip_bit,obStatus(a0)		; is Sonic facing the wall?
 		bne.s	.awayright				; if not, branch
-		bset	#5,obStatus(a0)				; set pushing flag
+		bset	#status_pushing_bit,obStatus(a0)	; set pushing flag
 
 .awayright:
 	else
-		bset	#5,obStatus(a0)				; set pushing flag
+		bset	#status_pushing_bit,obStatus(a0)	; set pushing flag
 		move.w	#0,obInertia(a0)			; clear ground speed
 	endif
 		rts						; return
@@ -632,13 +637,13 @@ Sonic_WallSpeedAdjust:
 	if FixBugs
 		; See above.
 		move.w	#0,obInertia(a0)			; clear ground speed
-		btst	#0,obStatus(a0)				; is Sonic facing the wall?
+		btst	#status_xflip_bit,obStatus(a0)		; is Sonic facing the wall?
 		beq.s	.awayleft				; if not, branch
-		bset	#5,obStatus(a0)				; set pushing flag
+		bset	#status_pushing_bit,obStatus(a0)	; set pushing flag
 
 .awayleft:
 	else
-		bset	#5,obStatus(a0)				; set pushing flag
+		bset	#status_pushing_bit,obStatus(a0)	; set pushing flag
 		move.w	#0,obInertia(a0)			; clear ground speed
 	endif
 		rts						; return
@@ -665,9 +670,9 @@ Sonic_MoveLeft:
 
 ; loc_13086:
 .still:
-		bset	#0,obStatus(a0)				; set X-flip flag (Sonic is facing left)
+		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (Sonic is facing left)
 		bne.s	.alreadyleft				; if he already was facing left, branch
-		bclr	#5,obStatus(a0)				; clear pushing flag
+		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 		move.b	#id_Run,obPrevAni(a0)			; restart Sonic's animation
 
 ; loc_1309A:
@@ -692,8 +697,8 @@ Sonic_MoveLeft:
 ; loc_130B2:
 .changeddirection:
 		sub.w	d4,d0					; apply deceleration to current speed
-		bcc.s	.stilldecel					; if still decelerating, branch
-		move.w	#-$80,d0		 			; set minimum speed on sign change
+		bcc.s	.stilldecel	   			; if still decelerating, branch
+		move.w	#-$80,d0					; set minimum speed on sign change
 
 ; loc_130BA:
 .stilldecel:
@@ -717,7 +722,7 @@ Sonic_MoveLeft:
 		cmpi.w	#$400,d0				; has Sonic changed direction while being really fast?
 		blt.s	.nostopping				; if not, don't play skidding animation/sound
 		move.b	#id_Stop,obAnim(a0)			; use "stopping" animation
-		bclr	#0,obStatus(a0)				; clear X-flip flag (Sonic is now facing right)
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (Sonic is now facing right)
 		move.w	#sfx_Skid,d0				; set skidding sound
 		jsr	(QueueSound2).l				; play it
 
@@ -734,9 +739,9 @@ Sonic_MoveLeft:
 Sonic_MoveRight:
 		move.w	obInertia(a0),d0			; get Sonic's current ground speed
 		bmi.s	.changedirection			; has Sonic changed direction? if yes, branch
-		bclr	#0,obStatus(a0)				; clear X-flip flag (Sonic is facing right)
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (Sonic is facing right)
 		beq.s	.alreadyright				; if he already was facing right, branch
-		bclr	#5,obStatus(a0)				; clear pushing flag
+		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 		move.b	#id_Run,obPrevAni(a0)			; restart Sonic's animation
 
 ; loc_13104:
@@ -780,7 +785,7 @@ Sonic_MoveRight:
 		bgt.s	.nostopping				; if not, don't play skidding animation/sound
 
 		move.b	#id_Stop,obAnim(a0)			; use "stopping" animation
-		bset	#0,obStatus(a0)				; set X-flip flag (Sonic is now facing left)
+		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (Sonic is now facing left)
 		move.w	#sfx_Skid,d0				; set skidding sound
 		jsr	(QueueSound2).l				; play it
 
@@ -848,7 +853,7 @@ Sonic_RollSlowdownDone:
 		tst.w	obInertia(a0)				; is Sonic standing still?
 		bne.s	Sonic_AngledRollSpeed			; if not, branch
 
-		bclr	#2,obStatus(a0)				; clear rolling flag
+		bclr	#status_rolling_bit,obStatus(a0)	; clear rolling flag
 		move.b	#sonic_height,obHeight(a0)		; reset Sonic's hitbox height to default
 		move.b	#sonic_width,obWidth(a0)		; reset Sonic's hitbox width to default
 		move.b	#id_Wait,obAnim(a0)			; use "standing" animation
@@ -927,7 +932,7 @@ Sonic_RollLeft:
 
 ; loc_1320A:
 .still:
-		bset	#0,obStatus(a0)				; set X-flip flag (Sonic is facing left)
+		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (Sonic is facing left)
 		move.b	#id_Roll,obAnim(a0)			; use "rolling" animation
 		rts						; return
 ; ===========================================================================
@@ -952,7 +957,7 @@ Sonic_RollLeft:
 Sonic_RollRight:
 		move.w	obInertia(a0),d0			; get Sonic's current ground speed
 		bmi.s	.changedirection			; has Sonic changed direction? if yes, branch
-		bclr	#0,obStatus(a0)				; clear X-flip flag (Sonic is facing right)
+		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (Sonic is facing right)
 		move.b	#id_Roll,obAnim(a0)			; use "rolling" animation
 		rts						; return
 ; ===========================================================================
@@ -1013,18 +1018,6 @@ Sonic_JumpMove:
 		move.w	d0,obVelX(a0)				; update Sonic's horizontal speed
 ; ---------------------------------------------------------------------------
 
-; Obj01_ResetScr2:
-Sonic_RollJumpLock:
-		cmpi.w	#$60,(v_lookshift).w			; is screen in its default position?
-		beq.s	Sonic_AirDrag				; if yes, branch
-		bcc.s	.resetdown				; does camera need to go back down? if yes, branch
-		addq.w	#4,(v_lookshift).w			; move camera back up (becomes 2 with the next line)
-
-; loc_132A0:
-.resetdown:
-		subq.w	#2,(v_lookshift).w			; move camera back down
-; ---------------------------------------------------------------------------
-
 ; loc_132A4:
 Sonic_AirDrag:
 		cmpi.w	#-$400,obVelY(a0)			; is Sonic moving faster than -$400 upwards?
@@ -1062,6 +1055,7 @@ Sonic_AirDrag:
 
 
 ; ===========================================================================
+	if UnusedOptimization=0
 ; ---------------------------------------------------------------------------
 ; Unused subroutine to squash Sonic into the ceiling. When Sonic gets stuck
 ; in a ceiling, this would zero all his momentum and set his animation to
@@ -1088,7 +1082,7 @@ Sonic_SquashUnused:
 .return:
 		rts						; return
 ; End of function Sonic_SquashUnused
-
+	endif
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1211,14 +1205,14 @@ Sonic_Roll:
 
 ; Obj01_ChkRoll:
 Sonic_ChkRoll:
-		btst	#2,obStatus(a0)				; is Sonic already rolling?
+		btst	#status_rolling_bit,obStatus(a0)		; is Sonic already rolling?
 		beq.s	.roll					; if not, branch to initiate a roll
 		rts						; otherwise, do nothing
 ; ===========================================================================
 
 ; Obj01_DoRoll:
 .roll:
-		bset	#2,obStatus(a0)				; set rolling flag
+		bset	#status_rolling_bit,obStatus(a0)	; set rolling flag
 		move.b	#sonic_roll_height,obHeight(a0)		; set Sonic's hitbox height to rolling size
 		move.b	#sonic_roll_width,obWidth(a0)		; set Sonic's hitbox width to rolling size
 		move.b	#id_Roll,obAnim(a0)			; use "rolling" animation
@@ -1259,14 +1253,14 @@ Sonic_Jump:
 		cmpi.w	#6,d1					; are there less than 6px between Sonic and the ceiling?
 		blt.w	.return					; if yes, prevent jumping
 
-		move.w	#$680,d2	; set initial jump force
+		move.w	#son_jumpspeed,d2	; set initial jump force
 		tst.b	(v_supersonic).w	; is Sonic Super?
 		beq.s	.notsuper		; if not, skip
-		move.w	#$800,d2		; Super Sonic jumps higher
+		move.w	#son_jumpspeed+$120,d2		; Super Sonic jumps higher
 .notsuper:
 		btst	#6,obStatus(a0)	; is Sonic underwater?
 		beq.s	.notunderwater
-		move.w	#$380,d2	; set underwater jump force
+		move.w	#son_jumpspeed-$300,d2	; set underwater jump force
 ; loc_1341C:
 .notunderwater:
 		moveq	#0,d0					; clear d0
@@ -1279,37 +1273,31 @@ Sonic_Jump:
 		muls.w	d2,d0					; apply jump force to the sine angle
 		asr.l	#8,d0					; shift it to upper word
 		add.w	d0,obVelY(a0)				; apply to Y speed
-		bset	#1,obStatus(a0)				; set in-air flag
-		bclr	#5,obStatus(a0)				; clear pushing flag
+		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag
+		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 		addq.l	#4,sp					; run in-air subroutines when we return
 		move.b	#1,jumping(a0)				; set jump flag
 		clr.b	sticktoconvex(a0)			; detach Sonic from the gears in SBZ
 		move.w	#sfx_Jump,d0				; set jump sound
 		jsr	(QueueSound2).l				; play jumping sound
-	if FixBugs=0
+	if (FixBugs=0)&(UnusedOptimization=0)
 		; This sets Sonic's hitbox to standing size when roll-jumping.
 		; A leftover from the victory animation in prototypes.
 		move.b	#sonic_height,obHeight(a0)		; set height to standing size
 		move.b	#sonic_width,obWidth(a0)		; set width to standing size
 	endif
 
-		btst	#2,obStatus(a0)				; is Sonic already in a ball state?
+		btst	#status_rolling_bit,obStatus(a0)	; is Sonic already in a ball state?
 		bne.s	.return				; if so, branch
-
-	if	0==0
 		move.b	#sonic_roll_height,obHeight(a0)		; set height to rolling size
 		move.b	#sonic_roll_width,obWidth(a0)		; set width to rolling size
 		move.b	#id_Roll,obAnim(a0)			; use "jumping" animation
-		bset	#2,obStatus(a0)				; set rolling flag
+		bset	#status_rolling_bit,obStatus(a0)	; set rolling flag
 		addq.w	#sonic_height-sonic_roll_height,obY(a0)	; adjust Y-position to align Sonic to the floor
-	else
-		move.b	#id_SpringJump,obAnim(a0)			; use "spring-jumping" animation
-	endif
 
 ; locret_1348E:
 .return:
 		rts						; return
-
 ; End of function Sonic_Jump
 
 
@@ -1322,14 +1310,14 @@ Sonic_JumpHeight:
 		tst.b	jumping(a0)				; is Sonic airborne specifically from a jump?
 		beq.s	.capyvel				; if not, just cap Y speed normally
 		move.w	#-$400,d1				; set max jump height
-		btst	#6,obStatus(a0)				; is Sonic underwater?
+		btst	#status_underwater_bit,obStatus(a0)	; is Sonic underwater?
 		beq.s	.notunderwater				; if not, continue
 		move.w	#-$200,d1				; set underwater jump height
 
 ; loc_134AE:
 .notunderwater:
 		cmp.w	obVelY(a0),d1				; get current y speed
-		ble.s	.return					; is Sonic moving up slower than the cap speed? if yes, branch
+		ble.s	Sonic_ShieldMoves					; is Sonic moving up slower than the cap speed? if yes, branch
 		move.b	(v_jpadhold2).w,d0			; get currently held buttons
 		andi.b	#btnABC,d0				; is A, B or C still held after jumping?
 		bne.s	.return					; if yes, branch
@@ -1337,6 +1325,13 @@ Sonic_JumpHeight:
 
 ; locret_134C2:
 .return:
+		tst.b	(f_lockctrl).w		; are controls locked?
+		bne.s	.no_super		; if yes, don't allow transformation
+		move.b	(v_jpadpress2).w,d0
+		andi.b	#btnA,d0		; is A, B or C pressed (fresh press only)?
+		beq.s	.no_super		; if not, branch
+		bra.w	Sonic_CheckGoSuper
+.no_super:
 ; ===========================================================================
 
 ; loc_134C4:
@@ -1363,8 +1358,6 @@ Sonic_JumpHeight:
 ; ---------------------------------------------------------------------------
 
 Sonic_ShieldMoves:
-		tst.b	(v_supersonic).w
-		bne.w	locret_11A14
 		tst.b	double_jump_flag(a0)		; is Sonic currently performing a double jump?
 		bne.w	locret_11A14			; if yes, branch
 		move.b	(v_jpadpress2).w,d0
@@ -1426,8 +1419,6 @@ locret_11A14:
 ; ---------------------------------------------------------------------------
 
 Sonic_CheckGoSuper:
-		rts
-
 		tst.b	(v_supersonic).w	; already Super?
 		bne.w	Sonic_Super.revert	; if yes, revert on button press
 		cmpi.b	#6,(v_emeralds).w	; all 6 Chaos Emeralds collected?
@@ -1440,12 +1431,14 @@ Sonic_CheckGoSuper:
 		andi.b	#~(%00010100),obStatus(a0)	; clear rolling (bit 2) and roll-jumping (bit 4)
 		move.b	#$13,obHeight(a0)		; restore standing height-radius
 		move.b	#9,obWidth(a0)			; restore standing width-radius
-		; S2 sets: move.b #1,(Super_Sonic_palette).w / move.b #$F,(Palette_timer).w / move.b #1,(Super_Sonic_flag).w
 		move.b	#1,(v_supersonic_palstate).w	; begin palette fade-in		<-- add
 		move.b	#$F,(v_supersonic_paltimer).w	; set timer value		<-- add
 		clr.b	(v_supersonic_palframe).w	; clear palette frames		<-- add
 		move.b	#1,(v_supersonic).w		; set Super Sonic flag
 		move.b	#1,(f_playerctrl).w		; lock movement during transformation	<-- add
+		move.b	#id_SuperSonicStar,(v_starsobj1).w	; load Super Sonic stars object
+		clr.b	(v_starsobj1+obRoutine).w	; clear routine counter
+		move.b	#id_Transform,obAnim(a0)	; play transformation animation
 		move.w	#$A00,(v_sonspeedmax).w
 		move.w	#$30,(v_sonspeedacc).w
 		move.w	#$100,(v_sonspeeddec).w
@@ -1458,18 +1451,10 @@ Sonic_CheckGoSuper:
 	.notunderwater:			
 		move.w	#0,invtime(a0)		; cancel any active invincibility timer
 		move.b	#1,(v_invinc).w		; make Sonic invincible
-		move.b	#id_SuperSonicStar,(v_starsobj1).w	; load Super Sonic stars object
-		clr.b	(v_starsobj1+obRoutine).w	; clear routine counter
-		btst	#6,obStatus(a0)		; is Sonic underwater?
-		beq.s	.not_underwater		; if not, skip
-		move.w	#$500,(v_sonspeedmax).w	; apply correct underwater Super speed
-		move.w	#$18,(v_sonspeedacc).w
-		move.w	#$80,(v_sonspeeddec).w
-.not_underwater:
-		move.w	#bgm_SuperSonic,d0	; play Super Sonic music
-		jmp	(QueueSound1).l
 		move.w	#sfx_Transform,d0	; play transformation SFX
 		jsr	(QueueSound2).l
+		move.w	#bgm_SuperSonic,d0	; play Super Sonic music
+		jmp	(QueueSound1).l
 
 .return:
 		rts
@@ -1481,8 +1466,6 @@ Sonic_CheckGoSuper:
 ; ---------------------------------------------------------------------------
 
 Sonic_Super:
-		rts
-
 		tst.b	(v_supersonic).w	; is Sonic Super?
 		beq.w	.exit			; if not, do nothing
 
@@ -1640,7 +1623,7 @@ Sonic_SlopeRepel:
 		cmpi.w	#$280,d0				; is Sonic's ground speed high enough?
 		bhs.s	.return					; if yes, branch
 		clr.w	obInertia(a0)				; clear ground speed
-		bset	#1,obStatus(a0)				; set in-air flag to detach Sonic from wall
+		bset	#status_in_air_bit,obStatus(a0)		; set in-air flag to detach Sonic from wall
 		move.w	#30,locktime(a0)			; disable left/right input for half a second
 
 ; locret_13580:
@@ -1727,9 +1710,6 @@ Sonic_FloorDown:
 		tst.w	d1					; is Sonic grazing a wall to the left while falling?
 		bpl.s	.noleftgraze				; if not, branch
 		sub.w	d1,obX(a0)				; align Sonic with the wall
-	if FixBugs
-		clr.w	obSubpixelX(a0)				; reset subpixel portion
-	endif
 		move.w	#0,obVelX(a0)				; clear horizontal speed
 
 ; loc_135F0:
@@ -1738,9 +1718,6 @@ Sonic_FloorDown:
 		tst.w	d1					; is Sonic grazing a wall to the right while falling?
 		bpl.s	.norightgraze				; if not, branch
 		add.w	d1,obX(a0)				; align Sonic with the wall
-	if FixBugs
-		clr.w	obSubpixelX(a0)				; reset subpixel portion
-	endif
 		move.w	#0,obVelX(a0)				; clear horizontal speed
 
 ; loc_13602:
@@ -1774,9 +1751,6 @@ Sonic_FloorDown:
 ; loc_1361E:
 .landed:
 		add.w	d1,obY(a0)				; fix Sonic to floor
-	if FixBugs
-		clr.w	obSubpixelY(a0)				; reset subpixel portion
-	endif
 		move.b	d3,obAngle(a0)				; update Sonic's angle for the landed-on floor
 		move.b	#id_Walk,obAnim(a0)			; set to "walking" animation
 
@@ -1848,9 +1822,6 @@ Sonic_FloorLeft:
 		tst.w	d1					; is Sonic grazing a wall to the left while falling?
 		bpl.s	.noleftgraze				; if not, branch
 		sub.w	d1,obX(a0)				; align Sonic to the wall
-	if FixBugs
-		clr.w	obSubpixelX(a0)				; reset subpixel portion
-	endif
 		move.w	#0,obVelX(a0)				; clear horizontal speed
 		move.w	obVelY(a0),obInertia(a0)		; convert in-air vertical speed to ground speed when landing
 		rts						; return
@@ -1862,9 +1833,6 @@ Sonic_FloorLeft:
 		tst.w	d1					; is Sonic touching the ceiling?
 		bpl.s	.noceiling				; if not, branch
 		sub.w	d1,obY(a0)				; align Sonic with the ceiling
-	if FixBugs
-		clr.w	obSubpixelY(a0)				; reset subpixel portion
-	endif
 		tst.w	obVelY(a0)				; is vertical speed positive? (going down)
 		bpl.s	.noyspeedreset				; if yes, branch
 		move.w	#0,obVelY(a0)				; if going up, reset it to zero
@@ -1904,9 +1872,6 @@ Sonic_FloorLeft:
 .landed:
 	endif
 		add.w	d1,obY(a0)				; align Sonic with floor
-	if FixBugs
-		clr.w	obSubpixelY(a0)				; reset subpixel portion
-	endif
 		move.b	d3,obAngle(a0)				; update Sonic's angle for the landed-on floor
 		move.b	#id_Walk,obAnim(a0)			; set to "walking" animation
 		move.w	#0,obVelY(a0)				; completely clear Sonic's vertical speed when landing on a flat surface
@@ -1929,9 +1894,6 @@ Sonic_FloorUp:
 		tst.w	d1					; is Sonic grazing a wall to the left while going up?
 		bpl.s	.noleftgraze				; if not, branch
 		sub.w	d1,obX(a0)				; align Sonic to wall
-	if FixBugs
-		clr.w	obSubpixelX(a0)				; reset subpixel portion
-	endif
 		move.w	#0,obVelX(a0)				; clear horizontal speed
 
 ; loc_136F4:
@@ -1940,9 +1902,6 @@ Sonic_FloorUp:
 		tst.w	d1					; is Sonic grazing a wall to the right while going up?
 		bpl.s	.norightgraze				; if not, branch
 		add.w	d1,obX(a0)				; align Sonic to wall
-	if FixBugs
-		clr.w	obSubpixelX(a0)				; reset subpixel portion
-	endif
 		move.w	#0,obVelX(a0)				; clear horizontal speed
 
 ; loc_13706:
@@ -1951,9 +1910,6 @@ Sonic_FloorUp:
 		tst.w	d1					; is Sonic touching the ceiling?
 		bpl.s	.return					; if not, branch
 		sub.w	d1,obY(a0)				; align Sonic with the ceiling
-	if FixBugs
-		clr.w	obSubpixelY(a0)				; reset subpixel portion
-	endif
 		move.b	d3,d0					; get Sonic's landing angle
 		addi.b	#$20,d0					; rotate it by 45 degrees
 		andi.b	#$40,d0					; are we bumping against an angled ceiling?
@@ -1987,9 +1943,6 @@ Sonic_FloorRight:
 		tst.w	d1					; is Sonic grazing a wall to the right while falling?
 		bpl.s	.norightgraze				; if not, branch
 		add.w	d1,obX(a0)				; align Sonic to the wall
-	if FixBugs
-		clr.w	obSubpixelX(a0)				; reset subpixel portion
-	endif
 		move.w	#0,obVelX(a0)				; clear horizontal speed
 		move.w	obVelY(a0),obInertia(a0)		; convert in-air vertical speed to ground speed when landing
 		rts						; return
@@ -2001,9 +1954,6 @@ Sonic_FloorRight:
 		tst.w	d1					; is Sonic touching the ceiling?
 		bpl.s	.noceiling				; if not, branch
 		sub.w	d1,obY(a0)				; align Sonic with the ceiling
-	if FixBugs
-		clr.w	obSubpixelY(a0)				; reset subpixel portion
-	endif
 		tst.w	obVelY(a0)				; is vertical speed positive? (going down)
 		bpl.s	.noyspeedreset				; if yes, branch
 		move.w	#0,obVelY(a0)				; if going up, reset it to zero
@@ -2037,9 +1987,6 @@ Sonic_FloorRight:
 .landed:
 	endif
 		add.w	d1,obY(a0)				; align Sonic with floor
-	if FixBugs
-		clr.w	obSubpixelY(a0)				; reset subpixel portion
-	endif
 		move.b	d3,obAngle(a0)				; update Sonic's angle for the landed-on floor
 		move.b	#id_Walk,obAnim(a0)			; set to "walking" animation
 		move.w	#0,obVelY(a0)				; completely clear Sonic's vertical speed when landing on a flat surface
@@ -2059,17 +2006,17 @@ Sonic_FloorRight:
 ; ---------------------------------------------------------------------------
 
 Sonic_ResetOnFloor:
+		bclr	#status_pushing_bit,obStatus(a0)	; clear push flag
+		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
 		clr.b	homingattack(a0)			; clear homing attack flag
-		bclr	#5,obStatus(a0)				; clear push flag
-		bclr	#1,obStatus(a0)				; clear in-air flag
 	if FixBugs
 		; This line was placed too late into the routine,
 		; occasionally causing Sonic "sliding" on the floor
 		move.b	#id_Walk,obAnim(a0)			; use running/walking animation
 	endif
-		btst	#2,obStatus(a0)				; check if Sonic is in a ball state
+		btst	#status_rolling_bit,obStatus(a0)	; check if Sonic is in a ball state
 		beq.s	.notball				; if not, skip
-		bclr	#2,obStatus(a0)				; clear ball flag
+		bclr	#status_rolling_bit,obStatus(a0)	; clear ball flag
 		move.b	#sonic_height,obHeight(a0)		; set Sonic's hitbox height to standing
 		move.b	#sonic_width,obWidth(a0)		; set Sonic's hitbox width to standing
 	if FixBugs=0
@@ -2081,7 +2028,6 @@ Sonic_ResetOnFloor:
 .notball:
 		move.b	#0,jumping(a0)				; clear jump flag
 		move.w	#0,(v_itembonus).w			; clear enemy score chain
-					; return
 		tst.b	double_jump_flag(a0)
 		beq.s	locret_12230
 		btst	#Status_BubbleShield,(v_shieldtype).w
@@ -2092,7 +2038,7 @@ loc_1222A:
 		move.b	#0,double_jump_flag(a0)
 
 locret_12230:
-		rts	
+		rts						; return
 ; End of function Sonic_ResetOnFloor
 
 ; ===========================================================================
@@ -2160,7 +2106,7 @@ Sonic_Hurt:	; Routine 4
 
 		jsr	(SpeedToPos).l				; update Sonic's current position based on his velocities
 		addi.w	#gravity-8,obVelY(a0)			; apply gravity (this is 8 less than the normal gravity of $38)
-		btst	#6,obStatus(a0)				; is Sonic underwater?
+		btst	#status_underwater_bit,obStatus(a0)	; is Sonic underwater?
 		beq.s	.notunderwater				; if not, branch
 		subi.w	#gravity-$18,obVelY(a0)			; reduce gravity to be only $10 while underwater
 ; loc_1380C:
@@ -2210,7 +2156,7 @@ Sonic_HurtStop:
 	endif
 
 		bsr.w	Sonic_Floor				; handle Sonic landing on the floor again
-		btst	#1,obStatus(a0)				; is Sonic still in the air?
+		btst	#status_in_air_bit,obStatus(a0)		; is Sonic still in the air?
 		bne.s	.continuehurt				; if yes, branch
 
 		moveq	#0,d0					; clear d0
@@ -2354,12 +2300,12 @@ Sonic_ResetLevel: ; Routine 8
 
 Sonic_Loops:
 		cmpi.b	#id_SLZ,(v_zone).w			; is level SLZ?
-		beq.s	.isstarlight				; if yes, branch
+		beq.s	.levelhasloops				; if yes, check for loop chunks
 		tst.b	(v_zone).w				; is level GHZ?
-		bne.w	.return					; if not, branch
+		bne.w	.return					; if not, return (level has no loops, so no need to check for them)
 
-; loc_13926:
-.isstarlight:
+; loc_13926: .isstarlight:
+.levelhasloops:
 		move.w	obY(a0),d0				; get Sonic's current Y-position
 		lsr.w	#1,d0					; halve it (level layouts have FG and BG interlaced)
 		andi.w	#$380,d0				; mask out irrelevant bits for Y-position
@@ -2385,7 +2331,7 @@ Sonic_Loops:
 
 ; loc_13966:
 .chkifinair:
-		btst	#1,obStatus(a0)				; is Sonic in the air?
+		btst	#status_in_air_bit,obStatus(a0)		; is Sonic in the air?
 		beq.s	.chkifleft				; if not, branch
 
 		bclr	#7,obStatus(a0)	; clear loop flag (return Sonic to high plane)
@@ -2443,7 +2389,8 @@ Sonic_Loops:
 ; ---------------------------------------------------------------------------
 
 Sonic_Animate:
-		lea	(Ani_Sonic).l,a1			; load Sonic's animation scripts
+		movea.l	(v_characterassets+Asset_SonicAnim).w,a1	; load animation scripts
+		movea.l	a1,a2						; copy for special animations
 		tst.b	(v_supersonic).w	; is Sonic Super?
 		beq.s	.notsuper		; if not, branch
 		lea	(Ani_SuperSonic).l,a1	; use Super Sonic's animation scripts
@@ -2457,7 +2404,7 @@ Sonic_Animate:
 		move.b	#0,obTimeFrame(a0)			; reset animation frame duration
 	if FixBugs
 		; This fixes the occasional "pushing air" bug
-		bclr	#5,obStatus(a0)				; clear pushing flag
+		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 	endif
 
 ; SAnim_Do:
@@ -2468,7 +2415,7 @@ Sonic_Animate:
 		bmi.s	.walkrunroll				; if frame interval is negative, this is a special walk/run/roll/jump animation, branch
 
 		move.b	obStatus(a0),d1				; get Sonic's status bitfield
-		andi.b	#1,d1					; mask out everything but the X-flip flag
+		andi.b	#status_xflip,d1			; mask out everything but the X-flip flag
 		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a0) ; clear X-flip and Y-flip flags in Sonic's render flags
 		or.b	d1,obRender(a0)				; set new X-flip flag state
 
@@ -2540,7 +2487,7 @@ Sonic_Animate:
 .notoffbyone:
 	endif
 		move.b	obStatus(a0),d2				; get Sonic's current status bitfield
-		andi.b	#sprite_xflip,d2			; mask out anything but the X-flip flag
+		andi.b	#status_xflip,d2			; mask out anything but the X-flip flag
 		bne.s	.flip					; is Sonic mirrored horizontally? if yes, branch
 		not.b	d0					; reverse angle
 ; loc_13A70:
@@ -2554,7 +2501,7 @@ Sonic_Animate:
 		eor.b	d1,d2					; invert flip flags depending on current angle
 		or.b	d2,obRender(a0)				; set new flip flags
 
-		btst	#5,obStatus(a0)				; is Sonic pushing something?
+		btst	#status_pushing_bit,obStatus(a0)	; is Sonic pushing something?
 		bne.w	.push					; if yes, branch
 
 		lsr.b	#4,d0					; divide angle by $10
@@ -2563,6 +2510,7 @@ Sonic_Animate:
 		bpl.s	.nomodspeed				; if it's positive, branch
 		neg.w	d2					; otherwise, make it positive
 
+; loc_13A9C:
 .nomodspeed:
 		tst.b	(v_supersonic).w	; is Sonic Super?
 		beq.s	.normalwalkrun		; if not, use normal animations
@@ -2574,17 +2522,22 @@ Sonic_Animate:
 		bra.s	.superwalk		; proceed with walking routine
 
 .normalwalkrun:
-		lea	(SonAni_Figure8).l,a1	; use figure 8 animation
-		cmpi.w	#$A00,d2		; is Sonic at peelout speed?
-		bhs.s	.running		; if yes, branch
+		move.w	id_Figure8<<1(a2),d3			; use running animation
+		lea	(a2,d3.w),a1
+		cmpi.w	#$A00,d2				; is Sonic at running speed?
+		bhs.s	.running				; if yes, branch
 
-		lea	(SonAni_Run).l,a1	; use running animation
-		cmpi.w	#$600,d2		; is Sonic at running speed?
-		bhs.s	.running		; if yes, branch
+		move.w	id_Run<<1(a2),d3			; use running animation
+		lea	(a2,d3.w),a1
+		cmpi.w	#$600,d2				; is Sonic at running speed?
+		bhs.s	.running				; if yes, branch
 
-		lea	(SonAni_Walk).l,a1	; use walking animation
+		move.w	id_Walk<<1(a2),d3			; use walking animation
+		lea	(a2,d3.w),a1
 .superwalk:
-		add.b	d0,d0
+		move.b	d0,d1
+		lsr.b	#1,d1
+		add.b	d1,d0
 
 .running:
 		add.b	d0,d0
@@ -2613,10 +2566,13 @@ Sonic_Animate:
 
 ; loc_13ADE:
 .nomodspeed2:
-		lea	(SonAni_Roll2).l,a1			; use fast rolling animation
+		move.w	id_Roll2<<1(a2),d3			; use fast rolling animation
+		lea	(a2,d3.w),a1
 		cmpi.w	#$600,d2				; is Sonic moving fast?
 		bhs.s	.rollfast				; if yes, branch
-		lea	(SonAni_Roll).l,a1			; use slower rolling animation instead
+
+		move.w	id_Roll<<1(a2),d3			; use slower rolling animation
+		lea	(a2,d3.w),a1
 
 ; loc_13AF0:
 .rollfast:
@@ -2631,7 +2587,7 @@ Sonic_Animate:
 		move.b	d2,obTimeFrame(a0)			; modify frame duration
 
 		move.b	obStatus(a0),d1				; get Sonic's current status flags
-		andi.b	#sprite_xflip,d1			; mask out everything but the X-flip flag
+		andi.b	#status_xflip,d1			; mask out everything but the X-flip flag
 		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a0) ; clear Sonic's current flip flags
 		or.b	d1,obRender(a0)				; set new X-flip flag
 		bra.w	.loadframe				; update current frame
@@ -2654,10 +2610,11 @@ Sonic_Animate:
 		lsr.w	#6,d2					; shift down a byte and further multiply frame interval by 4
 		move.b	d2,obTimeFrame(a0)			; modify frame duration
 
-		lea	(SonAni_Push).l,a1			; load Sonic's animation script for pushing
+		move.w	id_Push<<1(a2),d3			; use push animation
+		lea	(a2,d3.w),a1
 
 		move.b	obStatus(a0),d1				; get Sonic's current status flags
-		andi.b	#sprite_xflip,d1			; mask out everything but the X-flip flag
+		andi.b	#status_xflip,d1			; mask out everything but the X-flip flag
 		andi.b	#~(sprite_xflip|sprite_yflip),obRender(a0) ; clear Sonic's current flip flags
 		or.b	d1,obRender(a0)				; set new X-flip flag
 		tst.b	(v_supersonic).w	; is Sonic Super?
@@ -2671,9 +2628,10 @@ Sonic_Animate:
 ; Animation scripts - Sonic (also includes constants for frame IDs)
 ; SonicAniData:
 		include	"_anim/Sonic.asm"
+		include	"_anim/Tails.asm"
+		include	"_anim/Knuckles.asm"
 		include	"_anim/Super Sonic.asm"
 ; ---------------------------------------------------------------------------
-
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -2686,9 +2644,9 @@ Sonic_LoadGfx:
 		cmp.b	(v_sonframenum).w,d0			; has the frame changed?
 		beq.s	.end					; if not, nothing to do
 		move.b	d0,(v_sonframenum).w			; update cached frame number
-		lea	(SonicDynPLC).l,a2			; load Sonic DPLC table
+		movea.l	(v_characterassets+Asset_SonicDPLC).w,a2 ; load DPLC script
 		move.w	#ArtTile_Sonic*tile_size,d4		; starting VRAM tile
-		move.l	#Art_Sonic,d6				; base Sonic art pointer
+		move.l	(v_characterassets+Asset_SonicArt).w,d6				; base Sonic art pointer
 		jmp	(LoadDynPLC).l				; load DPLC
 .end:
 		rts						; return
@@ -2739,7 +2697,7 @@ Sonic_ReleaseSpindash:
 		move.b	spindash_count(a0),d0			; get number of Spin Dash revs that were performed
 		lsl.w	#7,d0					; multiply by $80 for each rev
 		move.w	d0,d1					; copy for camera-delay calculation
-		addi.w	#son_spindashmax,d0				; add base speed of $800
+		addi.w	#$800,d0				; add base speed of $800
 
 		btst	#0,obStatus(a0)				; is Sonic looking to the left?
 		beq.s	.not_left				; if not, branch
@@ -2784,10 +2742,10 @@ Sonic_ChargingSpindash:
 		move.w	#(id_SpinDash<<8),obAnim(a0)		; restart Spin Dash animation
 		move.w	#sfx_SpinDash,d0			; set Spin Dash charge sound
 		jsr	(QueueSound2).l				; play it
-		addi.w	#son_spindashrev,spindash_count(a0)		; increase rev counter by 2
-		cmpi.w	#son_spindashmax,spindash_count(a0)		; did we exceed the maximum?
+		addi.w	#$200,spindash_count(a0)		; increase rev counter by 2
+		cmpi.w	#$800,spindash_count(a0)		; did we exceed the maximum?
 		blo.s	Sonic_Spindash_ResetScr			; if not, branch
-		move.w	#son_spindashmax,spindash_count(a0)		; cap charge counter at maximum
+		move.w	#$800,spindash_count(a0)		; cap charge counter at maximum
 
 Sonic_Spindash_ResetScr:
 		addq.l	#4,sp					; skip previous stack entry (i.e. don't do anything else in Sonic_MdNormal)
@@ -2825,7 +2783,7 @@ Sonic_Peelout:
 		clr.b	obAnim(a0)				; reset Sonic's animation
 		bclr	#5,obStatus(a0)				; clear pushing flag
 		addq.l	#4,sp					; skip rest in MdNormal
-		move.w	#sfx_PeelCharge,d0			; play Peel-Out charge sound
+		move.w	#sfx_PeelCharge,d0				; set Peel-Out charge sound
 		jmp	(QueueSound2).l				; play sound
 .nopeel:
 		rts
@@ -2859,29 +2817,92 @@ Sonic_Peelout:
 		bge.s	.speedok				; if yes, branch
 		clr.w	obInertia(a0)				; kill whatever little speed we've built up
 		bclr	#1,spindash_flag(a0)			; reset Peel-Out flag
-		move.w	#sfx_PeelStop,d0			; cancel the Peel-Out charge sound
-		jmp	(QueueSound2).l						; don't do anything else
+		move.w	#sfx_PeelStop,d0				; set Peel-Out stop sound
+		jmp	(QueueSound2).l				; play sound
 .speedok:
 		btst	#0,obStatus(a0)				; is Sonic looking to the left?
 		beq.s	.notleft				; if not, branch
 		neg.w	obInertia(a0)				; negate final speed
 .notleft:
 		bclr	#1,spindash_flag(a0)			; reset Peel-Out flag
-		move.w	#sfx_PeelRelease,d0			; play Peel-Out release sound
+		move.w	#sfx_PeelRelease,d0			; set Peel-Out release sound
 		jmp	(QueueSound2).l				; play it
 ; End of function Sonic_Peelout
 
+; ---------------------------------------------------------------------------
+; Subroutine to horizontally pan the camera view ahead of the player.
+; (Ported from the US version of Sonic CD's "R11A__.MMD" by Nat The Porcupine)
+; ---------------------------------------------------------------------------
+
+Sonic_PanCamera:
+		tst.b	spindash_flag(a0)	; Is Sonic charging up a spin dash or peelout?
+		beq.s	.NoSpindash		; If not, branch
+		btst	#0,obStatus(a0)		; Check the direction that Sonic is facing
+		beq.s	.MovingRight		; If he's facing right, pan the camera to the right
+		bra.s	.MovingLeft		; Otherwise, pan the camera to the left
+.NoSpindash:
+		move.w	(v_camera_pan).w,d1	; Get the current camera pan value
+
+		move.w	obInertia(a0),d0	; Get Sonic's ground speed
+		btst	#1,obStatus(a0)		; Is Sonic airborne?
+		beq.s	.IsGrounded		; If not, branch
+		move.w	obVelX(a0),d0		; Use X velocity instead if airborne
+
+.IsGrounded:
+		tst.w	d0			; Check if speed is positive
+		spl.b	d2			; Remember whether our value was positive or negative (needed a bit further down below)
+		bpl.s	.PosInertia		; If yes, branch
+		neg.w	d0			; Otherwise, convert speed to an absolute value
+
+.PosInertia:
+		cmpi.w	#$600,d0		; Are we going at max regular speed?
+		blo.s	.ResetPan		; If not, branch
+
+		tst.b	d2			; Check if the direction was positive or negative
+		bne.s	.MovingRight		; If the direction was positive, then speed was negative, so we pan the screen right
+
+.MovingLeft:
+		addq.w	#2,d1			; Pan the camera to the right
+		cmpi.w	#(320/2)+64,d1		; Has it panned far enough?
+		blo.s	.SetPanVal		; If not, branch
+		move.w	#(320/2)+64,d1		; Cap the camera's position
+		bra.s	.SetPanVal
+
+.MovingRight:
+		subq.w	#2,d1			; Pan the camera to the left
+		cmpi.w	#(320/2)-64,d1		; Has it panned far enough
+		bhs.s	.SetPanVal		; If not, branch
+		move.w	#(320/2)-64,d1		; Cap the camera's position
+		bra.s	.SetPanVal
+
+.ResetPan:
+		cmpi.w	#320/2,d1		; Has the camera panned back to the middle?
+		beq.s	.SetPanVal		; If so, branch
+		bhs.s	.ResetLeft		; If it's panning back left
+
+.ResetRight:
+		addq.w	#2,d1			; Pan back to the right
+		bra.s	.SetPanVal		; Skip
+
+.ResetLeft:
+		subq.w	#2,d1			; Pan back to the left
+
+.SetPanVal:
+		move.w	d1,(v_camera_pan).w	; Update camera X center position
+		rts
+; End of function Sonic_PanCamera
+
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Subroutine to preform a homing attack
+; Subroutine to do a Homing attack
 ; ---------------------------------------------------------------------------
 
 Sonic_HomingAttack:
-		tst.b	(v_shieldtype).w	; does Sonic have a Elemental Shield?
-		bne.w	.homeend
+		tst.b	(v_shieldtype).w	; Does player still have an elemental shield?
+		bne.s	.homeend
 		tst.b	homingattack(a0)			; was the homing attack flag already set?
 		bne.s	.homeend				; if yes, branch
-		moveq	#btnBC,d0				; is any of the buttons ABC...
+		moveq	#btnA,d0				; is any of the buttons ABC...
 		and.b	(v_jpadpress2).w,d0			; ...pressed?
 		beq.s	.homeend				; if not, branch
 		move.b	#1,homingattack(a0)			; set the homing attack flag
@@ -2906,7 +2927,7 @@ Sonic_HomingAttack:
 
 .homeend:
 		rts
-; ===========================================================================
+; ================================================================================================================
 
 RegularJumpdash:
 		clr.w	obVelY(a0)				; reset Sonic's fall speed (i.e. Y-speed)
@@ -2917,7 +2938,7 @@ RegularJumpdash:
 .notleft:
 		move.w	d0,obVelX(a0)				; set Sonic's X-speed
 		rts
-; ===========================================================================
+; ================================================================================================================
 
 FindHomingTarget:	
 		moveq	#-1,d3					; initialize closest object distance to maximum
@@ -2988,13 +3009,13 @@ FindHomingTarget:
 		addq.l	#1,d3					; was any target found? (this sets the Z-flag when d3=$FFFFFFFF, clear if different)
 		rts						; return with our results
 
-; ===========================================================================
+; ================================================================================================================
 ; ---------------------------------------------------------------------------
 ; Subroutine to perform an Air Roll
 ; ---------------------------------------------------------------------------
 
 Sonic_AirRoll:
-		moveq	#btnDn,d0				; is A, B, or C...
+		moveq	#btnDn,d0				; is down...
 		and.b	(v_jpadpress2),d0			; ...pressed?
 		beq.s	.return					; if not, branch
 
@@ -3003,8 +3024,6 @@ Sonic_AirRoll:
 		move.b	#sonic_roll_height,obHeight(a0)		; set height to rolling size
 		move.b	#sonic_roll_width,obWidth(a0)		; set width to rolling size
 		addq.w	#sonic_height-sonic_roll_height,obY(a0)	; adjust Y-position to align Sonic to the floor
-		move.w	#sfx_Roll,d0			; play Peel-Out release sound
-		jmp	(QueueSound2).l				; play it
 
 .return:
 		rts
@@ -3025,68 +3044,71 @@ Sonic_Fall:
 	.return:
 		rts
 
-; End of function Sonic_Fall
-
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Subroutine to horizontally pan the camera view ahead of the player.
-; (Ported from the US version of Sonic CD's "R11A__.MMD" by Nat The Porcupine)
+; Subroutine to do mid air moves
 ; ---------------------------------------------------------------------------
 
-Sonic_PanCamera:
-		move.w	(v_camera_pan).w,d1	; Get the current camera pan value
-		tst.b	spindash_flag(a0)	; Is Sonic charging up a spin dash or peelout?
-		beq.s	.NoSpindash		; If not, branch
-		btst	#0,obStatus(a0)		; Check the direction that Sonic is facing
-		beq.s	.MovingRight		; If he's facing right, pan the camera to the right
-		bra.s	.MovingLeft		; Otherwise, pan the camera to the left
-.NoSpindash:
+Sonic_DoMidAirMoves:
+		tst.b	homingattack(a0)
+		jne	Return
+		btst	#bitC,(v_jpadpress2).w
+		jeq	Return
+		move.b	#1,homingattack(a0)
+		btst	#bitDn,(v_jpadhold2).w
+		beq.w	DoDoubleJump
+		move.w	#son_jumpspeed,d2	; set initial jump force
+		tst.b	(v_supersonic).w	; is Sonic Super?
+		beq.s	.notsuper		; if not, skip
+		move.w	#son_jumpspeed+$120,d2		; Super Sonic jumps higher
+.notsuper:
+		btst	#6,obStatus(a0)	; is Sonic underwater?
+		beq.s	.notunderwater
+		move.w	#son_jumpspeed-$300,d2	; set underwater jump force
 
-		move.w	obInertia(a0),d0	; Get Sonic's ground speed
-		btst	#1,obStatus(a0)		; Is Sonic airborne?
-		beq.s	.IsGrounded		; If not, branch
-		move.w	obVelX(a0),d0		; Use X velocity instead if airborne
-
-.IsGrounded:
-		tst.w	d0			; Check if speed is positive
-		spl.b	d2			; Remember whether our value was positive or negative (needed a bit further down below)
-		bpl.s	.PosInertia		; If yes, branch
-		neg.w	d0			; Otherwise, convert speed to an absolute value
-
-.PosInertia:
-		cmpi.w	#$600,d0		; Are we going at max regular speed?
-		blo.s	.ResetPan		; If not, branch
-
-		tst.b	d2			; Check if the direction was positive or negative
-		bne.s	.MovingRight		; If the direction was positive, then speed was negative, so we pan the screen right
-
-.MovingLeft:
-		addq.w	#2,d1			; Pan the camera to the right
-		cmpi.w	#(320/2)+64,d1		; Has it panned far enough?
-		blo.s	.SetPanVal		; If not, branch
-		move.w	#(320/2)+64,d1		; Cap the camera's position
-		bra.s	.SetPanVal
-
-.MovingRight:
-		subq.w	#2,d1			; Pan the camera to the left
-		cmpi.w	#(320/2)-64,d1		; Has it panned far enough
-		bhs.s	.SetPanVal		; If not, branch
-		move.w	#(320/2)-64,d1		; Cap the camera's position
-		bra.s	.SetPanVal
-
-.ResetPan:
-		cmpi.w	#320/2,d1		; Has the camera panned back to the middle?
-		beq.s	.SetPanVal		; If so, branch
-		bhs.s	.ResetLeft		; If it's panning back left
-
-.ResetRight:
-		addq.w	#2,d1			; Pan back to the right
-		bra.s	.SetPanVal		; Skip
-
-.ResetLeft:
-		subq.w	#2,d1			; Pan back to the left
-
-.SetPanVal:
-		move.w	d1,(v_camera_pan).w	; Update camera X center position
+.notunderwater:
+		move.w	d2,obVelY(a0)
+		clr.w	obVelX(a0)
+		clr.b	jumping(a0)
+		move.w	#sfx_Teleport,d0			; play dash sound as a test
+		jmp	(QueueSound2).l				; (PlaySound_Special in older disassemblies)
 		rts
-; End of function Sonic_PanCamera
+
+DoDoubleJump:
+		btst	#bitUp,(v_jpadhold2).w
+		bne.w	DashUp
+		move.w	#-son_jumpspeed,d2	; set initial jump force
+		tst.b	(v_supersonic).w	; is Sonic Super?
+		beq.s	.notsuper		; if not, skip
+		move.w	#-son_jumpspeed-$120,d2		; Super Sonic jumps higher
+.notsuper:
+		btst	#6,obStatus(a0)	; is Sonic underwater?
+		beq.s	.notunderwater
+		move.w	#-son_jumpspeed+$300,d2	; set underwater jump force
+
+.notunderwater:
+		move.w	d2,obVelY(a0)
+		clr.b	jumping(a0)
+		move.w	#sfx_Jump,d0			; play dash sound as a test
+		jmp	(QueueSound2).l				; (PlaySound_Special in older disassemblies)
+		rts
+		
+DashUp:
+		move.w	#-son_jumpspeed,d2	; set initial jump force
+		tst.b	(v_supersonic).w	; is Sonic Super?
+		beq.s	.notsuper		; if not, skip
+		move.w	#-son_jumpspeed-$120,d2		; Super Sonic jumps higher
+.notsuper:
+		btst	#6,obStatus(a0)	; is Sonic underwater?
+		beq.s	.notunderwater
+		move.w	#-son_jumpspeed+$300,d2	; set underwater jump force
+
+.notunderwater:
+		move.w	d2,obVelY(a0)
+		clr.w	obVelX(a0)
+		clr.b	jumping(a0)
+		move.w	#sfx_Teleport,d0			; play dash sound as a test
+		jmp	(QueueSound2).l				; (PlaySound_Special in older disassemblies)
+
+Return:
+		rts
