@@ -3,6 +3,8 @@
 ; Object 0E - Sonic on the title screen
 ; ---------------------------------------------------------------------------
 
+title_prev	equ	objoff_34
+
 TitleSonic:
 		moveq	#0,d0
 		move.b	obRoutine(a0),d0
@@ -48,15 +50,23 @@ TSon_Move:	; Routine 4
 		addq.b	#2,obRoutine(a0)			; advance to TSon_Animate
 	.display:
 		bra.w	DisplaySprite				; display Sonic sprite
-		rts						; redundant rts
 ; ===========================================================================
 
 TSon_Animate:	; Routine 6
 		lea	(Ani_TSon).l,a1				; load animation script
-		bsr.w	AnimateSprite				; advance animation (will loop on the last two finger-wagging frames)
+		jsr	(AnimateSprite).l			; keep animating title sonic
+		move.b	obFrame(a0),d0				; load current frame to d0
+		cmp.b	title_prev(a0),d0			; has it changed?
+		beq.s	.display				; if so, branch
+		move.b	d0,title_prev(a0)			; mark frame's art as loaded
+		lea	TitleDynPLC(pc),a2			; load title sonic's DPLCs to a2
+		move.l	#Art_TitleSonic,d6				; load uncompressed graphics pointer to d6
+		move.w	#ArtTile_Title_Sonic*tile_size,d4		; load art tile x $20 to d4 to get VRAM offset
+		jsr	(LoadDynPLC).l				; load DPLCs
+.display:
 		bra.w	DisplaySprite				; display Sonic sprite
-		rts						; redundant rts
 
+TitleDynPLC:	include	"_maps/Title Screen Sonic - Dynamic Gfx Script.asm"
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -189,6 +199,10 @@ TitleMenu_Entries:
 		dc.b	"KNUCKLES        "
 
 		; Selection 3
+		dc.l	Tit_EnterLevelSelect
+		dc.b	"LEVEL SELECT    "
+
+		; Selection 4
 		dc.l	Tit_EnterLevelSelect
 		dc.b	"LEVEL SELECT    "
 

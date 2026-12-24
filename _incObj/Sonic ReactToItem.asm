@@ -11,6 +11,7 @@
 ; ---------------------------------------------------------------------------
 
 ReactToItem:
+		jsr	(Touch_Rings).l				; allow Sonic to collect S3K Rings Manager rings
 		tst.w	(v_registeredcollision).w		; does collision response queue contain entries?
 		bne.s	.queueNotEmpty				; if yes, branch
 		rts						; queue is empty, exit early (nothing to do)

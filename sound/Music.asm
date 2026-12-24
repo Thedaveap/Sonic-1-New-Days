@@ -41,7 +41,7 @@ ptr_musend
 ; ---------------------------------------------------------------------------
 ; Music data
 ; ---------------------------------------------------------------------------
-Music01:	include		"sound/music/Mus01 - GHZ.asm"
+Music01:	include		"sound/music/11.asm"
 		even
 Music02:	include		"sound/music/Mus02 - LZ.asm"
 		even

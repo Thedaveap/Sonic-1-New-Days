@@ -12,16 +12,16 @@ namespace S1ObjectDefinitions.MZ
 
 		public override void Init(ObjectData data)
 		{
-			byte[] blocks = ObjectHelper.OpenArtFile("../../artkospm/MZ Metal Blocks.kospm", CompressionType.kospmesis);
+			byte[] blocks = ObjectHelper.OpenArtFile("../../_arts/artkospm/MZ Metal Blocks.kospm", CompressionType.KosinskiPlusM);
 			byte[] padding = new byte[0x4360-blocks.Length];
-			byte[] spikes = ObjectHelper.OpenArtFile("../../artkospm/Spikes.kospm", CompressionType.kospmesis);
-			List<byte> tmpartfile = new List<byte>();
-			tmpartfile.AddRange(blocks);
-			tmpartfile.AddRange(padding);
-			tmpartfile.AddRange(spikes);
-			byte[] artfile = tmpartfile.ToArray();
+			byte[] spikes = ObjectHelper.OpenArtFile("../../_arts/artkospm/Spikes.kospm", CompressionType.KosinskiPlusM);
+			List<byte> tmpArtFile = new List<byte>();
+			tmpArtFile.AddRange(blocks);
+			tmpArtFile.AddRange(padding);
+			tmpArtFile.AddRange(spikes);
+			byte[] ArtFile = tmpArtFile.ToArray();
 			for (int i = 0; i < labels.Length; i++)
-				imgs.Add(ObjectHelper.MapASMToBmp(artfile, "../../_maps/Sideways Stomper.asm", labels[i], 0));
+				imgs.Add(ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Sideways Stomper.asm", labels[i], 0));
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

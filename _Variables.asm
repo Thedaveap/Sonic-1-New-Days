@@ -33,12 +33,20 @@ Camera_Y_Pos_Last:	ds.w	1				; camera Y position from previous frame (2 bytes)
 Camera_X_Coarse_Back:	ds.w	1				; camera X position - $80, rounded down to the nearest multiple of $80 (2 bytes)
 Camera_Y_Coarse_Back:	ds.w	1				; camera Y position - $80, rounded down to the nearest multiple of $80 (2 bytes)
 Object_Manager_size:	equ	*-Object_Respawn_Table
-			ds.b	$800-Object_Manager_size	; unused RAM (was blocks buffers)
+v_ringmanager:
+v_ringstates:		ds.b	512				; collected rings status table, 1 byte per ring
+v_ringstates_pointer:	ds.w	1				; address within v_ringstates RAM of the first ring found within left screen boundary
+v_ringwindow_start:	ds.l	1				; address in ROM ring layout of the first ring found within left screen boundary
+v_ringwindow_end:	ds.l	1				; address in ROM ring layout of the first ring found beyond right screen boundary
+v_ringanimqueue_count:	ds.w	1				; current entry count in v_ringanimqueue
+v_ringanimqueue:	ds.w	$3F				; queue of recently collected rings storing pointers pointing inside v_ringstates
+v_draw_rings:		ds.b	1				; flag set if ring sprites should be drawn
+v_ringmanager_size:	equ	*-v_ringmanager			; size of all RAM occupied by rings manager
+			ds.b	$980-Object_Manager_size-v_ringmanager_size	; unused RAM (was blocks buffers)
 
 VDP_Command_Buffer:	ds.w	7*$12				; stores 18 ($12) VDP commands to issue the next time ProcessDMAQueue is called
 VDP_Command_Buffer_Slot:ds.l	1				; stores the address of the next open slot for a queued VDP command
 v_registeredcollision:	ds.b	$80				; collision response queue for ReactToItem
-			ds.b	$180				; unused ($200 were freed up by the new DMA Queue)
 v_tracksonic:		ds.b	$100				; position tracking data for Sonic
 v_hscrolltablebuffer:	ds.b	$380				; scrolling table data
 v_hscrolltablebuffer_end:
@@ -77,8 +85,6 @@ v_splash:		equ	v_objspace+object_size*12	; object variable space for the water s
 v_sonicbubbles:		equ	v_objspace+object_size*13	; object variable space for the bubbles that come out of Sonic's mouth/drown countdown ($40 bytes)
 v_afterimage:	equ	v_objspace+object_size*14	; object variable space for Sonic's after image effect ($40 bytes)
 v_points:		equ	v_objspace+object_size*16	; object variable space for the points from destroyed badniks etc. ($40 bytes)
-v_watersurface1:	equ	v_objspace+object_size*30	; object variable space for the water surface #1 ($40 bytes)
-v_watersurface2:	equ	v_objspace+object_size*31	; object variable space for the water surface #1 ($40 bytes)
 
 v_endcard:		equ	v_objspace+object_size*23	; object variable space for the level results card ($1C0 bytes)
 v_endcardsonic:		equ	v_endcard+object_size*0		; object variable space for the level results card "SONIC HAS" text ($40 bytes)
@@ -122,7 +128,7 @@ v_snddriver_ram:	SMPS_RAM				; sound driver state
 			ds.b	$600-SMPS_RAM.len		; unused
 
 v_gamemode:		ds.b	1				; game mode (00=Sega; 04=Title; 08=Demo; 0C=Level; 10=SS; 14=Cont; 18=End; 1C=Credit; +8C=PreLevel)
-			ds.b	1				; unused
+v_waterline:		ds.b	1		; backup of the water line used for HBlank
 v_jpadhold2:		ds.b	1				; joypad input - held, duplicate
 v_jpadpress2:		ds.b	1				; joypad input - pressed, duplicate
 v_jpadhold1:		ds.b	1				; joypad input - held

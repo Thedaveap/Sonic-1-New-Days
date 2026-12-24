@@ -8,8 +8,8 @@ Ani_Shield:	dc.w .shield-Ani_Shield
 		dc.w .stars3-Ani_Shield
 		dc.w .stars4-Ani_Shield
 
-.shield:	dc.b 1
-		dc.b 1, 0, 2, 0, 3, 0
+.shield:	dc.b 0
+		dc.b 5, 0, 5, 1, 5, 2, 5, 3, 5, 4
 		dc.b afEnd
 		even
 

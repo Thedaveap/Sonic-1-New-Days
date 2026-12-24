@@ -144,7 +144,7 @@ act4:			equ 3
 id_GHZ_act1:		equ (id_GHZ<<8)+act1			; $0000
 id_GHZ_act2:		equ (id_GHZ<<8)+act2			; $0001
 id_GHZ_act3:		equ (id_GHZ<<8)+act3			; $0002
-id_GHZ_act4:	equ (id_GHZ<<8)+act4	; $0003
+id_GHZ_act4:		equ (id_GHZ<<8)+act4	; $0003
 
 id_LZ_act1:		equ (id_LZ<<8)+act1			; $0100
 id_LZ_act2:		equ (id_LZ<<8)+act2			; $0101
@@ -291,6 +291,12 @@ ob2ndRout:		equ $25					; secondary routine number
 obSolid:		equ ob2ndRout				; solid status flag
 obAngle:		equ $26					; angle
 obSubtype:		equ $28					; object subtype
+
+; Elemental Shield DPLC Stuff
+shield_plc:		equ objoff_32
+shield_art:		equ objoff_34
+vram_art:		equ objoff_36
+shield_prev_frame:	equ objoff_38
 
 ; Sub sprites from Sonic 2: when childsprites are activated (bit 6 of obRender set)
 ; (Comments denote overridden SSTs, 0-5 and high words of obX/obY same as normal)
@@ -479,7 +485,6 @@ ArtTile_LZ_Block_1:		equ $1E0
 ArtTile_LZ_Block_2:		equ $1F0
 ArtTile_LZ_Splash:		equ $259
 ArtTile_LZ_Gargoyle:		equ $2E9
-ArtTile_LZ_Water_Surface:	equ $300
 ArtTile_LZ_Spikeball_Chain:	equ $310
 ArtTile_LZ_Flapping_Door:	equ $328
 ArtTile_LZ_Bubbles:		equ $348
@@ -535,6 +540,7 @@ ArtTile_FZ_Eggman_No_Vehicle:	equ $470
 ; General Level Art
 ArtTile_Level:			equ $000
 ArtTile_Ball_Hog:		equ $302
+ArtTile_SpeedBooster:		equ $56D
 ArtTile_Bomb:			equ $400
 ArtTile_Crabmeat:		equ $400
 ArtTile_UnusedExplosion:	equ $41C			; Unused
@@ -604,10 +610,10 @@ ArtTile_Sega_Tiles:		equ $000
 ; Title Screen
 ArtTile_Title_Japanese_Text:	equ $000
 ArtTile_Title_Foreground:	equ $200
-ArtTile_Title_Sonic:		equ $300
+ArtTile_Title_Sonic:		equ $488
 ArtTile_Title_Trademark:	equ $510
 ArtTile_Level_Select_Font:	equ $680
-ArtTile_Title_Menu:		equ $5C0
+ArtTile_Title_Menu:		equ $300
 
 ; Continue Screen
 ArtTile_Continue_Sonic:		equ $500

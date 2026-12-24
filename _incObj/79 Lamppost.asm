@@ -43,7 +43,7 @@ Lamp_Main:	; Routine 0
 		bset	#0,(a2)
 .fail:
 		move.b	#4,obRoutine(a0)			; goto Lamp_Finish next
-		move.b	#3,obFrame(a0)				; use red lamppost frame
+		move.b	#1,obAnim(a0)				; use red lamppost frame
 		rts						; return
 ; ===========================================================================
 

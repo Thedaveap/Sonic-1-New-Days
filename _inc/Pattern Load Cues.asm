@@ -74,6 +74,7 @@ plcid_Continue:		plcptr	PLC_Continue
 plcid_Credits:		plcptr	PLC_Credits
 plcid_S2LevSel:		plcptr	PLC_S2LevSel
 plcid_HUDSonic:		plcptr	PLC_HUDSonic
+plcid_NewDaysSplash:		plcptr	PLC_NewDaysSplash
 
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - standard block 1
@@ -81,6 +82,7 @@ plcid_HUDSonic:		plcptr	PLC_HUDSonic
 PLC_Main:	plcheader
 		plcm	KosPM_Hud,	ArtTile_HUD			; HUD
 		plcm	KosPM_Sparkles, ArtTile_Sparkles    ; ring sparkles
+		plcm	KosPM_SpeedBooster,       ArtTile_SpeedBooster                  ; GHZ patterns
 PLC_Main_end:
 
 ; ---------------------------------------------------------------------------
@@ -139,7 +141,6 @@ PLC_LZ:		plcheader
 		plcm	KosPM_LzBlock1,	ArtTile_LZ_Block_1		; block
 		plcm	KosPM_LzBlock2,	ArtTile_LZ_Block_2		; blocks
 		plcm	KosPM_Splash,	ArtTile_LZ_Splash		; waterfalls and splash
-		plcm	KosPM_Water,	ArtTile_LZ_Water_Surface	; water surface
 		plcm	KosPM_LzSpikeBall, ArtTile_LZ_Spikeball_Chain	; spiked ball
 		plcm	KosPM_FlapDoor,	ArtTile_LZ_Flapping_Door	; flapping door
 		plcm	KosPM_Bubbles,	ArtTile_LZ_Bubbles		; bubbles and numbers
@@ -467,7 +468,6 @@ PLC_TitleSonicTeam_end:
 ; ---------------------------------------------------------------------------
 PLC_TitleForeground:	plcheader
 		plcm	KosPM_TitleFg,	ArtTile_Title_Foreground
-		plcm	KosPM_TitleSonic,	ArtTile_Title_Sonic
 		plcm	KosPM_TitleTM,	ArtTile_Title_Trademark
 PLC_TitleForeground_end:
 
@@ -507,3 +507,10 @@ PLC_S2LevSel_end:
 PLC_HUDSonic:	plcheader
 		plcm	KosPM_Lives,	ArtTile_Lives_Counter		; lives counter
 PLC_HUDSonic_end:
+
+; ---------------------------------------------------------------------------
+; Pattern load cues - HUD lives icon for Sonic
+; ---------------------------------------------------------------------------
+PLC_NewDaysSplash:	plcheader
+		plcm	KosPM_NewDaysSplash,	$0000		; lives counter
+PLC_NewDaysSplash_end:

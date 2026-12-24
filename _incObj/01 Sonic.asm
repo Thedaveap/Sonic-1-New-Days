@@ -23,11 +23,11 @@ Sonic_Normal:
 		jmp	Sonic_Index(pc,d1.w)			; jump there
 ; ===========================================================================
 ; Obj01_Index:
-Sonic_Index:	dc.w Sonic_Main-Sonic_Index			; 0 - object init
-		dc.w Sonic_Control-Sonic_Index			; 2 - main mode
-		dc.w Sonic_Hurt-Sonic_Index			; 4 - while being knocked back from damage
-		dc.w Sonic_Death-Sonic_Index			; 6 - while dying and falling off screen
-		dc.w Sonic_ResetLevel-Sonic_Index		; 8 - after having died and waiting for the level to restart
+Sonic_Index:	OffsetTable Sonic_Main,Sonic_Index			; 0 - object init
+		OffsetTable Sonic_Control,Sonic_Index			; 2 - main mode
+		OffsetTable Sonic_Hurt,Sonic_Index			; 4 - while being knocked back from damage
+		OffsetTable Sonic_Death,Sonic_Index			; 6 - while dying and falling off screen
+		OffsetTable Sonic_ResetLevel,Sonic_Index		; 8 - after having died and waiting for the level to restart
 
 ; Note: Sonic's SST aliases are defined in _Constants.asm
 ; ===========================================================================
@@ -118,10 +118,10 @@ Sonic_Control:	; Routine 2
 ; This jump table uses Sonic's actual state bits in obStatus for the index.
 ; ---------------------------------------------------------------------------
 ; Obj01_Modes:
-Sonic_Modes:	dc.w Sonic_MdNormal-Sonic_Modes			; 0 - while on the ground and not rolling
-		dc.w Sonic_MdJump-Sonic_Modes			; 2 - while in the air and not rolling
-		dc.w Sonic_MdRoll-Sonic_Modes			; 4 - while on the ground and rolling
-		dc.w Sonic_MdJump2-Sonic_Modes			; 6 - while in the air and rolling
+Sonic_Modes:	OffsetTable Sonic_MdNormal, Sonic_Modes			; 0 - while on the ground and not rolling
+		OffsetTable Sonic_MdJump, Sonic_Modes			; 2 -  while in the air and not rolling
+		OffsetTable Sonic_MdRoll, Sonic_Modes			; 4 -  while on the ground and rolling
+		OffsetTable Sonic_MdJump2, Sonic_Modes			; 6 - while in the air and rolling
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -425,7 +425,7 @@ Sonic_Move:
 		move.b	#id_Victory,obAnim(a0)			; use "victory" animation instead
 .notVictory:
 		btst	#status_on_object_bit,obStatus(a0)	; is Sonic standing on a platform object?
-		beq.s	.chkbalance				; if not, branch
+		beq.s	Sonic_Balance				; if not, branch
 
 		moveq	#0,d0					; clear d0
 		move.b	standonobject(a0),d0			; get OST index of object Sonic is currently standing on
@@ -445,39 +445,38 @@ Sonic_Move:
 		subq.w	#4,d2					; minus 4
 		add.w	obX(a0),d1				; get Sonic's current X-position
 		sub.w	obX(a1),d1				; subtract stood-on object's X-position
+
 		cmpi.w	#4,d1					; is Sonic within 4px of the object's left edge?
-		blt.s	.leftbalance				; if yes, branch
+		blt.s	Balance_Left				; if yes, branch
 		cmp.w	d2,d1					; is Sonic within 4px of the object's right edge?
-		bge.s	.rightbalance				; if yes, branch
+		bge.s	Balance_Right				; if yes, branch
 		bra.s	Sonic_LookUp				; skip over (no balancing)
 ; ===========================================================================
 
-; Sonic_Balance:
-.chkbalance:
+Sonic_Balance:
 		jsr	(ObjFloorDist).l			; get distance of Sonic to nearest floor
 		cmpi.w	#12,d1					; is he within 12px to floor?
 		blt.s	Sonic_LookUp				; if yes, don't do balance animation (would look awkward)
+
 		cmpi.b	#3,angleright(a0)			; is Sonic at the right edge of the floor?
-		bne.s	.chkleftedge				; if not, check for the left edge
-
-; loc_12F5A:
-.rightbalance:
-		bclr	#status_xflip_bit,obStatus(a0)		; clear X-flip flag (make Sonic face right)
-		bra.s	.balance				; do balance animation
-; ===========================================================================
-
-; loc_12F62:
-.chkleftedge:
+		beq.s	Balance_Right				; if not, check for the left edge
 		cmpi.b	#3,angleleft(a0)			; is Sonic at the left edge of the floor?
 		bne.s	Sonic_LookUp				; if not, branch (no balancing)
 
-; loc_12F6A:
-.leftbalance:
-		bset	#status_xflip_bit,obStatus(a0)		; set X-flip flag (make Sonic face left)
+Balance_Left:
+		btst	#0,obStatus(a0)				; is Sonic facing left?
+		beq.s	Balance_Backwards			; if not, use backwards balancing animation
+		move.b	#id_BalanceForward,obAnim(a0)		; use forwards balancing animation
+		bra.s	Sonic_ResetScr				; prevent looking up/down
 
-; loc_12F70:
-.balance:
-		move.b	#id_Balance,obAnim(a0)			; use "balancing" animation
+Balance_Right:
+		btst	#0,obStatus(a0)				; is Sonic facing right?
+		bne.s	Balance_Backwards			; if not, use backwards balancing animation
+		move.b	#id_BalanceForward,obAnim(a0)		; use forwards balancing animation
+		bra.s	Sonic_ResetScr				; prevent looking up/down
+
+Balance_Backwards:
+		move.b	#id_BalanceBack,obAnim(a0)		; use "balancing" animation
 		bra.s	Sonic_ResetScr				; prevent looking up/down
 ; ===========================================================================
 
@@ -1328,7 +1327,7 @@ Sonic_JumpHeight:
 		tst.b	(f_lockctrl).w		; are controls locked?
 		bne.s	.no_super		; if yes, don't allow transformation
 		move.b	(v_jpadpress2).w,d0
-		andi.b	#btnA,d0		; is A, B or C pressed (fresh press only)?
+		andi.b	#btnC,d0		; is A, B or C pressed (fresh press only)?
 		beq.s	.no_super		; if not, branch
 		bra.w	Sonic_CheckGoSuper
 .no_super:
@@ -1363,7 +1362,6 @@ Sonic_ShieldMoves:
 		move.b	(v_jpadpress2).w,d0
 		andi.b	#btnABC,d0	; are buttons A, B, or C being pressed?
 		beq.w	locret_11A14			; if not, branch
-		bclr	#4,obStatus(a0)
 ; ---------------------------------------------------------------------------
 
 Sonic_FireShield:
@@ -3076,7 +3074,7 @@ Sonic_DoMidAirMoves:
 
 DoDoubleJump:
 		btst	#bitUp,(v_jpadhold2).w
-		bne.w	DashUp
+		beq.w	Return
 		move.w	#-son_jumpspeed,d2	; set initial jump force
 		tst.b	(v_supersonic).w	; is Sonic Super?
 		beq.s	.notsuper		; if not, skip
@@ -3090,24 +3088,6 @@ DoDoubleJump:
 		move.w	d2,obVelY(a0)
 		clr.b	jumping(a0)
 		move.w	#sfx_Jump,d0			; play dash sound as a test
-		jmp	(QueueSound2).l				; (PlaySound_Special in older disassemblies)
-		rts
-		
-DashUp:
-		move.w	#-son_jumpspeed,d2	; set initial jump force
-		tst.b	(v_supersonic).w	; is Sonic Super?
-		beq.s	.notsuper		; if not, skip
-		move.w	#-son_jumpspeed-$120,d2		; Super Sonic jumps higher
-.notsuper:
-		btst	#6,obStatus(a0)	; is Sonic underwater?
-		beq.s	.notunderwater
-		move.w	#-son_jumpspeed+$300,d2	; set underwater jump force
-
-.notunderwater:
-		move.w	d2,obVelY(a0)
-		clr.w	obVelX(a0)
-		clr.b	jumping(a0)
-		move.w	#sfx_Teleport,d0			; play dash sound as a test
 		jmp	(QueueSound2).l				; (PlaySound_Special in older disassemblies)
 
 Return:

@@ -82,7 +82,7 @@ objpos/
  - sbz3.bin
 	Small platform in hidden path now appears correctly
 
-palette/
+_arts/palette/
  - Title Screen.bin
 	Updated the water to match in-game Green Hill Zone's water
 

@@ -27,9 +27,9 @@ Shi_Main:	; Routine 0
 
 Shi_Shield:	; Routine 2
 		tst.b	(v_invinc).w				; has Sonic gained invincibility after already having a shield?
-		bne.s	.hide					; if yes, hide shield sprite
+		bne.s	Hide					; if yes, hide shield sprite
 		tst.b	(v_shield).w				; has Sonic lost the shield?
-		beq.s	.delete					; if yes, delete it
+		beq.s	Delete					; if yes, delete it
 
 		move.w	(v_player+obX).w,obX(a0)		; keep copying Sonic's X-position
 		move.w	(v_player+obY).w,obY(a0)		; keep copying Sonic's Y-position
@@ -38,19 +38,27 @@ Shi_Shield:	; Routine 2
 		jsr	(AnimateSprite).l			; keep animating shield
 		move.b	obFrame(a0),d0				; load current frame to d0
 		cmp.b	shistar_prev(a0),d0			; has it changed?
-		beq.s	.display				; if so, branch
+		beq.s	Display				; if so, branch
 		move.b	d0,shistar_prev(a0)			; mark frame's art as loaded
 		lea	ShieldStarDynPLC(pc),a2			; load shield/stars DPLCs to a2
+		btst	#2,(v_character).w
+		beq.w	Shield_Knuckles
 		move.l	#Art_Shield,d6				; load uncompressed graphics pointer to d6
+		bra.w	Continue_Shi_Shield
+
+Shield_Knuckles:
+		move.l	#Art_ShieldKnuckles,d6				; load uncompressed graphics pointer to d6
+
+Continue_Shi_Shield:
 		move.w	#ArtTile_Shield*tile_size,d4		; load art tile x $20 to d4 to get VRAM offset
 		jsr	(LoadDynPLC).l				; load DPLCs
-.display:
+Display:
 		jmp	(DisplaySprite).l			; display shield sprite
 
-	.hide:
+	Hide:
 		rts						; hide shield sprite but don't delete it
 
-	.delete:
+	Delete:
 		jmp	(DeleteObject).l			; delete shield object
 		
 ShieldStarDynPLC:	include "_maps/Shield - Dynamic Gfx Script.asm"

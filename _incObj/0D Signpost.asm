@@ -46,6 +46,7 @@ Sign_Touch:	; Routine 2
 		clr.b	(f_timecount).w			; stop time counter
 		move.w	(v_limitright2).w,(v_limitleft2).w	; lock screen position
 		addq.b	#2,obRoutine(a0)		; advance to Sign_Spin
+		move.b	#1,(f_lockscreen).w	; lock Sonic to screen position
 
 	.notouch:
 		rts				; return
@@ -218,7 +219,7 @@ Sign_LoadGfx:
 		moveq   #0,d0
 		move.b  obFrame(a0),d0	; load frame number
 		move.l  #Art_SignPost,d6
-		lea	 (DPLC_Sign).l,a2
+		lea	(DPLC_Sign).l,a2
 		add.w   d0,d0
 		adda.w  (a2,d0.w),a2
 		moveq   #0,d5
@@ -241,8 +242,8 @@ Sign_LoadGfx:
 		move.w  d4,d2
 		add.w   d3,d4
 		add.w   d3,d4
-		jsr	 (QueueDMATransfer).l		   ; Change to "Add_To_Dma" or "DMA_68KtoVRAM", if you use another DMA Queue
-		dbf	 d5,.ReadEntry  ; repeat for number of entries
+		jsr	(QueueDMATransfer).l		   ; Change to "Add_To_Dma" or "DMA_68KtoVRAM", if you use another DMA Queue
+		dbf	d5,.ReadEntry  ; repeat for number of entries
 .Return:
 		rts
 ; ===========================================================================

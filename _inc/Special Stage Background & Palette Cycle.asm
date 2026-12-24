@@ -236,10 +236,10 @@ SS_BG_Modes:
 
 ; ===========================================================================
 
-Pal_SSCyc1:	binclude	"palette/Cycle - Special Stage 1.bin"
+Pal_SSCyc1:	binclude	"_arts/palette/Cycle - Special Stage 1.bin"
 		even
 
-Pal_SSCyc2:	binclude	"palette/Cycle - Special Stage 2.bin"
+Pal_SSCyc2:	binclude	"_arts/palette/Cycle - Special Stage 2.bin"
 		even
 
 ; ===========================================================================

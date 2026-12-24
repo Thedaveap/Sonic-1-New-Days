@@ -13,9 +13,9 @@ namespace S1ObjectDefinitions.SBZ
 
 		public override void Init(ObjectData data)
 		{
-			imgwreckingball = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../artkospm/GHZ Giant Ball.kospm", CompressionType.kospmesis), "../../_maps/GHZ Ball.asm", 1, 2);
+			imgwreckingball = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artkospm/GHZ Giant Ball.kospm", CompressionType.KosinskiPlusM), "../../_maps/GHZ Ball.asm", 1, 2);
 			for (int i = 0; i < labels.Length; i++)
-				imgs.Add(ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../artkospm/SYZ Large Spikeball.kospm", CompressionType.kospmesis), "../../_maps/Big Spiked Ball.asm", labels[i], i == 2 ? 2 : 0));
+				imgs.Add(ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artkospm/SYZ Large Spikeball.kospm", CompressionType.KosinskiPlusM), "../../_maps/Big Spiked Ball.asm", labels[i], i == 2 ? 2 : 0));
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

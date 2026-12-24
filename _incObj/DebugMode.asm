@@ -417,6 +417,7 @@ dbugcommon:	macro
 .GHZ:		dbugheader
 		;	mappings	object			subtype	frame	VRAM setting
 		dbugcommon
+		dbug	Map_SpeedBooster,	id_SpeedBooster,		0,	0,	ArtTile_SpeedBooster
 		dbug	Map_Crab,	id_Crabmeat,		0,	0,	ArtTile_Crabmeat
 		dbug	Map_Buzz,	id_BuzzBomber,		0,	0,	ArtTile_Buzz_Bomber
 		dbug	Map_Chop,	id_Chopper,		0,	0,	ArtTile_Chopper

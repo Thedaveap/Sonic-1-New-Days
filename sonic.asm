@@ -468,6 +468,7 @@ id_Continue:	gmptr	GM_Continue				; Continue Screen ($14)
 id_Ending:	gmptr	GM_Ending				; End of game sequence ($18)
 id_Credits:	gmptr	GM_Credits				; Credits ($1C)
 id_LevelSelect:	gmptr	GM_LevelSelect	; Level Select ($20)	<-- add
+id_NewDaysSplash:	gmptr	GM_NewDaysSplash				; Splash Screen ($20)
 
 		rts						; redundant rts
 
@@ -493,7 +494,7 @@ CheckSumError:
 ; (formerly "menutext.bin")
 ; ---------------------------------------------------------------------------
 
-Art_Text:	bincludeEndMarker	"artunc/Level Select & Debug Text.unc"
+Art_Text:	bincludeEndMarker	"_arts/artunc/Level Select & Debug Text.unc"
 
 
 ; ===========================================================================
@@ -607,7 +608,9 @@ VBlank_Lag:
 	.waterAbove:
 		writeCRAM	v_palette_water,0		; write water palette buffer to CRAM
 	.waterBelow:
-		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
+		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
+		move.w	d0,(a5)			; write to VDP register ($8Axx)
+		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
 		startZ80					; restart Z80
 
 		bra.w	VBlank_Music				; branch back to update sound driver and resume operation
@@ -688,7 +691,9 @@ VBlank_Levels:
 	.waterAbove:
 		writeCRAM	v_palette_water,0		; write water palette buffer to CRAM
 	.waterBelow:
-		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
+		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
+		move.w	d0,(a5)			; write to VDP register ($8Axx)
+		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
 
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
@@ -775,7 +780,9 @@ VBlank_Ending:
 	.waterAbove:
 		writeCRAM	v_palette_water,0		; write water palette buffer to CRAM
 	.waterBelow:
-		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
+		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
+		move.w	d0,(a5)			; write to VDP register ($8Axx)
+		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
 
 		writeVRAM	v_hscrolltablebuffer,vram_hscroll ; transfer H-scroll buffer table to actual H-scroll VRAM
 		writeVRAM	v_spritetablebuffer,vram_sprites  ; transfer sprite buffer table to actual sprites VRAM
@@ -813,7 +820,9 @@ VBlank_Unused0E:
 ; loc_F9A: VBla_12:
 VBlank_PaletteFade:
 		bsr.w	VBlank_StandardTransfers		; do standard screen transfers
-		move.w	(v_hblank_hreg).w,(a5)			; write HBlank trigger scan line for water palette swap to VDP
+		move.w	(v_hblank_hreg).w,d0	; get HBlank interrupt counter
+		move.w	d0,(a5)			; write to VDP register ($8Axx)
+		move.b	d0,(v_waterline).w	; copy target scan line ($xx)
 		rts
 
 ; ===========================================================================
@@ -875,25 +884,56 @@ VBlank_StandardTransfers:
 
 ; PalToCRAM: <-- old misnomer
 HBlank:
-		disable_ints					; disable interrupts (VBlank in this context)
 		tst.w	(f_hblank_pal).w			; is palette set to change?
-		beq.s	.nochg					; if not, branch
+		beq.w	.nochg					; if not, branch
 		move.w	#0,(f_hblank_pal).w			; clear palette change flag
 
-		movem.l	a0-a1,-(sp)				; backup a0 and a1 registers
+		movem.l	d0-d2/a0-a2,-(sp)			; backup registers
+		stopZ80						; request Z80 stop
+		waitZ80						; wait until it stopped
+
 		lea	(vdp_data_port).l,a1			; load VDP data port to a1
-		lea	(v_palette_water).w,a0			; get water palette from RAM
-		move.l	#$C0000000,4(a1)			; set VDP to CRAM write
-		rept (4*$10)/2					; overwrite full palette (4 rows, 2 colors per move)
-			move.l	(a0)+,(a1)			; move water palette to CRAM
-		endr						; repeat at assembly time
-		move.w	#vreg_hintrate|223,4(a1)			; reset horizontal interrupt counter
-		movem.l	(sp)+,a0-a1				; restore a0 and a1
+		move.w	#$8A00+223,4(a1)			; reset horizontal interrupt counter
+
+		lea	HBlank_LZWater(pc),a2			; get water transition LUT
+		move.w	#(HBlank_LZWater_End-HBlank_LZWater)/2-1,d1 ; get number of entries in list
+		move.b	(v_waterline).w,d0			; get scanline that was written to
+		subi.b	#200,d0					; is H-int occurring below line 200?
+		bcs.s	.transferColors				; if it is, branch
+		sub.b	d0,d1					; skip relevant number of entries in LUT
+		bcs.s	.skipTransfer				; if everything was skipped, branch
+
+	.transferColors:
+		moveq	#0,d0					; clear d0
+		move.w	(a2)+,d0				; get palette offset from LUT
+		lea	(v_palette_water).w,a0			; get buffered water palette
+		adda.w	d0,a0					; go to specified entry in palette buffer
+		addi.w	#$C000,d0				; prepare CRAM write
+		swap	d0					; move to upper word
+		move.l	d0,4(a1)				; write to CRAM at appropriate address
+
+		swap	d1					; high word of D1 is used for buffering
+		move.l	(a0)+,d2				; buffer colors to registers for faster transfer
+		move.w	(a0)+,d1				; ''
+
+		move.b	#320/2,d0				; trigger transfer once H-Counter has gone offscreen to the right
+	.waitH:	cmp.b	vdp_counter-vdp_data_port+1(a1),d0	; read H-Counter, has it gone offscreen?
+		bhi.s	.waitH					; if not, loop until it has
+
+		move.l	d2,(a1)					; transfer two colors
+		move.w	d1,(a1)					; transfer the third color
+		swap	d1					; use d1 as counter again
+		dbf	d1,.transferColors			; repeat for number of colors
+; ---------------------------------------------------------------------------
+
+.skipTransfer:
+		startZ80					; restart Z80
+		movem.l	(sp)+,d0-d2/a0-a2			; restore registers
 
 		tst.b	(f_doupdatesinhblank).w			; was frame update delayed by water surface being near the top of the screen?
 		bne.s	.delayed_transfer			; if yes, resume transfer now
 
-.nochg:
+	.nochg:
 		rte						; return from horizontal interrupt and resume normal operation
 ; ===========================================================================
 
@@ -906,6 +946,31 @@ HBlank:
 		rte						; return from horizontal interrupt and resume normal operation
 ; End of function HBlank
 
+HBlank_LZWater:
+		dc.w $62	; line 4, color 1-2-3
+		dc.w $68	; line 4, color 4-5-6
+		dc.w $7A	; line 4, color D-E-F
+		dc.w $6E	; line 4, color 7-8-9
+		dc.w $74	; line 4, color A-B-C
+
+		dc.w $42	; line 3, color 1-2-3
+		dc.w $48	; line 3, color 4-5-6
+		dc.w $4E	; line 3, color 7-8-9
+		dc.w $54	; line 3, color A-B-C
+		dc.w $5A	; line 3, color D-E-F
+
+		dc.w $02	; line 1, color 1-2-3
+		dc.w $08	; line 1, color 4-5-6
+		dc.w $0E	; line 1, color 7-8-9
+		dc.w $14	; line 1, color A-B-C
+		dc.w $1A	; line 1, color D-E-F
+
+		dc.w $34	; line 2, color A-B-C
+		dc.w $22	; line 2, color 1-2-3
+		dc.w $3A	; line 2, color D-E-F
+		dc.w $2E	; line 2, color 7-8-9
+		dc.w $28	; line 2, color 4-5-6
+HBlank_LZWater_End:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1100,6 +1165,7 @@ ClearScreen:
 	endif
 
 		clr.b	(v_draw_hud).w				; disable HUD drawing
+		clr.b	(v_draw_rings).w			; disable drawing ring sprites
 		; load character asset pointers into RAM
 		lea	CharactersAssets(pc),a1	; load character assets array to a1
 		moveq	#0,d0			; clear d0
@@ -1548,8 +1614,8 @@ PCycSega_FadeIn:
 
 ; ===========================================================================
 ; >>> Palette cycle data used for Sega screen
-Pal_Sega1:	bincludeEndMarker	"palette/Sega1.bin"	; used during the light scanning effect
-Pal_Sega2:	bincludeEndMarker	"palette/Sega2.bin"	; used during the fade-in (three color sets, 5+1 colors each)
+Pal_Sega1:	bincludeEndMarker	"_arts/palette/Sega1.bin"	; used during the light scanning effect
+Pal_Sega2:	bincludeEndMarker	"_arts/palette/Sega2.bin"	; used during the fade-in (three color sets, 5+1 colors each)
 
 
 ; ===========================================================================
@@ -1670,6 +1736,7 @@ WaitForVBlank:
 
 ; ===========================================================================
 ; >>> Subroutines for generic calculations
+	include	"_incObj/_ObjectMacros.asm"
 	include	"_incObj/sub RandomNumber.asm"
 	include	"_incObj/sub CalcSine.asm"
 	if (Revision=0)&(UnusedOptimization=0)
@@ -1760,7 +1827,7 @@ Sega_WaitEnd:
 ; ---------------------------------------------------------------------------
 
 Sega_GotoTitle:		; transition to title screen
-		move.b	#id_Title,(v_gamemode).w		; go to title screen
+		move.b	#id_NewDaysSplash,(v_gamemode).w		; go to title screen
 		rts						; return to MainGameLoop
 ; End of function GM_Sega
 
@@ -2667,6 +2734,69 @@ LevelSelect_StartZone:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
+; Sonic 1 New Days Splash Screen
+; ---------------------------------------------------------------------------
+GM_NewDaysSplash:
+		; fade-out
+		move.b  #bgm_Stop,d0			; set music to stop
+		bsr.w   QueueSound2			; queue music command
+		bsr.w   ClearPLC			; clear PLC queue
+		bsr.w   PaletteFadeOut			; fade out palette (takes 22 frames)
+		
+		; initialize screen
+		disable_ints				; disable interrupts (this is important as we are directly writing to the VDP now)
+		lea     (vdp_control_port).l,a6		; set up VDP control port to a6
+		move.w  #$8004,(a6)			; use 8-color mode
+		move.w  #$8200+(vram_fg>>10),(a6)	; set foreground nametable address
+		move.w  #$8400+(vram_bg>>13),(a6)	; set background nametable address
+		move.w  #$8700,(a6)			; set background color (line 1; entry 0)
+		move.w  #$8B00,(a6)			; full-screen vertical scrolling
+		clr.b   (f_wtr_state).w			; clear water state
+		bsr.w   ClearScreen			; clear the screen (i.e. zero out the nametables)
+
+		; load Nemesis-compressed tile data
+		moveq	#plcid_NewDaysSplash,d0			; load patterns through PLC list
+		bsr.w	QuickPLC			; decompress PLC list now and return once done
+
+		; load Enigma-compressed mapping data
+		lea     (v_ram_start).l,a1		; set a1 to point to $FFFF0000 (will be used as Enigma-decompression buffer)
+		lea     (Eni_NewDaysSplash).l,a0		; load compressed mapping data pointer to a0
+		move.w  #$0000,d0			; set starting art tile to 0 (since the tile data was decompressed to VRAM address $0000 and we use palette line 1)
+		bsr.w   EniDec				; decompress Enigma-compressed data to $FFFF0000
+		copyTilemap v_ram_start,vram_fg,40,28	; copy decompressed mappings to Plane A nametable (width 40, height 28)
+
+		; load palette
+		lea     (Pal_NewDaysSplash).l,a0		; load palette data
+		lea     (v_palette_fading).w,a1		; set destination to fade-in palette buffer
+		moveq   #(16/2)-1,d0			; set to write 16 colors to CRAM
+.write_Pal:	move.l  (a0)+,(a1)+			; copy two colors
+		dbf     d0,.write_Pal			; repeat until all colors are in the buffer
+		
+		; fade-in
+		move.w  #bgm_ExtraLife,d0			; set emerald jingle
+		bsr.w   QueueSound2			; run music command
+
+		move.w  #3*60,(v_generictimer).w	; run screen for a maximum of 3 seconds (3 times 60 frames per second)
+		bsr.w   PaletteFadeIn			; fade in palette (takes 22 frames, interrupts are re-enabled here as well)
+
+NewDaysSplash_MainLoop:
+		move.b  #2,(v_vblank_routine).w		; set V-blank routine to VBla_02 (update sound driver, read joypads, and decrement v_generictimer)
+		bsr.w   WaitForVBlank			; wait for V-blank
+
+		tst.w   (v_generictimer).w		; has the generic timer been decremented to zero?
+		beq.s   NewDaysSplash_ExitScreen		; if yes, exit screen
+
+		move.b  (v_jpadpress1).w,d0		; get Player 1 joypad presses
+		andi.b  #btnStart,d0			; check if Start button is pressed
+		beq.s   NewDaysSplash_MainLoop		; if not, loop screen indefinitely
+                ; otherwise, exit screen
+
+NewDaysSplash_ExitScreen:
+		move.b  #id_Title,(v_gamemode).w	; resume to title screen
+		rts
+
+; ===========================================================================
+; ---------------------------------------------------------------------------
 ; Demo mode loading routine
 ; ---------------------------------------------------------------------------
 
@@ -2978,14 +3108,15 @@ Level_ChkWater:
 		move.w	#0,(v_jpadhold2).w			; clear button input states for Sonic player object
 		move.w	#0,(v_jpadhold1).w			; clear actual button input states for controller 1
 
-		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
-		bne.s	Level_LoadObj				; if not, branch
-		move.b	#id_WaterSurface,(v_watersurface1).w	; load water surface object A
-		move.w	#$60,(v_watersurface1+obX).w		; set base X-position for surface A
-		move.b	#id_WaterSurface,(v_watersurface2).w	; load water surface object B
-		move.w	#$120,(v_watersurface2+obX).w		; set base X-position for surface B
+;		cmpi.b	#id_LZ,(v_zone).w			; is level LZ?
+;		bne.s	Level_LoadObj				; if not, branch
+;		move.b	#id_WaterSurface,(v_watersurface1).w	; load water surface object A
+;		move.w	#$60,(v_watersurface1+obX).w		; set base X-position for surface A
+;		move.b	#id_WaterSurface,(v_watersurface2).w	; load water surface object B
+;		move.w	#$120,(v_watersurface2+obX).w		; set base X-position for surface B
 
 Level_LoadObj:
+		jsr	(RingsManager_Init).l			; initialize the S3K Rings Manager at level start
 		cmpi.b	#id_SLZ,(v_zone).w	; are we in SLZ?
 		bne.s	.nopylon		; if not, don't load pylon
 		jsr	(FindFreeObj).l		; find a free object slot
@@ -3132,6 +3263,7 @@ Level_DoScroll:
 Level_SkipScroll:
 		jsr	(BuildSprites).l			; build sprite table
 		jsr	(ObjPosLoad).l				; run the object manager to load level objects
+		jsr	(RingsManager).l			; execute S3K Rings Manager
 		bsr.w	PaletteCycle				; run palette cycles
 		bsr.w	OscillateNumDo				; advance oscillation values
 		bsr.w	SynchroAnimate				; advance animation timers
@@ -4313,6 +4445,7 @@ Map_UnkExplode:	include	"_maps/Unused Explosion.asm"
 
 ; ===========================================================================
 ; >>> Rings
+		include	"_inc/RingsManager.asm"
 		include	"_incObj/25, 37 Rings.asm"
 		include	"_incObj/4B, 7C Giant Ring and Flash.asm"
 		include	"_anim/Rings.asm"
@@ -4417,7 +4550,6 @@ Map_LWall:	include	"_maps/Wall of Lava.asm"
 		include	"_incObj/5A SLZ Circling Platform.asm"
 		include	"_incObj/5B SLZ Staircase.asm"
 		include	"_incObj/5C SLZ Foreground Pylon.asm"
-		include	"_incObj/1B LZ Water Surface.asm"
 		include	"_incObj/0B LZ Pole that Breaks.asm"
 		include	"_incObj/0C LZ Flapping Door.asm"
 		include	"_incObj/71 Invisible Solid Barriers.asm"
@@ -4438,6 +4570,7 @@ Map_LWall:	include	"_maps/Wall of Lava.asm"
 		include	"_incObj/01 Sonic.asm"
 		include	"_incObj/07 AfterImage.asm"
 		include	"_incObj/05 SpinDust.asm"
+		include	"_incObj/03 Speed Booster.asm"
 		include	"_maps/SpinDust.asm"
 		include	"_maps/SpinDust - Dynamic Gfx Script.asm"
 
@@ -4547,9 +4680,9 @@ Map_HUD:	include	"_maps/HUD.asm"
 		include	"_incObj/sub AddPoints.asm"
 		include	"_inc/HUD Update.asm" ; includes "ContScrCounter" subroutine
 
-Art_Hud:	binclude "artunc/HUD Numbers.unc" ; 8x16 pixel numbers on HUD
+Art_Hud:	binclude "_arts/artunc/HUD Numbers.unc" ; 8x16 pixel numbers on HUD
 		even
-Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers on lives counter
+Art_LivesNums:	binclude "_arts/artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers on lives counter
 		even
 
 
@@ -4558,11 +4691,13 @@ Art_LivesNums:	binclude "artunc/Lives Counter Numbers.unc" ; 8x8 pixel numbers o
 		include	"_incObj/DebugMode.asm"
 
 
-		include	"_incObj/03 Fire Shield.asm"
+		include	"_incObj/04 Fire Shield.asm"
 Map_FireShield:	include	"_maps/Fire Shield.asm"
 DPLC_FireShield:	include	"_maps/Fire Shield - Dynamic Gfx Script.asm"
-ArtUnc_FireShield:	binclude	"artunc/Fire Shield.unc"
+ArtUnc_FireShield:	binclude	"_arts/artunc/Fire Shield.unc"
 		even
+		include	"_anim/Fire Shield.asm"
+		include	"_inc/PLCLoad Shields.asm"
 
 ; ===========================================================================
 ; >>> Level definitions
@@ -4592,12 +4727,12 @@ ArtUnc_FireShield:	binclude	"artunc/Fire Shield.unc"
 ; Compressed graphics and mappings - Sega screen
 ; ---------------------------------------------------------------------------
 	if Revision=0
-KosPM_SegaLogo:	binclude	"artkospm/Sega Logo (REV00).kospm" ; large Sega logo
+KosPM_SegaLogo:	binclude	"_arts/artkospm/Sega Logo (REV00).kospm" ; large Sega logo
 		even
 Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV00).eni" ; large Sega logo (mappings)
 		even
 	else
-KosPM_SegaLogo:	binclude	"artkospm/Sega Logo (REV01).kospm" ; large Sega logo
+KosPM_SegaLogo:	binclude	"_arts/artkospm/Sega Logo (REV01).kospm" ; large Sega logo
 		even
 Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV01).eni" ; large Sega logo (mappings)
 		even
@@ -4608,15 +4743,15 @@ Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV01).eni" ; large Sega logo (mappi
 ; ---------------------------------------------------------------------------
 Eni_Title:	binclude	"tilemaps/Title Screen.eni" ; title screen foreground (mappings)
 		even
-KosPM_TitleFg:	binclude	"artkospm/Title Screen Foreground.kospm"
+KosPM_TitleFg:	binclude	"_arts/artkospm/Title Screen Foreground.kospm"
 		even
-KosPM_TitleSonic:	binclude	"artkospm/Title Screen Sonic.kospm"
+Art_TitleSonic:	binclude	"_arts/artunc/Title Screen Sonic.unc"
 		even
-KosPM_TitleTM:	binclude	"artkospm/Title Screen TM.kospm"
+KosPM_TitleTM:	binclude	"_arts/artkospm/Title Screen TM.kospm"
 		even
 Eni_JapNames:	binclude	"tilemaps/Hidden Japanese Credits.eni" ; Japanese credits (mappings)
 		even
-KosPM_JapNames:	binclude	"artkospm/Hidden Japanese Credits.kospm"
+KosPM_JapNames:	binclude	"_arts/artkospm/Hidden Japanese Credits.kospm"
 		even
 Eni_LevelSelect:	binclude	"tilemaps/Level Select.eni"
 			even
@@ -4624,11 +4759,11 @@ Eni_LevelSelectIcons:	binclude	"tilemaps/Level Select Icons.eni"
 			even
 Eni_MenuBackground:	binclude	"tilemaps/Sonic and Miles animated background.eni"
 			even
-KosPM_LevelSelectIcons:	binclude	"artkospm/Pictures in level preview box from level select.kospm"
+KosPM_LevelSelectIcons:	binclude	"_arts/artkospm/Pictures in level preview box from level select.kospm"
 			even
-KosPM_MenuFont:		binclude	"artkospm/Standard font.kospm"
+KosPM_MenuFont:		binclude	"_arts/artkospm/Standard font.kospm"
 			even
-Art_MenuBackground:	binclude	"artunc/Sonic and Miles animated background.unc"
+Art_MenuBackground:	binclude	"_arts/artunc/Sonic and Miles animated background.unc"
 Art_MenuBackground_end:	even
 
 ; ---------------------------------------------------------------------------
@@ -4638,7 +4773,7 @@ Map_Sonic:	include	"_maps/Sonic.asm"
 
 SonicDynPLC:	include	"_maps/Sonic - Dynamic Gfx Script.asm"
 
-Art_Sonic:	binclude	"artunc/Sonic.unc"
+Art_Sonic:	binclude	"_arts/artunc/Sonic.unc"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4648,7 +4783,7 @@ Map__Tails:	include	"_maps/Tails.asm"
 
 TailsDynPLC:	include	"_maps/Tails DPLCS.asm"
 
-Art_Tails:	binclude	"artunc/Tails's art.unc"
+Art_Tails:	binclude	"_arts/artunc/Tails's art.unc"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -4658,37 +4793,39 @@ Map__Knuckles:	include	"_maps/Map - Knuckles.asm"
 
 KnucklesDynPLC:	include	"_maps/DPLC - Knuckles.asm"
 
-Art_Knuckles:	binclude	"artunc/Knuckles.unc"
+Art_Knuckles:	binclude	"_arts/artunc/Knuckles.unc"
 		even
 
-Art_SpinDust:	binclude	"artunc/SpinDust.unc"
+Art_SpinDust:	binclude	"_arts/artunc/SpinDust.unc"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
 	if (Revision=0)&(UnusedOptimization=0)
-KosPM_Smoke:	binclude	"artkospm/Unused - Smoke.kospm"
+KosPM_Smoke:	binclude	"_arts/artkospm/Unused - Smoke.kospm"
 		even
-KosPM_SyzSparkle:	binclude	"artkospm/Unused - SYZ Sparkles.kospm"
+KosPM_SyzSparkle:	binclude	"_arts/artkospm/Unused - SYZ Sparkles.kospm"
 		even
 	endif
 
-Art_SuperSonicStar:	binclude	"artunc/Super Sonic stars.unc"
+Art_SuperSonicStar:	binclude	"_arts/artunc/Super Sonic stars.unc"
 Art_SuperSonicStarend:		even
-Art_Shield:	binclude	"artunc/Shield.unc"
+Art_Shield:	binclude	"_arts/artunc/Shield.unc"
 		even
-Art_Stars:	binclude	"artunc/Invincibility Stars.unc"
+Art_ShieldKnuckles:	binclude	"_arts/artunc/Shield - Knuckles.unc"
+		even
+Art_Stars:	binclude	"_arts/artunc/Invincibility Stars.unc"
 Art_StarsEnd:		even
 
 	if (Revision=0)&(UnusedOptimization=0)
-KosPM_LzSonic:	binclude	"artkospm/Unused - LZ Sonic.kospm" ; Sonic holding his breath
+KosPM_LzSonic:	binclude	"_arts/artkospm/Unused - LZ Sonic.kospm" ; Sonic holding his breath
 		even
-KosPM_UnkFire:	binclude	"artkospm/Unused - Fireball.kospm" ; unused fireball
+KosPM_UnkFire:	binclude	"_arts/artkospm/Unused - Fireball.kospm" ; unused fireball
 		even
-KosPM_Warp:	binclude	"artkospm/Unused - SStage Flash.kospm" ; entry to special stage flash
+KosPM_Warp:	binclude	"_arts/artkospm/Unused - SStage Flash.kospm" ; entry to special stage flash
 		even
-KosPM_Goggle:	binclude	"artkospm/Unused - Goggles.kospm" ; unused goggles
+KosPM_Goggle:	binclude	"_arts/artkospm/Unused - Goggles.kospm" ; unused goggles
 		even
 	endif
 
@@ -4697,305 +4834,305 @@ KosPM_Goggle:	binclude	"artkospm/Unused - Goggles.kospm" ; unused goggles
 ; ---------------------------------------------------------------------------
 Map_SSWalls:	include	"_maps/SS Walls.asm"
 
-Art_SSWalls:	binclude	"artunc/Special Walls.unc" ; special stage walls (uncompressed)
+Art_SSWalls:	binclude	"_arts/artunc/Special Walls.unc" ; special stage walls (uncompressed)
 		even
 Eni_SSBg1:	binclude	"tilemaps/SS Background 1.eni" ; special stage background (mappings)
 		even
-KosPM_SSBgFish:	binclude	"artkospm/Special Birds & Fish.kospm" ; special stage birds and fish background
+KosPM_SSBgFish:	binclude	"_arts/artkospm/Special Birds & Fish.kospm" ; special stage birds and fish background
 		even
 Eni_SSBg2:	binclude	"tilemaps/SS Background 2.eni" ; special stage background (mappings)
 		even
-KosPM_SSBgCloud:	binclude	"artkospm/Special Clouds.kospm" ; special stage clouds background
+KosPM_SSBgCloud:	binclude	"_arts/artkospm/Special Clouds.kospm" ; special stage clouds background
 		even
-KosPM_SSGOAL:	binclude	"artkospm/Special GOAL.kospm" ; special stage GOAL block
+KosPM_SSGOAL:	binclude	"_arts/artkospm/Special GOAL.kospm" ; special stage GOAL block
 		even
-KosPM_SSRBlock:	binclude	"artkospm/Special R.kospm" ; special stage R block
+KosPM_SSRBlock:	binclude	"_arts/artkospm/Special R.kospm" ; special stage R block
 		even
-KosPM_SS1UpBlock:	binclude	"artkospm/Special 1UP.kospm" ; special stage 1UP block
+KosPM_SS1UpBlock:	binclude	"_arts/artkospm/Special 1UP.kospm" ; special stage 1UP block
 		even
-KosPM_SSEmStars:	binclude	"artkospm/Special Emerald Twinkle.kospm" ; special stage stars from a collected emerald
+KosPM_SSEmStars:	binclude	"_arts/artkospm/Special Emerald Twinkle.kospm" ; special stage stars from a collected emerald
 		even
-KosPM_SSRedWhite:	binclude	"artkospm/Special Red-White.kospm" ; special stage red/white block
+KosPM_SSRedWhite:	binclude	"_arts/artkospm/Special Red-White.kospm" ; special stage red/white block
 		even
-KosPM_SSZone1:	binclude	"artkospm/Special ZONE1.kospm" ; special stage ZONE1 block
+KosPM_SSZone1:	binclude	"_arts/artkospm/Special ZONE1.kospm" ; special stage ZONE1 block
 		even
-KosPM_SSZone2:	binclude	"artkospm/Special ZONE2.kospm" ; ZONE2 block
+KosPM_SSZone2:	binclude	"_arts/artkospm/Special ZONE2.kospm" ; ZONE2 block
 		even
-KosPM_SSZone3:	binclude	"artkospm/Special ZONE3.kospm" ; ZONE3 block
+KosPM_SSZone3:	binclude	"_arts/artkospm/Special ZONE3.kospm" ; ZONE3 block
 		even
-KosPM_SSZone4:	binclude	"artkospm/Special ZONE4.kospm" ; ZONE4 block
+KosPM_SSZone4:	binclude	"_arts/artkospm/Special ZONE4.kospm" ; ZONE4 block
 		even
-KosPM_SSZone5:	binclude	"artkospm/Special ZONE5.kospm" ; ZONE5 block
+KosPM_SSZone5:	binclude	"_arts/artkospm/Special ZONE5.kospm" ; ZONE5 block
 		even
-KosPM_SSZone6:	binclude	"artkospm/Special ZONE6.kospm" ; ZONE6 block
+KosPM_SSZone6:	binclude	"_arts/artkospm/Special ZONE6.kospm" ; ZONE6 block
 		even
-KosPM_SSUpDown:	binclude	"artkospm/Special UP-DOWN.kospm" ; special stage UP/DOWN block
+KosPM_SSUpDown:	binclude	"_arts/artkospm/Special UP-DOWN.kospm" ; special stage UP/DOWN block
 		even
-KosPM_SSEmerald:	binclude	"artkospm/Special Emeralds.kospm" ; special stage chaos emeralds
+KosPM_SSEmerald:	binclude	"_arts/artkospm/Special Emeralds.kospm" ; special stage chaos emeralds
 		even
-KosPM_SSGhost:	binclude	"artkospm/Special Ghost.kospm" ; special stage ghost block
+KosPM_SSGhost:	binclude	"_arts/artkospm/Special Ghost.kospm" ; special stage ghost block
 		even
-KosPM_SSWBlock:	binclude	"artkospm/Special W.kospm" ; special stage W block
+KosPM_SSWBlock:	binclude	"_arts/artkospm/Special W.kospm" ; special stage W block
 		even
-KosPM_SSGlass:	binclude	"artkospm/Special Glass.kospm" ; special stage destroyable glass block
+KosPM_SSGlass:	binclude	"_arts/artkospm/Special Glass.kospm" ; special stage destroyable glass block
 		even
-KosPM_ResultEm:	binclude	"artkospm/Special Result Emeralds.kospm" ; chaos emeralds on special stage results screen
+KosPM_ResultEm:	binclude	"_arts/artkospm/Special Result Emeralds.kospm" ; chaos emeralds on special stage results screen
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - GHZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_Stalk:	binclude	"artkospm/GHZ Flower Stalk.kospm"
+KosPM_Stalk:	binclude	"_arts/artkospm/GHZ Flower Stalk.kospm"
 		even
-KosPM_Swing:	binclude	"artkospm/GHZ Swinging Platform.kospm"
+KosPM_Swing:	binclude	"_arts/artkospm/GHZ Swinging Platform.kospm"
 		even
-KosPM_Bridge:	binclude	"artkospm/GHZ Bridge.kospm"
-		even
-	if UnusedOptimization=0
-KosPM_GhzUnkBlock:binclude	"artkospm/Unused - GHZ Block.kospm"
-		even
-	endif
-KosPM_Ball:	binclude	"artkospm/GHZ Giant Ball.kospm"
-		even
-KosPM_Spikes:	binclude	"artkospm/Spikes.kospm"
+KosPM_Bridge:	binclude	"_arts/artkospm/GHZ Bridge.kospm"
 		even
 	if UnusedOptimization=0
-KosPM_GhzLog:	binclude	"artkospm/Unused - GHZ Log.kospm"
+KosPM_GhzUnkBlock:binclude	"_arts/artkospm/Unused - GHZ Block.kospm"
 		even
 	endif
-KosPM_SpikePole:	binclude	"artkospm/GHZ Spiked Log.kospm"
+KosPM_Ball:	binclude	"_arts/artkospm/GHZ Giant Ball.kospm"
 		even
-KosPM_PplRock:	binclude	"artkospm/GHZ Purple Rock.kospm"
+KosPM_SpeedBooster:	binclude	"_arts/artkospm/Speed booster.kospm"
 		even
-KosPM_GhzWall1:	binclude	"artkospm/GHZ Breakable Wall.kospm"
+KosPM_Spikes:	binclude	"_arts/artkospm/Spikes.kospm"
 		even
-KosPM_GhzWall2:	binclude	"artkospm/GHZ Edge Wall.kospm"
+	if UnusedOptimization=0
+KosPM_GhzLog:	binclude	"_arts/artkospm/Unused - GHZ Log.kospm"
+		even
+	endif
+KosPM_SpikePole:	binclude	"_arts/artkospm/GHZ Spiked Log.kospm"
+		even
+KosPM_PplRock:	binclude	"_arts/artkospm/GHZ Purple Rock.kospm"
+		even
+KosPM_GhzWall1:	binclude	"_arts/artkospm/GHZ Breakable Wall.kospm"
+		even
+KosPM_GhzWall2:	binclude	"_arts/artkospm/GHZ Edge Wall.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - LZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_Water:	binclude	"artkospm/LZ Water Surface.kospm"
+KosPM_Splash:	binclude	"_arts/artkospm/LZ Water & Splashes.kospm"
 		even
-KosPM_Splash:	binclude	"artkospm/LZ Water & Splashes.kospm"
+KosPM_LzSpikeBall:binclude	"_arts/artkospm/LZ Spiked Ball & Chain.kospm"
 		even
-KosPM_LzSpikeBall:binclude	"artkospm/LZ Spiked Ball & Chain.kospm"
+KosPM_FlapDoor:	binclude	"_arts/artkospm/LZ Flapping Door.kospm"
 		even
-KosPM_FlapDoor:	binclude	"artkospm/LZ Flapping Door.kospm"
+KosPM_Bubbles:	binclude	"_arts/artkospm/LZ Bubbles & Countdown.kospm"
 		even
-KosPM_Bubbles:	binclude	"artkospm/LZ Bubbles & Countdown.kospm"
+KosPM_LzBlock3:	binclude	"_arts/artkospm/LZ 32x16 Block.kospm"
 		even
-KosPM_LzBlock3:	binclude	"artkospm/LZ 32x16 Block.kospm"
+KosPM_LzDoor1:	binclude	"_arts/artkospm/LZ Vertical Door.kospm"
 		even
-KosPM_LzDoor1:	binclude	"artkospm/LZ Vertical Door.kospm"
+KosPM_Harpoon:	binclude	"_arts/artkospm/LZ Harpoon.kospm"
 		even
-KosPM_Harpoon:	binclude	"artkospm/LZ Harpoon.kospm"
+KosPM_LzPole:	binclude	"_arts/artkospm/LZ Breakable Pole.kospm"
 		even
-KosPM_LzPole:	binclude	"artkospm/LZ Breakable Pole.kospm"
+KosPM_LzDoor2:	binclude	"_arts/artkospm/LZ Horizontal Door.kospm"
 		even
-KosPM_LzDoor2:	binclude	"artkospm/LZ Horizontal Door.kospm"
+KosPM_LzWheel:	binclude	"_arts/artkospm/LZ Wheel.kospm"
 		even
-KosPM_LzWheel:	binclude	"artkospm/LZ Wheel.kospm"
+KosPM_Gargoyle:	binclude	"_arts/artkospm/LZ Gargoyle & Fireball.kospm"
 		even
-KosPM_Gargoyle:	binclude	"artkospm/LZ Gargoyle & Fireball.kospm"
+KosPM_LzBlock2:	binclude	"_arts/artkospm/LZ Blocks.kospm"
 		even
-KosPM_LzBlock2:	binclude	"artkospm/LZ Blocks.kospm"
+KosPM_LzPlatfm:	binclude	"_arts/artkospm/LZ Rising Platform.kospm"
 		even
-KosPM_LzPlatfm:	binclude	"artkospm/LZ Rising Platform.kospm"
+KosPM_Cork:	binclude	"_arts/artkospm/LZ Cork.kospm"
 		even
-KosPM_Cork:	binclude	"artkospm/LZ Cork.kospm"
-		even
-KosPM_LzBlock1:	binclude	"artkospm/LZ 32x32 Block.kospm"
+KosPM_LzBlock1:	binclude	"_arts/artkospm/LZ 32x32 Block.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - MZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_MzMetal:	binclude	"artkospm/MZ Metal Blocks.kospm"
+KosPM_MzMetal:	binclude	"_arts/artkospm/MZ Metal Blocks.kospm"
 		even
-KosPM_MzSwitch:	binclude	"artkospm/MZ Switch.kospm"
+KosPM_MzSwitch:	binclude	"_arts/artkospm/MZ Switch.kospm"
 		even
-KosPM_MzGlass:	binclude	"artkospm/MZ Green Glass Block.kospm"
+KosPM_MzGlass:	binclude	"_arts/artkospm/MZ Green Glass Block.kospm"
 		even
 	if UnusedOptimization=0
-KosPM_UnkGrass:	binclude	"artkospm/Unused - Grass.kospm"
+KosPM_UnkGrass:	binclude	"_arts/artkospm/Unused - Grass.kospm"
 		even
 	endif
-KosPM_MzFire:	binclude	"artkospm/Fireballs.kospm"
+KosPM_MzFire:	binclude	"_arts/artkospm/Fireballs.kospm"
 		even
-KosPM_Lava:	binclude	"artkospm/MZ Lava.kospm"
+KosPM_Lava:	binclude	"_arts/artkospm/MZ Lava.kospm"
 		even
-KosPM_MzBlock:	binclude	"artkospm/MZ Green Pushable Block.kospm"
+KosPM_MzBlock:	binclude	"_arts/artkospm/MZ Green Pushable Block.kospm"
 		even
 	if UnusedOptimization=0
-KosPM_MzUnkBlock:	binclude	"artkospm/Unused - MZ Background.kospm"
+KosPM_MzUnkBlock:	binclude	"_arts/artkospm/Unused - MZ Background.kospm"
 		even
 	endif
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SLZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_Seesaw:	binclude	"artkospm/SLZ Seesaw.kospm"
+KosPM_Seesaw:	binclude	"_arts/artkospm/SLZ Seesaw.kospm"
 		even
-KosPM_SlzSpike:	binclude	"artkospm/SLZ Little Spikeball.kospm"
+KosPM_SlzSpike:	binclude	"_arts/artkospm/SLZ Little Spikeball.kospm"
 		even
-KosPM_Fan:	binclude	"artkospm/SLZ Fan.kospm"
+KosPM_Fan:	binclude	"_arts/artkospm/SLZ Fan.kospm"
 		even
-KosPM_SlzWall:	binclude	"artkospm/SLZ Breakable Wall.kospm"
+KosPM_SlzWall:	binclude	"_arts/artkospm/SLZ Breakable Wall.kospm"
 		even
-KosPM_Pylon:	binclude	"artkospm/SLZ Pylon.kospm"
+KosPM_Pylon:	binclude	"_arts/artkospm/SLZ Pylon.kospm"
 		even
-KosPM_SlzSwing:	binclude	"artkospm/SLZ Swinging Platform.kospm"
+KosPM_SlzSwing:	binclude	"_arts/artkospm/SLZ Swinging Platform.kospm"
 		even
-KosPM_SlzBlock:	binclude	"artkospm/SLZ 32x32 Block.kospm"
+KosPM_SlzBlock:	binclude	"_arts/artkospm/SLZ 32x32 Block.kospm"
 		even
-KosPM_SlzCannon:	binclude	"artkospm/SLZ Cannon.kospm"
+KosPM_SlzCannon:	binclude	"_arts/artkospm/SLZ Cannon.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SYZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_Bumper:	binclude	"artkospm/SYZ Bumper.kospm"
+KosPM_Bumper:	binclude	"_arts/artkospm/SYZ Bumper.kospm"
 		even
-KosPM_SyzSpike2:	binclude	"artkospm/SYZ Small Spikeball.kospm"
+KosPM_SyzSpike2:	binclude	"_arts/artkospm/SYZ Small Spikeball.kospm"
 		even
-KosPM_LzSwitch:	binclude	"artkospm/Switch.kospm"
+KosPM_LzSwitch:	binclude	"_arts/artkospm/Switch.kospm"
 		even
-KosPM_SyzSpike1:	binclude	"artkospm/SYZ Large Spikeball.kospm"
+KosPM_SyzSpike1:	binclude	"_arts/artkospm/SYZ Large Spikeball.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SBZ stuff
 ; ---------------------------------------------------------------------------
-KosPM_SbzWheel1:	binclude	"artkospm/SBZ Running Disc.kospm"
+KosPM_SbzWheel1:	binclude	"_arts/artkospm/SBZ Running Disc.kospm"
 		even
-KosPM_SbzWheel2:	binclude	"artkospm/SBZ Junction Wheel.kospm"
+KosPM_SbzWheel2:	binclude	"_arts/artkospm/SBZ Junction Wheel.kospm"
 		even
-KosPM_Cutter:	binclude	"artkospm/SBZ Pizza Cutter.kospm"
+KosPM_Cutter:	binclude	"_arts/artkospm/SBZ Pizza Cutter.kospm"
 		even
-KosPM_Stomper:	binclude	"artkospm/SBZ Stomper.kospm"
+KosPM_Stomper:	binclude	"_arts/artkospm/SBZ Stomper.kospm"
 		even
-KosPM_SpinPform:	binclude	"artkospm/SBZ Spinning Platform.kospm"
+KosPM_SpinPform:	binclude	"_arts/artkospm/SBZ Spinning Platform.kospm"
 		even
-KosPM_TrapDoor:	binclude	"artkospm/SBZ Trapdoor.kospm"
+KosPM_TrapDoor:	binclude	"_arts/artkospm/SBZ Trapdoor.kospm"
 		even
-KosPM_SbzFloor:	binclude	"artkospm/SBZ Collapsing Floor.kospm"
+KosPM_SbzFloor:	binclude	"_arts/artkospm/SBZ Collapsing Floor.kospm"
 		even
-KosPM_Electric:	binclude	"artkospm/SBZ Electrocuter.kospm"
+KosPM_Electric:	binclude	"_arts/artkospm/SBZ Electrocuter.kospm"
 		even
-KosPM_SbzBlock:	binclude	"artkospm/SBZ Vanishing Block.kospm"
+KosPM_SbzBlock:	binclude	"_arts/artkospm/SBZ Vanishing Block.kospm"
 		even
-KosPM_FlamePipe:	binclude	"artkospm/SBZ Flaming Pipe.kospm"
+KosPM_FlamePipe:	binclude	"_arts/artkospm/SBZ Flaming Pipe.kospm"
 		even
-KosPM_SbzDoor1:	binclude	"artkospm/SBZ Small Vertical Door.kospm"
+KosPM_SbzDoor1:	binclude	"_arts/artkospm/SBZ Small Vertical Door.kospm"
 		even
-KosPM_SlideFloor:	binclude	"artkospm/SBZ Sliding Floor Trap.kospm"
+KosPM_SlideFloor:	binclude	"_arts/artkospm/SBZ Sliding Floor Trap.kospm"
 		even
-KosPM_SbzDoor2:	binclude	"artkospm/SBZ Large Horizontal Door.kospm"
+KosPM_SbzDoor2:	binclude	"_arts/artkospm/SBZ Large Horizontal Door.kospm"
 		even
-KosPM_Girder:	binclude	"artkospm/SBZ Crushing Girder.kospm"
+KosPM_Girder:	binclude	"_arts/artkospm/SBZ Crushing Girder.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - enemies
 ; ---------------------------------------------------------------------------
-KosPM_BallHog:	binclude	"artkospm/Enemy Ball Hog.kospm"
+KosPM_BallHog:	binclude	"_arts/artkospm/Enemy Ball Hog.kospm"
 		even
-KosPM_Crabmeat:	binclude	"artkospm/Enemy Crabmeat.kospm"
+KosPM_Crabmeat:	binclude	"_arts/artkospm/Enemy Crabmeat.kospm"
 		even
-KosPM_Buzz:	binclude	"artkospm/Enemy Buzz Bomber.kospm"
-		even
-	if UnusedOptimization=0
-KosPM_UnkExplode:	binclude	"artkospm/Unused - Explosion.kospm"
-		even
-	endif
-KosPM_Burrobot:	binclude	"artkospm/Enemy Burrobot.kospm"
-		even
-KosPM_Chopper:	binclude	"artkospm/Enemy Chopper.kospm"
-		even
-KosPM_Jaws:	binclude	"artkospm/Enemy Jaws.kospm"
-		even
-KosPM_Roller:	binclude	"artkospm/Enemy Roller.kospm"
-		even
-KosPM_Motobug:	binclude	"artkospm/Enemy Motobug.kospm"
-		even
-KosPM_Newtron:	binclude	"artkospm/Enemy Newtron.kospm"
-		even
-KosPM_Yadrin:	binclude	"artkospm/Enemy Yadrin.kospm"
-		even
-KosPM_Basaran:	binclude	"artkospm/Enemy Basaran.kospm"
+KosPM_Buzz:	binclude	"_arts/artkospm/Enemy Buzz Bomber.kospm"
 		even
 	if UnusedOptimization=0
-KosPM_Splats:	binclude	"artkospm/Enemy Splats.kospm"
+KosPM_UnkExplode:	binclude	"_arts/artkospm/Unused - Explosion.kospm"
 		even
 	endif
-KosPM_Bomb:	binclude	"artkospm/Enemy Bomb.kospm"
+KosPM_Burrobot:	binclude	"_arts/artkospm/Enemy Burrobot.kospm"
 		even
-KosPM_Orbinaut:	binclude	"artkospm/Enemy Orbinaut.kospm"
+KosPM_Chopper:	binclude	"_arts/artkospm/Enemy Chopper.kospm"
 		even
-KosPM_Cater:	binclude	"artkospm/Enemy Caterkiller.kospm"
+KosPM_Jaws:	binclude	"_arts/artkospm/Enemy Jaws.kospm"
+		even
+KosPM_Roller:	binclude	"_arts/artkospm/Enemy Roller.kospm"
+		even
+KosPM_Motobug:	binclude	"_arts/artkospm/Enemy Motobug.kospm"
+		even
+KosPM_Newtron:	binclude	"_arts/artkospm/Enemy Newtron.kospm"
+		even
+KosPM_Yadrin:	binclude	"_arts/artkospm/Enemy Yadrin.kospm"
+		even
+KosPM_Basaran:	binclude	"_arts/artkospm/Enemy Basaran.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_Splats:	binclude	"_arts/artkospm/Enemy Splats.kospm"
+		even
+	endif
+KosPM_Bomb:	binclude	"_arts/artkospm/Enemy Bomb.kospm"
+		even
+KosPM_Orbinaut:	binclude	"_arts/artkospm/Enemy Orbinaut.kospm"
+		even
+KosPM_Cater:	binclude	"_arts/artkospm/Enemy Caterkiller.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
-KosPM_TitleCard:	binclude	"artkospm/Title Cards.kospm"
+KosPM_TitleCard:	binclude	"_arts/artkospm/Title Cards.kospm"
 		even
-KosPM_Hud:	binclude	"artkospm/HUD.kospm" ; HUD (rings, time, score)
+KosPM_Hud:	binclude	"_arts/artkospm/HUD.kospm" ; HUD (rings, time, score)
 		even
-KosPM_Lives:	binclude	"artkospm/HUD - Life Counter Icon.kospm"
+KosPM_Lives:	binclude	"_arts/artkospm/HUD - Life Counter Icon.kospm"
 		even
-Art_Ring:	binclude	"artunc/Rings.unc"
+Art_Ring:	binclude	"_arts/artunc/Rings.unc"
 		even
-KosPM_Sparkles:	binclude	"artkospm/Ring Sparkles.kospm"
+KosPM_Sparkles:	binclude	"_arts/artkospm/Ring Sparkles.kospm"
 		even
-KosPM_Monitors:	binclude	"artkospm/Monitors.kospm"
+KosPM_Monitors:	binclude	"_arts/artkospm/Monitors.kospm"
 		even
-KosPM_Explode:	binclude	"artkospm/Explosion.kospm"
+KosPM_Explode:	binclude	"_arts/artkospm/Explosion.kospm"
 		even
-KosPM_ExplodeBoss: binclude	"artkospm/Explosion - Boss.kospm"
+KosPM_ExplodeBoss: binclude	"_arts/artkospm/Explosion - Boss.kospm"
 		 even
-Art_Points:	binclude	"artunc/Points.unc" ; points from destroyed enemy or object
+Art_Points:	binclude	"_arts/artunc/Points.unc" ; points from destroyed enemy or object
 		even
-KosPM_GameOver:	binclude	"artkospm/Game Over.kospm" ; game over / time over
+KosPM_GameOver:	binclude	"_arts/artkospm/Game Over.kospm" ; game over / time over
 		even
-KosPM_HSpring:	binclude	"artkospm/Spring Horizontal.kospm"
+KosPM_HSpring:	binclude	"_arts/artkospm/Spring Horizontal.kospm"
 		even
-KosPM_VSpring:	binclude	"artkospm/Spring Vertical.kospm"
+KosPM_VSpring:	binclude	"_arts/artkospm/Spring Vertical.kospm"
 		even
-Art_SignPost:	binclude	"artunc/Signpost.unc" ; end of level signpost
+Art_SignPost:	binclude	"_arts/artunc/Signpost.unc" ; end of level signpost
 		even
-KosPM_Lamp:	binclude	"artkospm/Lamppost.kospm"
+KosPM_Lamp:	binclude	"_arts/artkospm/Lamppost.kospm"
 		even
-Art_BigFlash:	binclude	"artunc/Giant Ring Flash.unc"
+Art_BigFlash:	binclude	"_arts/artunc/Giant Ring Flash.unc"
 		even
-KosPM_Bonus:	binclude	"artkospm/Hidden Bonuses.kospm" ; hidden bonuses at end of a level
+KosPM_Bonus:	binclude	"_arts/artkospm/Hidden Bonuses.kospm" ; hidden bonuses at end of a level
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - continue screen
 ; ---------------------------------------------------------------------------
-KosPM_ContSonic:	binclude	"artkospm/Continue Screen Sonic.kospm"
+KosPM_ContSonic:	binclude	"_arts/artkospm/Continue Screen Sonic.kospm"
 		even
-KosPM_MiniSonic:	binclude	"artkospm/Continue Screen Stuff.kospm"
+KosPM_MiniSonic:	binclude	"_arts/artkospm/Continue Screen Stuff.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - animals
 ; ---------------------------------------------------------------------------
-KosPM_Rabbit:	binclude	"artkospm/Animal Rabbit.kospm"
+KosPM_Rabbit:	binclude	"_arts/artkospm/Animal Rabbit.kospm"
 		even
-KosPM_Chicken:	binclude	"artkospm/Animal Chicken.kospm"
+KosPM_Chicken:	binclude	"_arts/artkospm/Animal Chicken.kospm"
 		even
-KosPM_Penguin:	binclude	"artkospm/Animal Penguin.kospm"
+KosPM_Penguin:	binclude	"_arts/artkospm/Animal Penguin.kospm"
 		even
-KosPM_Seal:	binclude	"artkospm/Animal Seal.kospm"
+KosPM_Seal:	binclude	"_arts/artkospm/Animal Seal.kospm"
 		even
-KosPM_Pig:	binclude	"artkospm/Animal Pig.kospm"
+KosPM_Pig:	binclude	"_arts/artkospm/Animal Pig.kospm"
 		even
-KosPM_Flicky:	binclude	"artkospm/Animal Flicky.kospm"
+KosPM_Flicky:	binclude	"_arts/artkospm/Animal Flicky.kospm"
 		even
-KosPM_Squirrel:	binclude	"artkospm/Animal Squirrel.kospm"
+KosPM_Squirrel:	binclude	"_arts/artkospm/Animal Squirrel.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -5003,28 +5140,28 @@ KosPM_Squirrel:	binclude	"artkospm/Animal Squirrel.kospm"
 ; ---------------------------------------------------------------------------
 Blk16_Title:	binclude	"map16/Title.unc"
 		even
-KosPM_Title:	binclude	"artkospm/8x8 - Title.kospm"	; Title screen patterns
+KosPM_Title:	binclude	"_arts/artkospm/8x8 - Title.kospm"	; Title screen patterns
 		even
 Blk256_Title:	binclude	"map256/Title.unc"
 		even
 
 Blk16_GHZ:	binclude	"map16/GHZ.unc"
 		even
-KosPM_GHZ:	binclude	"artkospm/8x8 - GHZ.kospm"	; GHZ patterns
+KosPM_GHZ:	binclude	"_arts/artkospm/8x8 - GHZ.kospm"	; GHZ patterns
 		even
 Blk256_GHZ:	binclude	"map256/GHZ.unc"
 		even
 
 Blk16_LZ:	binclude	"map16/LZ.unc"
 		even
-KosPM_LZ:		binclude	"artkospm/8x8 - LZ.kospm" ; LZ primary patterns
+KosPM_LZ:		binclude	"_arts/artkospm/8x8 - LZ.kospm" ; LZ primary patterns
 		even
 Blk256_LZ:	binclude	"map256/LZ.unc"
 		even
 
 Blk16_MZ:	binclude	"map16/MZ.unc"
 		even
-KosPM_MZ:		binclude	"artkospm/8x8 - MZ.kospm" ; MZ primary patterns
+KosPM_MZ:		binclude	"_arts/artkospm/8x8 - MZ.kospm" ; MZ primary patterns
 		even
 Blk256_MZ:
 	if Revision=0
@@ -5037,21 +5174,21 @@ Blk256_MZ:
 
 Blk16_SLZ:	binclude	"map16/SLZ.unc"
 		even
-KosPM_SLZ:	binclude	"artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
+KosPM_SLZ:	binclude	"_arts/artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
 		even
 Blk256_SLZ:	binclude	"map256/SLZ.unc"
 		even
 
 Blk16_SYZ:	binclude	"map16/SYZ.unc"
 		even
-KosPM_SYZ:	binclude	"artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
+KosPM_SYZ:	binclude	"_arts/artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
 		even
 Blk256_SYZ:	binclude	"map256/SYZ.unc"
 		even
 
 Blk16_SBZ:	binclude	"map16/SBZ.unc"
 		even
-KosPM_SBZ:	binclude	"artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
+KosPM_SBZ:	binclude	"_arts/artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
 		even
 Blk256_SBZ:
 	if Revision=0
@@ -5065,40 +5202,40 @@ Blk256_SBZ:
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - bosses and ending sequence
 ; ---------------------------------------------------------------------------
-KosPM_Eggman:	binclude	"artkospm/Boss - Main.kospm"
+KosPM_Eggman:	binclude	"_arts/artkospm/Boss - Main.kospm"
 		even
-KosPM_Weapons:	binclude	"artkospm/Boss - Weapons.kospm"
+KosPM_Weapons:	binclude	"_arts/artkospm/Boss - Weapons.kospm"
 		even
-KosPM_Prison:	binclude	"artkospm/Prison Capsule.kospm"
+KosPM_Prison:	binclude	"_arts/artkospm/Prison Capsule.kospm"
 		even
-KosPM_Sbz2Eggman:	binclude	"artkospm/Boss - Eggman in SBZ2 & FZ.kospm"
+KosPM_Sbz2Eggman:	binclude	"_arts/artkospm/Boss - Eggman in SBZ2 & FZ.kospm"
 		even
-KosPM_FzBoss:	binclude	"artkospm/Boss - Final Zone.kospm"
+KosPM_FzBoss:	binclude	"_arts/artkospm/Boss - Final Zone.kospm"
 		even
-KosPM_FzEggman:	binclude	"artkospm/Boss - Eggman after FZ Fight.kospm"
+KosPM_FzEggman:	binclude	"_arts/artkospm/Boss - Eggman after FZ Fight.kospm"
 		even
-KosPM_Exhaust:	binclude	"artkospm/Boss - Exhaust Flame.kospm"
+KosPM_Exhaust:	binclude	"_arts/artkospm/Boss - Exhaust Flame.kospm"
 		even
-KosPM_EndEm:	binclude	"artkospm/Ending - Emeralds.kospm"
+KosPM_EndEm:	binclude	"_arts/artkospm/Ending - Emeralds.kospm"
 		even
-KosPM_EndSonic:	binclude	"artkospm/Ending - Sonic.kospm"
+KosPM_EndSonic:	binclude	"_arts/artkospm/Ending - Sonic.kospm"
 		even
-KosPM_TryAgain:	binclude	"artkospm/Ending - Try Again.kospm"
+KosPM_TryAgain:	binclude	"_arts/artkospm/Ending - Try Again.kospm"
 		even
 	if (Revision=0)&(UnusedOptimization=0)
 KosPM_EndEggman:
-		binclude	"artkospm/Unused - Eggman Ending.kospm"
+		binclude	"_arts/artkospm/Unused - Eggman Ending.kospm"
 		even
 	endif
-Art_EndFlowers:	binclude	"artunc/Flowers at Ending.unc" ; ending sequence animated flowers
+Art_EndFlowers:	binclude	"_arts/artunc/Flowers at Ending.unc" ; ending sequence animated flowers
 		even
-KosPM_EndFlower:	binclude	"artkospm/Ending - Flowers.kospm"
+KosPM_EndFlower:	binclude	"_arts/artkospm/Ending - Flowers.kospm"
 		even
-KosPM_CreditText:	binclude	"artkospm/Ending - Credits.kospm"
+KosPM_CreditText:	binclude	"_arts/artkospm/Ending - Credits.kospm"
 		even
-KosPM_NewCredits:	binclude	"artkospm/Credits-16x16.kospm"
+KosPM_NewCredits:	binclude	"_arts/artkospm/Credits-16x16.kospm"
 		even
-KosPM_EndStH:	binclude	"artkospm/Ending - StH Logo.kospm"
+KosPM_EndStH:	binclude	"_arts/artkospm/Ending - StH Logo.kospm"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -5164,19 +5301,19 @@ SS_6:		binclude	"sslayout/6 (REV01).eni"
 ; ---------------------------------------------------------------------------
 ; Animated uncompressed graphics
 ; ---------------------------------------------------------------------------
-Art_GhzWater:	binclude	"artunc/GHZ Waterfall.unc"
+Art_GhzWater:	binclude	"_arts/artunc/GHZ Waterfall.unc"
 		even
-Art_GhzFlower1:	binclude	"artunc/GHZ Flower Large.unc"
+Art_GhzFlower1:	binclude	"_arts/artunc/GHZ Flower Large.unc"
 		even
-Art_GhzFlower2:	binclude	"artunc/GHZ Flower Small.unc"
+Art_GhzFlower2:	binclude	"_arts/artunc/GHZ Flower Small.unc"
 		even
-Art_MzLava1:	binclude	"artunc/MZ Lava Surface.unc"
+Art_MzLava1:	binclude	"_arts/artunc/MZ Lava Surface.unc"
 		even
-Art_MzLava2:	binclude	"artunc/MZ Lava.unc"
+Art_MzLava2:	binclude	"_arts/artunc/MZ Lava.unc"
 		even
-Art_MzTorch:	binclude	"artunc/MZ Background Torch.unc"
+Art_MzTorch:	binclude	"_arts/artunc/MZ Background Torch.unc"
 		even
-Art_SbzSmoke:	binclude	"artunc/SBZ Background Smoke.unc"
+Art_SbzSmoke:	binclude	"_arts/artunc/SBZ Background Smoke.unc"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -5312,9 +5449,15 @@ Level_EndUnk:	dc.l 0
 ; ---------------------------------------------------------------------------
 ; Uncompressed graphics - Giant Rings
 ; ---------------------------------------------------------------------------
-Art_BigRing:	binclude	"artunc/Giant Ring.unc"
+Art_BigRing:	binclude	"_arts/artunc/Giant Ring.unc"
 Art_BigRing_size:	equ	*-Art_BigRing
 		even
+KosPM_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.kospm"
+                even
+Eni_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.eni"
+                even
+Pal_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.bin"
+                even
 
 ; ---------------------------------------------------------------------------
 
@@ -5489,6 +5632,105 @@ ObjPos_End:	binclude	"objpos/ending.bin"
 		even
 
 ObjPos_Null:	dc.b $FF, $FF, 0, 0, 0,	0
+
+; ---------------------------------------------------------------------------
+; Ring locations index for RingManager
+; ---------------------------------------------------------------------------
+
+RingPos_Index:	;	Act 1		Act 2		Act 3		Act 4
+		dc.l	Rings_GHZ1,	Rings_GHZ2,	Rings_GHZ3,	Rings_Null	; GHZ
+		dc.l	Rings_LZ1,	Rings_LZ2,	Rings_LZ3,	Rings_SBZ3	; LZ (SBZ3 => LZ4)
+		dc.l	Rings_MZ1,	Rings_MZ2,	Rings_MZ3,	Rings_Null	; MZ
+		dc.l	Rings_SLZ1,	Rings_SLZ2,	Rings_SLZ3,	Rings_Null	; SLZ
+		dc.l	Rings_SYZ1,	Rings_SYZ2,	Rings_SYZ3,	Rings_Null	; SYZ
+		dc.l	Rings_SBZ1,	Rings_SBZ2,	Rings_FZ,	Rings_Null	; SBZ (FZ => SBZ3)
+		zonewarning RingPos_Index,$10
+		dc.l	Rings_Ending,	Rings_Ending,	Rings_Null,	Rings_Null	; Ending Sequence
+
+Rings_GHZ1:	binclude "objpos/Rings/ghz1.bin"
+		even
+Rings_GHZ2:	binclude "objpos/Rings/ghz2.bin"
+		even
+Rings_GHZ3:
+	if Revision=0
+		binclude "objpos/Rings/ghz3 (REV00).bin"
+		even
+	else
+		binclude "objpos/Rings/ghz3 (REV01).bin"
+		even
+	endif
+
+Rings_LZ1:
+	if Revision=0
+		binclude "objpos/Rings/lz1 (REV00).bin"
+		even
+	else
+		binclude "objpos/Rings/lz1 (REV01).bin"
+		even
+	endif
+Rings_LZ2:	binclude "objpos/Rings/lz2.bin"
+		even
+Rings_LZ3:
+	if Revision=0
+		binclude "objpos/Rings/lz3 (REV00).bin"
+		even
+	else
+		binclude "objpos/Rings/lz3 (REV01).bin"
+		even
+	endif
+Rings_SBZ3:	binclude "objpos/Rings/sbz3.bin"
+		even
+
+Rings_MZ1:
+	if Revision=0
+		binclude "objpos/Rings/mz1 (REV00).bin"
+		even
+	else
+		binclude "objpos/Rings/mz1 (REV01).bin"
+		even
+	endif
+Rings_MZ2:	binclude "objpos/Rings/mz2.bin"
+		even
+Rings_MZ3:	binclude "objpos/Rings/mz3.bin"
+		even
+
+Rings_SLZ1:	binclude "objpos/Rings/slz1.bin"
+		even
+Rings_SLZ2:	binclude "objpos/Rings/slz2.bin"
+		even
+Rings_SLZ3:	binclude "objpos/Rings/slz3.bin"
+		even
+
+Rings_SYZ1:	binclude "objpos/Rings/syz1.bin"
+		even
+Rings_SYZ2:	binclude "objpos/Rings/syz2.bin"
+		even
+Rings_SYZ3:
+	if Revision=0
+		binclude "objpos/Rings/syz3 (REV00).bin"
+		even
+	else
+		binclude "objpos/Rings/syz3 (REV01).bin"
+		even
+	endif
+
+Rings_SBZ1:
+	if Revision=0
+		binclude "objpos/Rings/sbz1 (REV00).bin"
+		even
+	else
+		binclude "objpos/Rings/sbz1 (REV01).bin"
+		even
+	endif
+Rings_SBZ2:	binclude "objpos/Rings/sbz2.bin"
+		even
+Rings_FZ:	binclude "objpos/Rings/fz.bin"
+		even
+
+Rings_Ending:	binclude "objpos/Rings/ending.bin"
+		even
+
+Rings_Null:	dc.w $FFFF, $0000
 
 ; ---------------------------------------------------------------------------
 

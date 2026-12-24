@@ -14,10 +14,10 @@ namespace S1ObjectDefinitions.LZ
 
 		public override void Init(ObjectData data)
 		{
-			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/LZ Spiked Ball & Chain.kospm", CompressionType.kospmesis);
-			img = ObjectHelper.MapASMToBmp(artfile, "../../_maps/Spiked Ball and Chain (LZ).asm", 1, 0);
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/LZ Spiked Ball & Chain.kospm", CompressionType.KosinskiPlusM);
+			img = ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Spiked Ball and Chain (LZ).asm", 1, 0);
 			for (int i = 0; i < labels.Length; i++)
-				imgs.Add(ObjectHelper.MapASMToBmp(artfile, "../../_maps/Spiked Ball and Chain (LZ).asm", labels[i], 0));
+				imgs.Add(ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Spiked Ball and Chain (LZ).asm", labels[i], 0));
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

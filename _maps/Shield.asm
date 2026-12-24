@@ -1,35 +1,51 @@
-; --------------------------------------------------------------------------------
-; Sprite mappings - output from ClownMapEd - MapMacros format
-; --------------------------------------------------------------------------------
+ShieldMap: mappingsTable
+	mappingsTableEntry.w	ShieldMap_0
+	mappingsTableEntry.w	ShieldMap_1
+	mappingsTableEntry.w	ShieldMap_2
+	mappingsTableEntry.w	ShieldMap_3
+	mappingsTableEntry.w	ShieldMap_4
+	mappingsTableEntry.w	ShieldMap_5
 
-.offsets:	mappingsTable
-	mappingsTableEntry.w	.frame0
-	mappingsTableEntry.w	.frame1
-	mappingsTableEntry.w	.frame2
-	mappingsTableEntry.w	.frame3
+ShieldMap_0:	spriteHeader
+ spritePiece -$10, -$10, 2, 2, 0, 0, 0, 0, 0
+ spritePiece 0, -$10, 2, 2, 0, 1, 0, 0, 0
+ spritePiece -$10, 0, 2, 2, 0, 0, 1, 0, 0
+ spritePiece 0, 0, 2, 2, 0, 1, 1, 0, 0
+ShieldMap_0_End
 
-.frame0:	spriteHeader
-.frame0_End
+ShieldMap_1:	spriteHeader
+ spritePiece -$10, -$10, 2, 2, 0, 0, 0, 0, 0
+ spritePiece 0, -$10, 2, 2, 0, 1, 0, 0, 0
+ spritePiece -$10, 0, 2, 2, 0, 0, 1, 0, 0
+ spritePiece 0, 0, 2, 2, 0, 1, 1, 0, 0
+ShieldMap_1_End
 
-.frame1:	spriteHeader
-	spritePiece -24, -24, 3, 3, 0, 0, 0, 0, 0
-	spritePiece 0, -24, 3, 3, 9, 0, 0, 0, 0
-	spritePiece -24, 0, 3, 3, 0, 0, 1, 0, 0
-	spritePiece 0, 0, 3, 3, 9, 0, 1, 0, 0
-.frame1_End
+ShieldMap_2:	spriteHeader
+ spritePiece -$10, -$10, 2, 2, 0, 0, 0, 0, 0
+ spritePiece 0, -$10, 2, 2, 0, 1, 0, 0, 0
+ spritePiece -$10, 0, 2, 2, 0, 0, 1, 0, 0
+ spritePiece 0, 0, 2, 2, 0, 1, 1, 0, 0
+ShieldMap_2_End
 
-.frame2:	spriteHeader
-	spritePiece -23, -24, 3, 3, 0, 1, 0, 0, 0
-	spritePiece 0, -24, 3, 3, 0, 0, 0, 0, 0
-	spritePiece -23, 0, 3, 3, 0, 1, 1, 0, 0
-	spritePiece 0, 0, 3, 3, 0, 0, 1, 0, 0
-.frame2_End
+ShieldMap_3:	spriteHeader
+ spritePiece -$10, -$10, 2, 2, 0, 0, 0, 0, 0
+ spritePiece 0, -$10, 2, 2, 0, 1, 0, 0, 0
+ spritePiece -$10, 0, 2, 2, 0, 0, 1, 0, 0
+ spritePiece 0, 0, 2, 2, 0, 1, 1, 0, 0
+ShieldMap_3_End
 
-.frame3:	spriteHeader
-	spritePiece -24, -24, 3, 3, 9, 1, 0, 0, 0
-	spritePiece 0, -24, 3, 3, 0, 1, 0, 0, 0
-	spritePiece -24, 0, 3, 3, 9, 1, 1, 0, 0
-	spritePiece 0, 0, 3, 3, 0, 1, 1, 0, 0
-.frame3_End
+ShieldMap_4:	spriteHeader
+ spritePiece -$10, -$10, 2, 2, 0, 0, 0, 0, 0
+ spritePiece 0, -$10, 2, 2, 0, 1, 0, 0, 0
+ spritePiece -$10, 0, 2, 2, 0, 0, 1, 0, 0
+ spritePiece 0, 0, 2, 2, 0, 1, 1, 0, 0
+ShieldMap_4_End
+
+ShieldMap_5:	spriteHeader
+ spritePiece -$18, -$20, 3, 4, 0, 0, 0, 0, 0
+ spritePiece 0, -$20, 3, 4, 0, 1, 0, 0, 0
+ spritePiece -$18, 0, 3, 4, 0, 0, 1, 0, 0
+ spritePiece 0, 0, 3, 4, 0, 1, 1, 0, 0
+ShieldMap_5_End
 
 	even

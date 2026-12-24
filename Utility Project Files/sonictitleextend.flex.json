@@ -9,7 +9,7 @@
                     "name": "Sonic",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -37,7 +37,7 @@
                     "name": "Signpost",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -66,7 +66,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -94,7 +94,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -122,7 +122,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -150,7 +150,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -178,7 +178,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -205,7 +205,7 @@
                     "name": "Giant Ring",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -234,7 +234,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -262,7 +262,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -290,7 +290,7 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         }
                     ],
@@ -321,7 +321,7 @@
                             "name": "Shield",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -348,7 +348,7 @@
                             "name": "Invincibility",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -383,7 +383,7 @@
                             "format": "Sonic 1.js",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -411,7 +411,7 @@
                             "format": "Sonic 1.js",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -447,7 +447,7 @@
                             "name": "Cucky (Chicken)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -474,7 +474,7 @@
                             "name": "Flicky (Bluebird)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -502,7 +502,7 @@
                             "name": "Pecky (Penguin)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -529,7 +529,7 @@
                             "name": "Picky (Pig)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -556,7 +556,7 @@
                             "name": "Pocky (Rabbit)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -583,7 +583,7 @@
                             "name": "Ricky (Squirrel)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -610,7 +610,7 @@
                             "name": "Rocky (Seal)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -673,11 +673,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -705,11 +705,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -736,11 +736,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -768,11 +768,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -800,11 +800,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -831,11 +831,11 @@
                     "name": "Bridge Stump",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -863,11 +863,11 @@
                     "name": "Purple Rock",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -896,11 +896,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -928,11 +928,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -958,11 +958,11 @@
                     "name": "Buzz Bomber (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -990,11 +990,11 @@
                     "name": "Chopper (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1021,11 +1021,11 @@
                     "name": "Crabmeat (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1053,11 +1053,11 @@
                     "name": "Moto Bug (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1086,11 +1086,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1126,11 +1126,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1158,11 +1158,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1188,11 +1188,11 @@
                     "name": "Large Glass Pillar",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1221,11 +1221,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1252,11 +1252,11 @@
                     "name": "Movable Block",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1285,11 +1285,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1317,11 +1317,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1348,11 +1348,11 @@
                     "name": "Wall of Lava",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1381,11 +1381,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1413,11 +1413,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1444,11 +1444,11 @@
                     "name": "Collapsing Floor",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1476,11 +1476,11 @@
                     "name": "Basaran (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1508,11 +1508,11 @@
                     "name": "Buzz Bomber (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1540,11 +1540,11 @@
                     "name": "Caterkiller (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1572,11 +1572,11 @@
                     "name": "Yadrin (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Marble Zone.bin",
+                            "path": "../_arts/palette/Marble Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1612,11 +1612,11 @@
                     "name": "Siren Light",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1645,11 +1645,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1676,11 +1676,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1706,11 +1706,11 @@
                     "name": "Bumper",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1738,11 +1738,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1769,11 +1769,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1800,11 +1800,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1831,11 +1831,11 @@
                     "name": "Buzz Bomber (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1862,11 +1862,11 @@
                     "name": "Crabmeat (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1893,11 +1893,11 @@
                     "name": "Roller (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1924,11 +1924,11 @@
                     "name": "Yadrin (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Spring Yard Zone.bin",
+                            "path": "../_arts/palette/Spring Yard Zone.bin",
                             "length": 3
                         }
                     ],
@@ -1964,11 +1964,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -1995,11 +1995,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2026,11 +2026,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2058,11 +2058,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2089,11 +2089,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2120,11 +2120,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2151,11 +2151,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2181,11 +2181,11 @@
                     "name": "Gargoyle Head",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2214,11 +2214,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2246,11 +2246,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2278,11 +2278,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2310,11 +2310,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2341,11 +2341,11 @@
                     "name": "Burrobot (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2374,11 +2374,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2406,11 +2406,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 3.bin",
+                            "path": "../_arts/palette/SBZ Act 3.bin",
                             "length": 3
                         }
                     ],
@@ -2446,11 +2446,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2477,11 +2477,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2508,11 +2508,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2538,11 +2538,11 @@
                     "name": "Fireball Thrower",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2570,11 +2570,11 @@
                     "name": "Breakable Wall",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2602,11 +2602,11 @@
                     "name": "Collapsing Floor",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2635,11 +2635,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2667,11 +2667,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2699,11 +2699,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2731,11 +2731,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2763,11 +2763,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2795,11 +2795,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2826,11 +2826,11 @@
                     "name": "Walking Bomb (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Star Light Zone.bin",
+                            "path": "../_arts/palette/Star Light Zone.bin",
                             "length": 3
                         }
                     ],
@@ -2867,11 +2867,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -2898,11 +2898,11 @@
                     "name": "One-Way Barrier",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -2930,11 +2930,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -2961,11 +2961,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -2991,11 +2991,11 @@
                     "name": "Collapsing Floor",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3023,11 +3023,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3054,11 +3054,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3084,11 +3084,11 @@
                     "name": "Vanishing Platform",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3117,11 +3117,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3147,11 +3147,11 @@
                     "name": "Electrocuter",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3178,11 +3178,11 @@
                     "name": "Girder Block",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3211,11 +3211,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3242,11 +3242,11 @@
                     "name": "Caterkiller (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3275,11 +3275,11 @@
                     "format": "Sonic 1.js",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3305,11 +3305,11 @@
                     "name": "Walking Bomb (Badnik)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3346,7 +3346,7 @@
                     "name": "Sonic (Ending)",
                     "palettes": [
                         {
-                            "path": "../palette/Ending.bin",
+                            "path": "../_arts/palette/Ending.bin",
                             "length": 4
                         }
                     ],
@@ -3374,7 +3374,7 @@
                     "name": "Ending Logo",
                     "palettes": [
                         {
-                            "path": "../palette/Ending.bin",
+                            "path": "../_arts/palette/Ending.bin",
                             "length": 4
                         }
                     ],
@@ -3402,7 +3402,7 @@
                     "name": "Ending Chaos Emeralds",
                     "palettes": [
                         {
-                            "path": "../palette/Ending.bin",
+                            "path": "../_arts/palette/Ending.bin",
                             "length": 4
                         }
                     ],
@@ -3430,7 +3430,7 @@
                     "name": "Post-credits Eggman",
                     "palettes": [
                         {
-                            "path": "../palette/Ending.bin",
+                            "path": "../_arts/palette/Ending.bin",
                             "length": 4
                         }
                     ],
@@ -3466,7 +3466,7 @@
                     "name": "Title Sonic",
                     "palettes": [
                         {
-                            "path": "../palette/Title Screen.bin",
+                            "path": "../_arts/palette/Title Screen.bin",
                             "length": 3
                         }
                     ],
@@ -3494,7 +3494,7 @@
                     "name": "Press Start & Masking",
                     "palettes": [
                         {
-                            "path": "../palette/Title Screen.bin",
+                            "path": "../_arts/palette/Title Screen.bin",
                             "length": 3
                         }
                     ],
@@ -3522,7 +3522,7 @@
                     "name": "TM Symbol",
                     "palettes": [
                         {
-                            "path": "../palette/Title Screen.bin",
+                            "path": "../_arts/palette/Title Screen.bin",
                             "length": 3
                         }
                     ],
@@ -3558,7 +3558,7 @@
                     "name": "Sonic (Continue)",
                     "palettes": [
                         {
-                            "path": "../palette/Special Stage Continue Bonus.bin",
+                            "path": "../_arts/palette/Special Stage Continue Bonus.bin",
                             "length": 1
                         }
                     ],
@@ -3586,7 +3586,7 @@
                     "name": "Continue Objects",
                     "palettes": [
                         {
-                            "path": "../palette/Special Stage Continue Bonus.bin",
+                            "path": "../_arts/palette/Special Stage Continue Bonus.bin",
                             "length": 2
                         }
                     ],
@@ -3622,11 +3622,11 @@
                     "name": "HUD Mappings",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -3657,7 +3657,7 @@
                             "name": "Sonic Lives Icon",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -3685,7 +3685,7 @@
                             "name": "8x16 Numbers and E",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -3713,7 +3713,7 @@
                             "name": "8x8 Lives Numbers",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -3741,7 +3741,7 @@
                             "name": "Debug & Level Select Font",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -3782,11 +3782,11 @@
                     "name": "Eggman (Eggmobile)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -3814,11 +3814,11 @@
                     "name": "Boss Attachments",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/Green Hill Zone.bin",
+                            "path": "../_arts/palette/Green Hill Zone.bin",
                             "length": 3
                         }
                     ],
@@ -3846,7 +3846,7 @@
                     "name": "Eggman (SBZ2 & FZ)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
@@ -3878,11 +3878,11 @@
                     "name": "Eggman (FZ Exploding)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3910,11 +3910,11 @@
                     "name": "Eggmobile's Legs (FZ)",
                     "palettes": [
                         {
-                            "path": "../palette/Sonic.bin",
+                            "path": "../_arts/palette/Sonic.bin",
                             "length": 1
                         },
                         {
-                            "path": "../palette/SBZ Act 2.bin",
+                            "path": "../_arts/palette/SBZ Act 2.bin",
                             "length": 3
                         }
                     ],
@@ -3953,7 +3953,7 @@
                             "name": "Title Card Objects",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 }
                             ],
@@ -3989,11 +3989,11 @@
                             "name": "Exhaust Blast",
                             "palettes": [
                                 {
-                                    "path": "../palette/Sonic.bin",
+                                    "path": "../_arts/palette/Sonic.bin",
                                     "length": 1
                                 },
                                 {
-                                    "path": "../palette/Green Hill Zone.bin",
+                                    "path": "../_arts/palette/Green Hill Zone.bin",
                                     "length": 3
                                 }
                             ],
@@ -4029,7 +4029,7 @@
                             "name": "Special Stage Walls",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4057,7 +4057,7 @@
                             "name": "Peppermint Circle",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4085,7 +4085,7 @@
                             "name": "Rotate Circle",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4113,7 +4113,7 @@
                             "name": "UP & DOWN Circles",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4141,7 +4141,7 @@
                             "name": "Ghost Circle",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4169,7 +4169,7 @@
                             "name": "Glass Diamond",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4197,7 +4197,7 @@
                             "name": "\"GOAL\" Circle",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4225,7 +4225,7 @@
                             "name": "Chaos Emeralds",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4253,7 +4253,7 @@
                             "name": "Chaos Emeralds (Results)",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage Results.bin",
+                                    "path": "../_arts/palette/Special Stage Results.bin",
                                     "length": 4
                                 }
                             ],
@@ -4281,7 +4281,7 @@
                             "name": "Emerald Twinkle",
                             "palettes": [
                                 {
-                                    "path": "../palette/Special Stage.bin",
+                                    "path": "../_arts/palette/Special Stage.bin",
                                     "length": 4
                                 }
                             ],
@@ -4312,7 +4312,7 @@
                                     "name": "Special 1-UP",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4340,7 +4340,7 @@
                                     "name": "W Circle",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4367,7 +4367,7 @@
                                     "name": "*1* ZONE",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4394,7 +4394,7 @@
                                     "name": "*2* ZONE",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4421,7 +4421,7 @@
                                     "name": "*3* ZONE",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4448,7 +4448,7 @@
                                     "name": "*4* ZONE",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4475,7 +4475,7 @@
                                     "name": "*5* ZONE",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],
@@ -4502,7 +4502,7 @@
                                     "name": "*6* ZONE",
                                     "palettes": [
                                         {
-                                            "path": "../palette/Special Stage.bin",
+                                            "path": "../_arts/palette/Special Stage.bin",
                                             "length": 4
                                         }
                                     ],

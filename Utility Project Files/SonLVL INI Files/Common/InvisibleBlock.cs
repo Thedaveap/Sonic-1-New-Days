@@ -12,8 +12,8 @@ namespace S1ObjectDefinitions.Common
 
 		public override void Init(ObjectData data)
 		{
-			byte[] artfile = ObjectHelper.OpenArtFile("../../artkospm/Monitors.kospm", CompressionType.kospmesis);
-			img = ObjectHelper.MapASMToBmp(artfile, "../../_maps/Invisible Barriers.asm", 0, 0);
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/Monitors.kospm", CompressionType.KosinskiPlusM);
+			img = ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Invisible Barriers.asm", 0, 0);
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

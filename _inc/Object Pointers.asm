@@ -16,8 +16,8 @@ __LABEL__:	label	((*-Obj_Index)/4)+1
 ; ID label			Object label		  ID value
 id_SonicPlayer:		objptr	SonicPlayer		; 01
 id_InvStarsItem:	objptr	InvStarsItem		; 02
-id_FireShield:		objptr	Obj_FireShield		; 03
-id_Obj04:		objptr	NullObject		; 04
+id_SpeedBooster:		objptr	SpeedBooster		; 03
+id_FireShield:		objptr	Obj_FireShield		; 04
 id_SpinDust:		objptr	SpinDust		; 05
 id_SuperSonicStar:	objptr	SuperSonicStar		; 06
 id_AfterImage:		objptr	AfterImage		; 07
@@ -48,7 +48,7 @@ id_Obj19:		objptr	NullObject		; 19
 id_RollingBall:		objptr	RollingBall		; 19
 	endif
 id_CollapseLedge:	objptr	CollapseLedge		; 1A
-id_WaterSurface:	objptr	WaterSurface		; 1B
+id_Obj1B:		objptr	NullObject		; 1B (was the LZ water surface)
 id_Scenery:		objptr	Scenery			; 1C
 id_MagicSwitch:		objptr	MagicSwitch		; 1D
 id_BallHog:		objptr	BallHog			; 1E

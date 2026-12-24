@@ -137,6 +137,46 @@ fr_Wait6:	equ fr_Wait5+1
 fr_Victory3:	equ fr_Wait6+1
 fr_Victory4:	equ fr_Victory3+1
 fr_Victory5:	equ fr_Victory4+1
+fr_RunInbetween11:	equ fr_Victory5+1
+fr_RunInbetween12:	equ fr_RunInbetween11+1
+fr_RunInbetween13:	equ fr_RunInbetween12+1
+fr_RunInbetween14:	equ fr_RunInbetween13+1
+fr_RunInbetween21:	equ fr_RunInbetween14+1
+fr_RunInbetween22:	equ fr_RunInbetween21+1
+fr_RunInbetween23:	equ fr_RunInbetween22+1
+fr_RunInbetween24:	equ fr_RunInbetween23+1
+fr_RunInbetween31:	equ fr_RunInbetween24+1
+fr_RunInbetween32:	equ fr_RunInbetween31+1
+fr_RunInbetween33:	equ fr_RunInbetween32+1
+fr_RunInbetween34:	equ fr_RunInbetween33+1
+fr_RunInbetween41:	equ fr_RunInbetween34+1
+fr_RunInbetween42:	equ fr_RunInbetween41+1
+fr_RunInbetween43:	equ fr_RunInbetween42+1
+fr_RunInbetween44:	equ fr_RunInbetween43+1
+fr_RollInbetween1:	equ fr_RunInbetween44+1
+fr_RollInbetween2:	equ fr_RollInbetween1+1
+fr_RollInbetween3:	equ fr_RollInbetween2+1
+fr_RollInbetween4:	equ fr_RollInbetween3+1
+fr_WaitInbetween1:	equ fr_RollInbetween4+1
+fr_WaitInbetween2:	equ fr_WaitInbetween1+1
+fr_WaitInbetween3:	equ fr_WaitInbetween2+1
+fr_WaitInbetween4:	equ fr_WaitInbetween3+1
+fr_BalanceForward1:    equ fr_WaitInbetween4+1
+fr_BalanceForward2:    equ fr_BalanceForward1+1
+fr_BalanceForward3:    equ fr_BalanceForward2+1
+fr_BalanceForward4:    equ fr_BalanceForward3+1
+fr_BalanceBack1:    equ fr_BalanceForward4+1
+fr_BalanceBack2:    equ fr_BalanceBack1+1
+fr_BalanceBack3:    equ fr_BalanceBack2+1
+fr_BalanceBack4:    equ fr_BalanceBack3+1
+fr_Jog11:	equ fr_BalanceBack4+1
+fr_Jog12:	equ fr_Jog11+1
+fr_Jog13:	equ fr_Jog12+1
+fr_Jog14:	equ fr_Jog13+1
+fr_Jog15:	equ fr_Jog14+1
+fr_Jog16:	equ fr_Jog15+1
+fr_Jog17:	equ fr_Jog16+1
+fr_Jog18:	equ fr_Jog17+1
 
 ; Super Sonic frame IDs
 fr_Transform1:		equ fr_Figure8_44+1
@@ -186,7 +226,8 @@ id_Roll:	sonani	SonAni_Roll	; $02
 id_Roll2:	sonani	SonAni_Roll2	; $03
 id_Push:	sonani	SonAni_Push	; $04
 id_Wait:	sonani	SonAni_Wait	; $05
-id_Balance:	sonani	SonAni_Balance	; $06
+id_BalanceForward:	sonani	SonAni_BalanceForward	; $06
+id_BalanceBack:	sonani	SonAni_BalanceBack	; $06
 id_LookUp:	sonani	SonAni_LookUp	; $07
 id_Duck:	sonani	SonAni_Duck	; $08
 id_Warp1:	sonani	SonAni_Warp1	; $09
@@ -216,6 +257,7 @@ id_Figure8:	sonani	SonAni_Figure8	; $20
 id_Transform:	sonani	SonAni_Transform	; $21
 id_Fall:	sonani  SonAni_Fall
 id_Victory:	sonani	SonAni_Victory
+id_Jog:	sonani	SonAni_Jog
 
 ; ---------------------------------------------------------------------------
 ; --- Special animations (walk/run/roll/push) ---
@@ -230,18 +272,23 @@ SonAni_Walk:	dc.b $FF
 		dc.b afEnd
 		even
 
+SonAni_Jog:	dc.b $FF
+		dc.b fr_Jog13, fr_Jog14, fr_Jog15, fr_Jog16, fr_Jog17, fr_Jog18, fr_Jog11, fr_Jog12
+		dc.b afEnd
+		even
+
 SonAni_Run:	dc.b $FF
-		dc.b fr_Run11,  fr_Run12,  fr_Run13,  fr_Run14,  afEnd,     afEnd,     afEnd, afEnd
+		dc.b fr_Run11,  fr_RunInbetween11,  fr_Run12,  fr_RunInbetween12,  fr_Run13,     fr_RunInbetween13,     fr_Run14, fr_RunInbetween14
 		dc.b afEnd 
 		even
 
 SonAni_Roll:	dc.b $FE
-		dc.b fr_Roll1,  fr_Roll2,  fr_Roll3,  fr_Roll4,  fr_Roll5,  afEnd,     afEnd, afEnd
+		dc.b fr_Roll1, fr_RollInbetween1,  fr_Roll2, fr_RollInbetween2,  fr_Roll3, fr_RollInbetween3,  fr_Roll4, fr_RollInbetween4,  fr_Roll5,  afEnd,     afEnd, afEnd
 		dc.b afEnd
 		even
 
 SonAni_Roll2:	dc.b $FE
-		dc.b fr_Roll1,  fr_Roll2,  fr_Roll5,  fr_Roll3,  fr_Roll4,  fr_Roll5,  afEnd, afEnd
+		dc.b fr_Roll1, fr_RollInbetween1,  fr_Roll2, fr_RollInbetween2,  fr_Roll5,  fr_Roll3, fr_RollInbetween3,  fr_Roll4, fr_RollInbetween4,  fr_Roll5,  afEnd, afEnd
 		dc.b afEnd
 		even
 
@@ -263,20 +310,25 @@ SonAni_Figure8:	dc.b $FF
 ; 	dc.b afBack, 5		; go back specified number of frames
 ; 	dc.b afChange, id_Surf	; switch to a different animation
 
-SonAni_Wait:	dc.b 23
+SonAni_Wait:	dc.b 10
 		dc.b fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand
 		dc.b fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand, fr_Stand
-		dc.b fr_Wait2, fr_Wait1, fr_Wait1, fr_Wait1, fr_Wait2, fr_Wait3
-		dc.b fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3
-		dc.b fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3, fr_Wait2, fr_Wait3
-		dc.b fr_Wait4, fr_Wait4, fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6
+		dc.b fr_WaitInbetween1, fr_WaitInbetween2, fr_WaitInbetween3, fr_Wait2, fr_Wait1, fr_Wait1, fr_Wait1, fr_Wait2, fr_WaitInbetween4, fr_Wait3
+		dc.b fr_WaitInbetween4, fr_Wait2, fr_WaitInbetween4, fr_Wait3, fr_WaitInbetween4, fr_Wait2, fr_WaitInbetween4, fr_Wait3, fr_WaitInbetween4, fr_Wait2, fr_WaitInbetween4, fr_Wait3
+		dc.b fr_WaitInbetween4, fr_Wait2, fr_WaitInbetween4, fr_Wait3, fr_WaitInbetween4, fr_Wait2, fr_WaitInbetween4, fr_Wait3, fr_WaitInbetween4, fr_Wait2, fr_WaitInbetween4, fr_Wait3
+		dc.b fr_WaitInbetween4, fr_Wait2, fr_Wait4, fr_Wait4, fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6
 		dc.b fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6
 		dc.b fr_Wait5, fr_Wait6, fr_Wait5, fr_Wait6, fr_Wait2, fr_Wait2
-		dc.b afBack, 27
+		dc.b afBack, 47
 		even
 
-SonAni_Balance:	dc.b 31
-		dc.b fr_Balance1, fr_Balance2
+SonAni_BalanceForward:	dc.b 15
+		dc.b fr_BalanceForward1, fr_BalanceForward2, fr_BalanceForward3, fr_BalanceForward4
+		dc.b afEnd
+		even
+
+SonAni_BalanceBack:	dc.b 15
+		dc.b fr_BalanceBack1, fr_BalanceBack2, fr_BalanceBack3, fr_BalanceBack4
 		dc.b afEnd
 		even
 
@@ -326,7 +378,7 @@ SonAni_Float2:	dc.b 7
 		even
 
 SonAni_Spring:	dc.b 3
-                dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
+				dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
 		dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
 		dc.b fr_SpringTwirl1, fr_SpringTwirl2, fr_SpringTwirl3, fr_SpringTwirl4, fr_SpringTwirl5
 		dc.b afChange, id_Fall
@@ -416,9 +468,9 @@ SonAni_Transform: dc.b   2, fr_Transform1, fr_Transform1, fr_Transform2, fr_Tran
 		even
 
 SonAni_Fall:    dc.b 3
-                dc.b fr_Fall1, fr_Fall2
-                dc.b afEnd
-                even
+				dc.b fr_Fall1, fr_Fall2
+				dc.b afEnd
+				even
 
 SonAni_Victory:	dc.b 6
 		dc.b fr_Victory1, fr_Victory2, fr_Victory1, fr_Victory2

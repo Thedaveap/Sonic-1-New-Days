@@ -2,59 +2,59 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Monitor" Image="img" RememberState="true">
   <Images>
     <ImageFromMappings id="img">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="0" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="static">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="1" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="eggman">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="3" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="sonic">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="4" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="shoes">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="5" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="shield">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="6" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="invincibility">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="7" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="rings">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="8" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="s">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="9" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="goggles">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="10" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="broken">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="11" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="fshield">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="12" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="lshield">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="13" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="bshield">
-      <ArtFile filename="../../artkospm/Monitors.kospm" />
+      <ArtFile filename="../../_arts/artkospm/Monitors.kospm" />
       <MapFile type="ASM" filename="../../_maps/Monitor.asm" frame="14" startpal="0" />
     </ImageFromMappings>
   </Images>

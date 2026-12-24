@@ -635,7 +635,7 @@ TTLCard_SSR_Continue_End
 ; "Act" text comes after lowercase z, and oval art right after that, and
 ; lastly the "BONU" and small oval used for results screens.
 ; ---------------------------------------------------------------------------
-Unc_TitleCard:	incbin	"artunc/Title Cards Extended.unc"
+Unc_TitleCard:	incbin	"_arts/artunc/Title Cards Extended.unc"
 		even
 ; ---------------------------------------------------------------------------
 ; ===========================================================================

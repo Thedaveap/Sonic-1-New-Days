@@ -403,18 +403,18 @@ PalCycle_SuperSonic:
 ; Palette cycle data bincludes
 ; ---------------------------------------------------------------------------
 
-Pal_TitleCyc_Water:	binclude	"palette/Cycle - Title Screen Water.bin"
-Pal_GHZCyc_Water:	binclude	"palette/Cycle - GHZ.bin"
-Pal_LZCyc_Waterfall:	binclude	"palette/Cycle - LZ Waterfall.bin"
-Pal_LZCyc_Conveyor:	binclude	"palette/Cycle - LZ Conveyor Belt.bin"
-Pal_LZCyc_ConveyorUW:	binclude	"palette/Cycle - LZ Conveyor Belt Underwater.bin"
-Pal_SBZ3Cyc_Waterfall:	binclude	"palette/Cycle - SBZ3 Waterfall.bin"
+Pal_TitleCyc_Water:	binclude	"_arts/palette/Cycle - Title Screen Water.bin"
+Pal_GHZCyc_Water:	binclude	"_arts/palette/Cycle - GHZ.bin"
+Pal_LZCyc_Waterfall:	binclude	"_arts/palette/Cycle - LZ Waterfall.bin"
+Pal_LZCyc_Conveyor:	binclude	"_arts/palette/Cycle - LZ Conveyor Belt.bin"
+Pal_LZCyc_ConveyorUW:	binclude	"_arts/palette/Cycle - LZ Conveyor Belt Underwater.bin"
+Pal_SBZ3Cyc_Waterfall:	binclude	"_arts/palette/Cycle - SBZ3 Waterfall.bin"
 	if UnusedOptimization=0
-Pal_MZCyc_Unused:	binclude	"palette/Cycle - MZ (Unused).bin"
+Pal_MZCyc_Unused:	binclude	"_arts/palette/Cycle - MZ (Unused).bin"
 	endif
-Pal_SLZCyc_Lights:	binclude	"palette/Cycle - SLZ.bin"
-Pal_SYZCyc_BlackYellow:	binclude	"palette/Cycle - SYZ1.bin"
-Pal_SYZCyc_RedWhite:	binclude	"palette/Cycle - SYZ2.bin"
+Pal_SLZCyc_Lights:	binclude	"_arts/palette/Cycle - SLZ.bin"
+Pal_SYZCyc_BlackYellow:	binclude	"_arts/palette/Cycle - SYZ1.bin"
+Pal_SYZCyc_RedWhite:	binclude	"_arts/palette/Cycle - SYZ2.bin"
 
 
 ; ===========================================================================
@@ -462,16 +462,16 @@ Pal_SBZCycList_Act2FZ_end:
 ; SBZ palette cycle data bincludes
 ; ---------------------------------------------------------------------------
 
-Pal_SBZCyc1:		binclude	"palette/Cycle - SBZ 1.bin"	; FG multi-colored small blinking lights
-Pal_SBZCyc2:		binclude	"palette/Cycle - SBZ 2.bin"	; FG slow red/yellow pulse
-Pal_SBZCyc3:		binclude	"palette/Cycle - SBZ 3.bin"	; BG very slow red pulse
-Pal_SBZCyc_ConveyAct1:	binclude	"palette/Cycle - SBZ 4.bin"	; conveyor belts in act 1
-Pal_SBZCyc5:		binclude	"palette/Cycle - SBZ 5.bin"	; BG slow red pulse
-Pal_SBZCyc6:		binclude	"palette/Cycle - SBZ 6.bin"	; BG slow teal pulse
-Pal_SBZCyc7:		binclude	"palette/Cycle - SBZ 7.bin"	; BG very slow yellow/cyan pulse
-Pal_SBZCyc8:		binclude	"palette/Cycle - SBZ 8.bin"	; electrocutor pink/purple & act 2 BG pink square
-Pal_SBZCyc9:		binclude	"palette/Cycle - SBZ 9.bin"	; BG multi-colored small blinking lights (act 2 only)
-Pal_SBZCyc_ConveyAct2:	binclude	"palette/Cycle - SBZ 10.bin"	; conveyor belts in act 2 / FZ
-Pal_SuperSonicCyc:		binclude	"palette/Cycle - Super Sonic.bin"
-Pal_SuperSonicCyc_LZ:		binclude	"palette/Cycle - Super Sonic (Labyrinth Underwater).bin"
-Pal_SuperSonicCyc_SBZ3:		binclude	"palette/Cycle - Super Sonic (Scrap Brain 3 Underwater).bin"
+Pal_SBZCyc1:		binclude	"_arts/palette/Cycle - SBZ 1.bin"	; FG multi-colored small blinking lights
+Pal_SBZCyc2:		binclude	"_arts/palette/Cycle - SBZ 2.bin"	; FG slow red/yellow pulse
+Pal_SBZCyc3:		binclude	"_arts/palette/Cycle - SBZ 3.bin"	; BG very slow red pulse
+Pal_SBZCyc_ConveyAct1:	binclude	"_arts/palette/Cycle - SBZ 4.bin"	; conveyor belts in act 1
+Pal_SBZCyc5:		binclude	"_arts/palette/Cycle - SBZ 5.bin"	; BG slow red pulse
+Pal_SBZCyc6:		binclude	"_arts/palette/Cycle - SBZ 6.bin"	; BG slow teal pulse
+Pal_SBZCyc7:		binclude	"_arts/palette/Cycle - SBZ 7.bin"	; BG very slow yellow/cyan pulse
+Pal_SBZCyc8:		binclude	"_arts/palette/Cycle - SBZ 8.bin"	; electrocutor pink/purple & act 2 BG pink square
+Pal_SBZCyc9:		binclude	"_arts/palette/Cycle - SBZ 9.bin"	; BG multi-colored small blinking lights (act 2 only)
+Pal_SBZCyc_ConveyAct2:	binclude	"_arts/palette/Cycle - SBZ 10.bin"	; conveyor belts in act 2 / FZ
+Pal_SuperSonicCyc:		binclude	"_arts/palette/Cycle - Hyper Sonic.bin"
+Pal_SuperSonicCyc_LZ:		binclude	"_arts/palette/Cycle - Super Sonic (Labyrinth Underwater).bin"
+Pal_SuperSonicCyc_SBZ3:		binclude	"_arts/palette/Cycle - Super Sonic (Scrap Brain 3 Underwater).bin"
