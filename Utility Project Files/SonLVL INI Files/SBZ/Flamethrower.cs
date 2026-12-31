@@ -11,7 +11,15 @@ namespace S1ObjectDefinitions.SBZ
 
 		public override void Init(ObjectData data)
 		{
+<<<<<<< Updated upstream
 			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/SBZ Flaming Pipe.kospm", CompressionType.KosinskiPlusM);
+=======
+<<<<<<< HEAD
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artcompxm/SBZ Flaming Pipe.compxm", CompressionType.KosinskiPlusM);
+=======
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/SBZ Flaming Pipe.kospm", CompressionType.KosinskiPlusM);
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 			for (int i = 0; i < labels.Length; i++)
 				imgs.Add(ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Flamethrower.asm", labels[i], 0));
 		}

@@ -580,10 +580,10 @@ React_LZPole:
 ; ===========================================================================
 
 ResetHomingAttack:
-		tst.b	homingattack(a0)			; was the homing attack flag set?
+		tst.b	(f_homingattack).w			; was the homing attack flag set?
 		beq.s	.return					; if not, nothing to do
 		clr.w	obVelX(a0)				; clear Sonic's X-speed
 		move.w	#-$500,obVelY(a0)			; bounce Sonic upwards a little from the impact
-		clr.b	homingattack(a0)			; reset homing attack flag so we can do another one
+		clr.b	(f_homingattack).w			; reset homing attack flag so we can do another one
 	.return:
 		rts

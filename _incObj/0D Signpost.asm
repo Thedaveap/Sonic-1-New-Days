@@ -121,7 +121,7 @@ Sign_SonicRun:	; Routine 6
 		moveq	#0,d0			; set d0 to 0
 		move.w	d0,obInertia(a1)	; clear Sonic's ground inertia
 		move.w	d0,obVelX(a1)		; clear Sonic's X-velocity
-		move.b	#1,victorypose(a1)	; set Sonic's victory pose flag
+		move.b	#1,(f_victory).w	; set Sonic's victory pose flag
 
 ; loc_EC86:
 Sign_LoadEndCards:

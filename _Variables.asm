@@ -413,15 +413,16 @@ v_lamp_wtrpos:		ds.w	1				; water position at lamppost
 v_lamp_wtrrout:		ds.b	1				; water routine at lamppost
 v_lamp_wtrstat:		ds.b	1				; water state at lamppost
 v_lamp_lives:		ds.b	1				; lives counter at lamppost
-v_supersonic_paltimer:	ds.b 1	; Super Sonic palette frame timer
-v_supersonic_palframe:	ds.b 1	; Super Sonic palette cycle frame index
-v_emeralds:		ds.b	1				; number of chaos emeralds
-v_emldlist:		ds.b	6				; special stage where each emerald was obtained
-v_oscillate:		ds.w	1				; oscillation bitfield
+v_emeralds:		ds.b	1		; number of chaos emeralds
+v_emldlist:		ds.b	7		; special stage where each emerald was obtained (updated for 7 emeralds)
+			ds.b	1		; unused
+v_oscillate:		ds.w	1		; oscillation bitfield
 v_timingandscreenvariables:
 v_timingvariables:
 			ds.b	$40				; values which oscillate - for swinging platforms, et al
-			ds.b	$20				; unused
+			ds.b	$1E				; unused
+v_supersonic_paltimer:	ds.b 1	; Super Sonic palette frame timer
+v_supersonic_palframe:	ds.b 1	; Super Sonic palette cycle frame index
 v_ani0_time:		ds.b	1				; synchronised sprite animation 0 - time until next frame (used for synchronised animations)
 v_ani0_frame:		ds.b	1				; synchronised sprite animation 0 - current frame
 v_ani1_time:		ds.b	1				; synchronised sprite animation 1 - time until next frame
@@ -478,7 +479,10 @@ v_scorecopy:		ds.l	1				; score, duplicate (REV00 only)
 v_scorelife:		ds.l	1				; points required for an extra life (REV01 only)
 	endif
 v_characterassets:	ds.b	$14		; asset pointer buffer for character
-			ds.b	8		; unused
+f_victory:		ds.b	1		; flag set when Sonic should do his Sonic 3-styled victory pose
+f_homingattack:		ds.b	1		; flag set during a homing attack / jump dash
+v_playerheight		ds.b	1
+			ds.b	5		; unused
 f_levselcheat:		ds.b	1				; level select cheat flag
 f_slomocheat:		ds.b	1				; slow motion & frame advance cheat flag
 f_debugcheat:		ds.b	1				; debug mode cheat flag

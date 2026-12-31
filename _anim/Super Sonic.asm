@@ -9,6 +9,7 @@ Ani_SuperSonic:
 		dc.w SupSonAni_Push-Ani_SuperSonic
 		dc.w SupSonAni_Stand-Ani_SuperSonic
 		dc.w SupSonAni_Balance-Ani_SuperSonic
+		dc.w SupSonAni_Balance-Ani_SuperSonic
 		dc.w SonAni_LookUp-Ani_SuperSonic
 		dc.w SupSonAni_Duck-Ani_SuperSonic
 		dc.w SonAni_Warp1-Ani_SuperSonic

@@ -2,11 +2,27 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Trapdoor/Spinning Platform" Image="spin">
   <Images>
     <ImageFromMappings id="spin">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/SBZ Spinning Platform.kospm"/>
       <MapFile type="ASM" filename="../../_maps/SBZ Spinning Platforms.asm" frame="0" startpal="0" />
     </ImageFromMappings>
     <ImageFromMappings id="trapdoor">
       <ArtFile filename="../../_arts/artkospm/SBZ Trapdoor.kospm"/>
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/SBZ Spinning Platform.compxm"/>
+      <MapFile type="ASM" filename="../../_maps/SBZ Spinning Platforms.asm" frame="0" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="trapdoor">
+      <ArtFile filename="../../_arts/artcompxm/SBZ Trapdoor.compxm"/>
+=======
+      <ArtFile filename="../../_arts/artkospm/SBZ Spinning Platform.kospm"/>
+      <MapFile type="ASM" filename="../../_maps/SBZ Spinning Platforms.asm" frame="0" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="trapdoor">
+      <ArtFile filename="../../_arts/artkospm/SBZ Trapdoor.kospm"/>
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/Trapdoor.asm" frame="0" startpal="2" />
     </ImageFromMappings>
   </Images>

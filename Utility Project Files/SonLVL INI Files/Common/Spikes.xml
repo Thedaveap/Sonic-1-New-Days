@@ -2,6 +2,7 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Spikes" Image="img1">
   <Images>
     <ImageFromMappings id="img1">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
       <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="0" startpal="0" />
     </ImageFromMappings>
@@ -23,6 +24,53 @@
     </ImageFromMappings>
     <ImageFromMappings id="img6">
       <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/Spikes.compxm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="0" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img2">
+      <ArtFile filename="../../_arts/artcompxm/Spikes.compxm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="1" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img3">
+      <ArtFile filename="../../_arts/artcompxm/Spikes.compxm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="2" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img4">
+      <ArtFile filename="../../_arts/artcompxm/Spikes.compxm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="3" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img5">
+      <ArtFile filename="../../_arts/artcompxm/Spikes.compxm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="4" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img6">
+      <ArtFile filename="../../_arts/artcompxm/Spikes.compxm" />
+=======
+      <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="0" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img2">
+      <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="1" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img3">
+      <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="2" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img4">
+      <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="3" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img5">
+      <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+      <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="4" startpal="0" />
+    </ImageFromMappings>
+    <ImageFromMappings id="img6">
+      <ArtFile filename="../../_arts/artkospm/Spikes.kospm" />
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/Spikes.asm" frame="5" startpal="0" />
     </ImageFromMappings>
   </Images>

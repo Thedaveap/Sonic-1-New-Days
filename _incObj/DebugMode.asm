@@ -403,9 +403,9 @@ dbugcommon:	macro
 		dbug	Map_Monitor,	id_Monitor,		5,	7,	ArtTile_Monitor	; Invincibility
 		dbug	Map_Monitor,	id_Monitor,		2,	4,	ArtTile_Monitor	; Extra Life
 		dbug	Map_Monitor,	id_Monitor,		1,	3,	ArtTile_Monitor	; Eggman (Unused)
-		dbug	Map_Monitor,	id_Monitor,		10,	12,	ArtTile_Monitor	; Fire Shield
-		dbug	Map_Monitor,	id_Monitor,		11,	13,	ArtTile_Monitor	; Bubble Shield
-		dbug	Map_Monitor,	id_Monitor,		12,	14,	ArtTile_Monitor	; Lightning Shield
+		dbug	Map_Monitor,	id_Monitor,		7,	9,	ArtTile_Monitor	; Fire Shield
+		dbug	Map_Monitor,	id_Monitor,		8,	10,	ArtTile_Monitor	; Bubble Shield
+		dbug	Map_Monitor,	id_Monitor,		9,	11,	ArtTile_Monitor	; Lightning Shield
 		dbug	Map_Lamp,	id_Lamppost,		1,	0,	ArtTile_Lamppost
 		dbug	Map_Spike,	id_Spikes,		0,	0,	ArtTile_Spikes
 		dbug	Map_Pri_internal, id_Prison,		1,	0,	ArtTile_Prison_Capsule

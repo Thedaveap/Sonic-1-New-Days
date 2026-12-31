@@ -14,7 +14,15 @@ namespace S1ObjectDefinitions.LZ
 
 		public override void Init(ObjectData data)
 		{
+<<<<<<< Updated upstream
 			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/LZ Spiked Ball & Chain.kospm", CompressionType.KosinskiPlusM);
+=======
+<<<<<<< HEAD
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artcompxm/LZ Spiked Ball & Chain.compxm", CompressionType.KosinskiPlusM);
+=======
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/LZ Spiked Ball & Chain.kospm", CompressionType.KosinskiPlusM);
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 			img = ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Spiked Ball and Chain (LZ).asm", 1, 0);
 			for (int i = 0; i < labels.Length; i++)
 				imgs.Add(ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Spiked Ball and Chain (LZ).asm", labels[i], 0));

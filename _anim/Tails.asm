@@ -10,6 +10,7 @@ TailsAniData:
 	tailsani	TailsAni_Push	;  4 ;   4
 	tailsani	TailsAni_Wait	;  5 ;   5
 	tailsani	TailsAni_Balance	;  6 ;   6
+	tailsani	TailsAni_Balance	;  6 ;   6
 	tailsani	TailsAni_LookUp	;  7 ;   7
 	tailsani	TailsAni_Duck	;  8 ;   8
 	tailsani	TailsAni_Dummy1	; 10 ;  $A

@@ -1,41 +1,43 @@
-; ---------------------------------------------------------------------------
-; Sprite mappings - chaos emeralds on the ending sequence
-; ---------------------------------------------------------------------------
-Map_ECha_internal:	mappingsTable
-	mappingsTableEntry.w	.eCha_flashing
-	mappingsTableEntry.w	.eCha_1_blue
-	mappingsTableEntry.w	.eCha_2_yellow
-	mappingsTableEntry.w	.eCha_3_pink
-	mappingsTableEntry.w	.eCha_4_green
-	mappingsTableEntry.w	.eCha_5_red
-	mappingsTableEntry.w	.eCha_6_gray
+Map_ECha_internal: mappingsTable
+	mappingsTableEntry.w	Map_ECha_internal_0
+	mappingsTableEntry.w	Map_ECha_internal_1
+	mappingsTableEntry.w	Map_ECha_internal_2
+	mappingsTableEntry.w	Map_ECha_internal_3
+	mappingsTableEntry.w	Map_ECha_internal_4
+	mappingsTableEntry.w	Map_ECha_internal_5
+	mappingsTableEntry.w	Map_ECha_internal_6
+	mappingsTableEntry.w	Map_ECha_internal_7
 
-.eCha_flashing:	spriteHeader
-	spritePiece	-8, -8, 2, 2, 0, 0, 0, 0, 0
-.eCha_flashing_End
+Map_ECha_internal_0:	spriteHeader
+ spritePiece -8, -8, 2, 2, 0, 0, 0, 0, 0
+Map_ECha_internal_0_End
 
-.eCha_1_blue:	spriteHeader
-	spritePiece	-8, -8, 2, 2, 4, 0, 0, 0, 0
-.eCha_1_blue_End
+Map_ECha_internal_1:	spriteHeader
+ spritePiece -8, -8, 2, 2, 4, 0, 0, 0, 0
+Map_ECha_internal_1_End
 
-.eCha_2_yellow:	spriteHeader
-	spritePiece	-8, -8, 2, 2, $10, 0, 0, 2, 0
-.eCha_2_yellow_End
+Map_ECha_internal_2:	spriteHeader
+ spritePiece -8, -8, 2, 2, $10, 0, 0, 2, 0
+Map_ECha_internal_2_End
 
-.eCha_3_pink:	spriteHeader
-	spritePiece	-8, -8, 2, 2, $18, 0, 0, 1, 0
-.eCha_3_pink_End
+Map_ECha_internal_3:	spriteHeader
+ spritePiece -8, -8, 2, 2, $18, 0, 0, 1, 0
+Map_ECha_internal_3_End
 
-.eCha_4_green:	spriteHeader
-	spritePiece	-8, -8, 2, 2, $14, 0, 0, 2, 0
-.eCha_4_green_End
+Map_ECha_internal_4:	spriteHeader
+ spritePiece -8, -8, 2, 2, $14, 0, 0, 2, 0
+Map_ECha_internal_4_End
 
-.eCha_5_red:	spriteHeader
-	spritePiece	-8, -8, 2, 2, 8, 0, 0, 0, 0
-.eCha_5_red_End
+Map_ECha_internal_5:	spriteHeader
+ spritePiece -8, -8, 2, 2, 8, 0, 0, 0, 0
+Map_ECha_internal_5_End
 
-.eCha_6_gray:	spriteHeader
-	spritePiece	-8, -8, 2, 2, $C, 0, 0, 0, 0
-.eCha_6_gray_End
+Map_ECha_internal_6:	spriteHeader
+ spritePiece -8, -8, 2, 2, $C, 0, 0, 0, 0
+Map_ECha_internal_6_End
+
+Map_ECha_internal_7:	spriteHeader
+ spritePiece -8, -8, 2, 2, 4, 0, 0, 3, 0
+Map_ECha_internal_7_End
 
 	even

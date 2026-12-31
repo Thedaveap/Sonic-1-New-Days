@@ -472,6 +472,14 @@ Pal_SBZCyc7:		binclude	"_arts/palette/Cycle - SBZ 7.bin"	; BG very slow yellow/c
 Pal_SBZCyc8:		binclude	"_arts/palette/Cycle - SBZ 8.bin"	; electrocutor pink/purple & act 2 BG pink square
 Pal_SBZCyc9:		binclude	"_arts/palette/Cycle - SBZ 9.bin"	; BG multi-colored small blinking lights (act 2 only)
 Pal_SBZCyc_ConveyAct2:	binclude	"_arts/palette/Cycle - SBZ 10.bin"	; conveyor belts in act 2 / FZ
+<<<<<<< Updated upstream
 Pal_SuperSonicCyc:		binclude	"_arts/palette/Cycle - Hyper Sonic.bin"
+=======
+<<<<<<< HEAD
+Pal_SuperSonicCyc:		binclude	"_arts/palette/Cycle - Super Sonic.bin"
+=======
+Pal_SuperSonicCyc:		binclude	"_arts/palette/Cycle - Hyper Sonic.bin"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 Pal_SuperSonicCyc_LZ:		binclude	"_arts/palette/Cycle - Super Sonic (Labyrinth Underwater).bin"
 Pal_SuperSonicCyc_SBZ3:		binclude	"_arts/palette/Cycle - Super Sonic (Scrap Brain 3 Underwater).bin"

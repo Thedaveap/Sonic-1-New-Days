@@ -59,7 +59,7 @@ id_SS_WallGreen_8:	specialStageData	0, Map_SSWalls,   Tile_Pal4, ArtTile_SS_Wall
 id_SS_Bumper:		specialStageData	0, Map_Bump,      Tile_Pal1, ArtTile_SS_Bumper		; $25 - bumper (idle)
 id_SS_W:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_W_Block		; $26 - W block (unused)
 id_SS_GOAL:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Goal		; $27 - GOAL block
-id_SS_1Up:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Extra_Life	; $28 - 1-Up block (hardcoded to be non-solid)
+id_SS_1Up:		specialStageData	0, Map_SS_Chaos2, Tile_Pal2, ArtTile_SS_Emerald		; $40 - emerald      (cyan)
 id_SS_UP:		specialStageData	0, Map_SS_Up,     Tile_Pal1, ArtTile_SS_Up_Down		; $29 - UP block
 id_SS_DOWN:		specialStageData	0, Map_SS_Down,   Tile_Pal1, ArtTile_SS_Up_Down		; $2A - DOWN block
 id_SS_R:		specialStageData	0, Map_SS_Shared, Tile_Pal2, ArtTile_SS_R_Block		; $2B - R block (idle)
@@ -71,7 +71,7 @@ id_SS_Glass4_Pink:	specialStageData	0, Map_SS_Glass,  Tile_Pal3, ArtTile_SS_Glas
 id_SS_R_Ani:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_R_Block		; $31 - R block (touched)
 id_SS_Bumper_Ani1:	specialStageData	1, Map_Bump,      Tile_Pal1, ArtTile_SS_Bumper		; $32 - bumper (touched 1)
 id_SS_Bumper_Ani2:	specialStageData	2, Map_Bump,      Tile_Pal1, ArtTile_SS_Bumper		; $33 - ''     (touched 2)
-id_SS_ZONE1:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Zone_1		; $34 - ZONE 1 block (unused)
+id_SS_ZONE1:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Zone_1		; $35 - ''   2 block (unused)
 id_SS_ZONE2:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Zone_2		; $35 - ''   2 block (unused)
 id_SS_ZONE3:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Zone_3		; $36 - ''   3 block (unused)
 id_SS_ZONE4:		specialStageData	0, Map_SS_Shared, Tile_Pal1, ArtTile_SS_Zone_4		; $37 - ''   4 block (unused)

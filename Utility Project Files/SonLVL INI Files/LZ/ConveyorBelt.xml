@@ -2,11 +2,27 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Conveyor Belt" Image="wheel">
   <Images>
     <ImageFromMappings id="wheel">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/LZ Wheel.kospm"/>
       <MapFile type="ASM" filename="../../_maps/LZ Conveyor.asm" frame="0" startpal="0"/>
     </ImageFromMappings>
     <ImageFromMappings id="platform">
       <ArtFile filename="../../_arts/artkospm/LZ Wheel.kospm"/>
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/LZ Wheel.compxm"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Conveyor.asm" frame="0" startpal="0"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="platform">
+      <ArtFile filename="../../_arts/artcompxm/LZ Wheel.compxm"/>
+=======
+      <ArtFile filename="../../_arts/artkospm/LZ Wheel.kospm"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Conveyor.asm" frame="0" startpal="0"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="platform">
+      <ArtFile filename="../../_arts/artkospm/LZ Wheel.kospm"/>
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/LZ Conveyor.asm" frame="4" startpal="2"/>
     </ImageFromMappings>
   </Images>

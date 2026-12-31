@@ -1201,9 +1201,9 @@ CharactersAssets:
 		dc.b	palid_Sonic
 		dc.b	palid_LZSonWater
 		dc.b	palid_SBZ3SonWat
-		dc.b	plcid_HUDSonic
+		dc.b	plcid_HUDTails
 
-		; Tails
+		; Knuckles
 		dc.l	Art_Knuckles
 		dc.l	Map__Knuckles
 		dc.l	KnucklesDynPLC
@@ -1211,7 +1211,7 @@ CharactersAssets:
 		dc.b	palid_Knuckles
 		dc.b	palid_LZSonWater
 		dc.b	palid_SBZ3SonWat
-		dc.b	plcid_HUDSonic
+		dc.b	plcid_HUDKnuckles
 ; ===========================================================================
 
 Asset_SonicArt:		equ	0
@@ -1265,6 +1265,7 @@ Tilemap_Cell:
 	include	"_inc/Decompression/Enigma Decompression.asm"
 	include	"_inc/Decompression/Kosinski Decompression.asm"
 	include	"_inc/Decompression/KosinskiPlus.asm"
+	include	"_inc/Decompression/ComperX.asm"
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -1276,7 +1277,7 @@ Tilemap_Cell:
 
 ; Update this equate if you change the UNDERLYING compression format
 ; to something other than Kosinski (e.g. KosPlusDec for Kosinski+ Moduled).
-PLC_Decompressor:	equ KosPlusDec
+PLC_Decompressor:	equ ComperXDec
 
 ; ---------------------------------------------------------------------------
 
@@ -2390,7 +2391,7 @@ CheckCheats:
 		addq.w	#1,(v_cheatcount2).w
 		tst.b	1(a2)
 		bne.s	.rts
-		move.b	#6,(v_emeralds).w		; Give all 6 chaos emeralds
+		move.b	#7,(v_emeralds).w		; Give all 7 chaos emeralds
 		move.b	#bgm_Emerald,d0			; Play the emerald jingle
 		bsr.w	QueueSound1
 		clr.w	(v_cheatcount2).w
@@ -4727,12 +4728,28 @@ ArtUnc_FireShield:	binclude	"_arts/artunc/Fire Shield.unc"
 ; Compressed graphics and mappings - Sega screen
 ; ---------------------------------------------------------------------------
 	if Revision=0
+<<<<<<< Updated upstream
 KosPM_SegaLogo:	binclude	"_arts/artkospm/Sega Logo (REV00).kospm" ; large Sega logo
+=======
+<<<<<<< HEAD
+KosPM_SegaLogo:	binclude	"_arts/artcomper/Sega Logo (REV00).compxm" ; large Sega logo
+=======
+KosPM_SegaLogo:	binclude	"_arts/artkospm/Sega Logo (REV00).kospm" ; large Sega logo
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV00).eni" ; large Sega logo (mappings)
 		even
 	else
+<<<<<<< Updated upstream
 KosPM_SegaLogo:	binclude	"_arts/artkospm/Sega Logo (REV01).kospm" ; large Sega logo
+=======
+<<<<<<< HEAD
+KosPM_SegaLogo:	binclude	"_arts/artcomper/Sega Logo (REV01).compxm" ; large Sega logo
+=======
+KosPM_SegaLogo:	binclude	"_arts/artkospm/Sega Logo (REV01).kospm" ; large Sega logo
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV01).eni" ; large Sega logo (mappings)
 		even
@@ -4743,6 +4760,7 @@ Eni_SegaLogo:	binclude	"tilemaps/Sega Logo (REV01).eni" ; large Sega logo (mappi
 ; ---------------------------------------------------------------------------
 Eni_Title:	binclude	"tilemaps/Title Screen.eni" ; title screen foreground (mappings)
 		even
+<<<<<<< Updated upstream
 KosPM_TitleFg:	binclude	"_arts/artkospm/Title Screen Foreground.kospm"
 		even
 Art_TitleSonic:	binclude	"_arts/artunc/Title Screen Sonic.unc"
@@ -4752,6 +4770,29 @@ KosPM_TitleTM:	binclude	"_arts/artkospm/Title Screen TM.kospm"
 Eni_JapNames:	binclude	"tilemaps/Hidden Japanese Credits.eni" ; Japanese credits (mappings)
 		even
 KosPM_JapNames:	binclude	"_arts/artkospm/Hidden Japanese Credits.kospm"
+=======
+<<<<<<< HEAD
+KosPM_TitleFg:	binclude	"_arts/artcomper/Title Screen Foreground.compxm"
+		even
+Art_TitleSonic:	binclude	"_arts/artunc/Title Screen Sonic.unc"
+		even
+KosPM_TitleTM:	binclude	"_arts/artcomper/Title Screen TM.compxm"
+		even
+Eni_JapNames:	binclude	"tilemaps/Hidden Japanese Credits.eni" ; Japanese credits (mappings)
+		even
+KosPM_JapNames:	binclude	"_arts/artcomper/Hidden Japanese Credits.compxm"
+=======
+KosPM_TitleFg:	binclude	"_arts/artkospm/Title Screen Foreground.kospm"
+		even
+Art_TitleSonic:	binclude	"_arts/artunc/Title Screen Sonic.unc"
+		even
+KosPM_TitleTM:	binclude	"_arts/artkospm/Title Screen TM.kospm"
+		even
+Eni_JapNames:	binclude	"tilemaps/Hidden Japanese Credits.eni" ; Japanese credits (mappings)
+		even
+KosPM_JapNames:	binclude	"_arts/artkospm/Hidden Japanese Credits.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Eni_LevelSelect:	binclude	"tilemaps/Level Select.eni"
 			even
@@ -4759,10 +4800,23 @@ Eni_LevelSelectIcons:	binclude	"tilemaps/Level Select Icons.eni"
 			even
 Eni_MenuBackground:	binclude	"tilemaps/Sonic and Miles animated background.eni"
 			even
+<<<<<<< Updated upstream
 KosPM_LevelSelectIcons:	binclude	"_arts/artkospm/Pictures in level preview box from level select.kospm"
 			even
 KosPM_MenuFont:		binclude	"_arts/artkospm/Standard font.kospm"
 			even
+=======
+<<<<<<< HEAD
+KosPM_LevelSelectIcons:	binclude	"_arts/artcomper/Pictures in level preview box from level select.compxm"
+			even
+KosPM_MenuFont:		binclude	"_arts/artcomper/Standard font.compxm"
+=======
+KosPM_LevelSelectIcons:	binclude	"_arts/artkospm/Pictures in level preview box from level select.kospm"
+			even
+KosPM_MenuFont:		binclude	"_arts/artkospm/Standard font.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+			even
+>>>>>>> Stashed changes
 Art_MenuBackground:	binclude	"_arts/artunc/Sonic and Miles animated background.unc"
 Art_MenuBackground_end:	even
 
@@ -4803,9 +4857,21 @@ Art_SpinDust:	binclude	"_arts/artunc/SpinDust.unc"
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
 	if (Revision=0)&(UnusedOptimization=0)
+<<<<<<< Updated upstream
 KosPM_Smoke:	binclude	"_arts/artkospm/Unused - Smoke.kospm"
 		even
 KosPM_SyzSparkle:	binclude	"_arts/artkospm/Unused - SYZ Sparkles.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Smoke:	binclude	"_arts/artcomper/Unused - Smoke.compxm"
+		even
+KosPM_SyzSparkle:	binclude	"_arts/artcomper/Unused - SYZ Sparkles.compxm"
+=======
+KosPM_Smoke:	binclude	"_arts/artkospm/Unused - Smoke.kospm"
+		even
+KosPM_SyzSparkle:	binclude	"_arts/artkospm/Unused - SYZ Sparkles.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 	endif
 
@@ -4819,6 +4885,7 @@ Art_Stars:	binclude	"_arts/artunc/Invincibility Stars.unc"
 Art_StarsEnd:		even
 
 	if (Revision=0)&(UnusedOptimization=0)
+<<<<<<< Updated upstream
 KosPM_LzSonic:	binclude	"_arts/artkospm/Unused - LZ Sonic.kospm" ; Sonic holding his breath
 		even
 KosPM_UnkFire:	binclude	"_arts/artkospm/Unused - Fireball.kospm" ; unused fireball
@@ -4826,6 +4893,25 @@ KosPM_UnkFire:	binclude	"_arts/artkospm/Unused - Fireball.kospm" ; unused fireba
 KosPM_Warp:	binclude	"_arts/artkospm/Unused - SStage Flash.kospm" ; entry to special stage flash
 		even
 KosPM_Goggle:	binclude	"_arts/artkospm/Unused - Goggles.kospm" ; unused goggles
+=======
+<<<<<<< HEAD
+KosPM_LzSonic:	binclude	"_arts/artcomper/Unused - LZ Sonic.compxm" ; Sonic holding his breath
+		even
+KosPM_UnkFire:	binclude	"_arts/artcomper/Unused - Fireball.compxm" ; unused fireball
+		even
+KosPM_Warp:	binclude	"_arts/artcomper/Unused - SStage Flash.compxm" ; entry to special stage flash
+		even
+KosPM_Goggle:	binclude	"_arts/artcomper/Unused - Goggles.compxm" ; unused goggles
+=======
+KosPM_LzSonic:	binclude	"_arts/artkospm/Unused - LZ Sonic.kospm" ; Sonic holding his breath
+		even
+KosPM_UnkFire:	binclude	"_arts/artkospm/Unused - Fireball.kospm" ; unused fireball
+		even
+KosPM_Warp:	binclude	"_arts/artkospm/Unused - SStage Flash.kospm" ; entry to special stage flash
+		even
+KosPM_Goggle:	binclude	"_arts/artkospm/Unused - Goggles.kospm" ; unused goggles
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 	endif
 
@@ -4838,6 +4924,7 @@ Art_SSWalls:	binclude	"_arts/artunc/Special Walls.unc" ; special stage walls (un
 		even
 Eni_SSBg1:	binclude	"tilemaps/SS Background 1.eni" ; special stage background (mappings)
 		even
+<<<<<<< Updated upstream
 KosPM_SSBgFish:	binclude	"_arts/artkospm/Special Birds & Fish.kospm" ; special stage birds and fish background
 		even
 Eni_SSBg2:	binclude	"tilemaps/SS Background 2.eni" ; special stage background (mappings)
@@ -4877,11 +4964,95 @@ KosPM_SSWBlock:	binclude	"_arts/artkospm/Special W.kospm" ; special stage W bloc
 KosPM_SSGlass:	binclude	"_arts/artkospm/Special Glass.kospm" ; special stage destroyable glass block
 		even
 KosPM_ResultEm:	binclude	"_arts/artkospm/Special Result Emeralds.kospm" ; chaos emeralds on special stage results screen
+=======
+<<<<<<< HEAD
+KosPM_SSBgFish:	binclude	"_arts/artcomper/Special Birds & Fish.compxm" ; special stage birds and fish background
+		even
+Eni_SSBg2:	binclude	"tilemaps/SS Background 2.eni" ; special stage background (mappings)
+		even
+KosPM_SSBgCloud:	binclude	"_arts/artcomper/Special Clouds.compxm" ; special stage clouds background
+		even
+KosPM_SSGOAL:	binclude	"_arts/artcomper/Special GOAL.compxm" ; special stage GOAL block
+		even
+KosPM_SSRBlock:	binclude	"_arts/artcomper/Special R.compxm" ; special stage R block
+		even
+KosPM_SS1UpBlock:	binclude	"_arts/artcomper/Special 1UP.compxm" ; special stage 1UP block
+		even
+KosPM_SSEmStars:	binclude	"_arts/artcomper/Special Emerald Twinkle.compxm" ; special stage stars from a collected emerald
+		even
+KosPM_SSRedWhite:	binclude	"_arts/artcomper/Special Red-White.compxm" ; special stage red/white block
+		even
+KosPM_SSZone1:	binclude	"_arts/artcomper/Special ZONE1.compxm" ; special stage ZONE1 block
+		even
+KosPM_SSZone2:	binclude	"_arts/artcomper/Special ZONE2.compxm" ; ZONE2 block
+		even
+KosPM_SSZone3:	binclude	"_arts/artcomper/Special ZONE3.compxm" ; ZONE3 block
+		even
+KosPM_SSZone4:	binclude	"_arts/artcomper/Special ZONE4.compxm" ; ZONE4 block
+		even
+KosPM_SSZone5:	binclude	"_arts/artcomper/Special ZONE5.compxm" ; ZONE5 block
+		even
+KosPM_SSZone6:	binclude	"_arts/artcomper/Special ZONE6.compxm" ; ZONE6 block
+		even
+KosPM_SSUpDown:	binclude	"_arts/artcomper/Special UP-DOWN.compxm" ; special stage UP/DOWN block
+		even
+KosPM_SSEmerald:	binclude	"_arts/artcomper/Special Emeralds.compxm" ; special stage chaos emeralds
+		even
+KosPM_SSGhost:	binclude	"_arts/artcomper/Special Ghost.compxm" ; special stage ghost block
+		even
+KosPM_SSWBlock:	binclude	"_arts/artcomper/Special W.compxm" ; special stage W block
+		even
+KosPM_SSGlass:	binclude	"_arts/artcomper/Special Glass.compxm" ; special stage destroyable glass block
+		even
+KosPM_ResultEm:	binclude	"_arts/artcomper/Special Result Emeralds.compxm" ; chaos emeralds on special stage results screen
+=======
+KosPM_SSBgFish:	binclude	"_arts/artkospm/Special Birds & Fish.kospm" ; special stage birds and fish background
+		even
+Eni_SSBg2:	binclude	"tilemaps/SS Background 2.eni" ; special stage background (mappings)
+		even
+KosPM_SSBgCloud:	binclude	"_arts/artkospm/Special Clouds.kospm" ; special stage clouds background
+		even
+KosPM_SSGOAL:	binclude	"_arts/artkospm/Special GOAL.kospm" ; special stage GOAL block
+		even
+KosPM_SSRBlock:	binclude	"_arts/artkospm/Special R.kospm" ; special stage R block
+		even
+KosPM_SS1UpBlock:	binclude	"_arts/artkospm/Special 1UP.kospm" ; special stage 1UP block
+		even
+KosPM_SSEmStars:	binclude	"_arts/artkospm/Special Emerald Twinkle.kospm" ; special stage stars from a collected emerald
+		even
+KosPM_SSRedWhite:	binclude	"_arts/artkospm/Special Red-White.kospm" ; special stage red/white block
+		even
+KosPM_SSZone1:	binclude	"_arts/artkospm/Special ZONE1.kospm" ; special stage ZONE1 block
+		even
+KosPM_SSZone2:	binclude	"_arts/artkospm/Special ZONE2.kospm" ; ZONE2 block
+		even
+KosPM_SSZone3:	binclude	"_arts/artkospm/Special ZONE3.kospm" ; ZONE3 block
+		even
+KosPM_SSZone4:	binclude	"_arts/artkospm/Special ZONE4.kospm" ; ZONE4 block
+		even
+KosPM_SSZone5:	binclude	"_arts/artkospm/Special ZONE5.kospm" ; ZONE5 block
+		even
+KosPM_SSZone6:	binclude	"_arts/artkospm/Special ZONE6.kospm" ; ZONE6 block
+		even
+KosPM_SSUpDown:	binclude	"_arts/artkospm/Special UP-DOWN.kospm" ; special stage UP/DOWN block
+		even
+KosPM_SSEmerald:	binclude	"_arts/artkospm/Special Emeralds.kospm" ; special stage chaos emeralds
+		even
+KosPM_SSGhost:	binclude	"_arts/artkospm/Special Ghost.kospm" ; special stage ghost block
+		even
+KosPM_SSWBlock:	binclude	"_arts/artkospm/Special W.kospm" ; special stage W block
+		even
+KosPM_SSGlass:	binclude	"_arts/artkospm/Special Glass.kospm" ; special stage destroyable glass block
+		even
+KosPM_ResultEm:	binclude	"_arts/artkospm/Special Result Emeralds.kospm" ; chaos emeralds on special stage results screen
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - GHZ stuff
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_Stalk:	binclude	"_arts/artkospm/GHZ Flower Stalk.kospm"
 		even
 KosPM_Swing:	binclude	"_arts/artkospm/GHZ Swinging Platform.kospm"
@@ -4909,11 +5080,71 @@ KosPM_PplRock:	binclude	"_arts/artkospm/GHZ Purple Rock.kospm"
 KosPM_GhzWall1:	binclude	"_arts/artkospm/GHZ Breakable Wall.kospm"
 		even
 KosPM_GhzWall2:	binclude	"_arts/artkospm/GHZ Edge Wall.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Stalk:	binclude	"_arts/artcomper/GHZ Flower Stalk.compxm"
+		even
+KosPM_Swing:	binclude	"_arts/artcomper/GHZ Swinging Platform.compxm"
+		even
+KosPM_Bridge:	binclude	"_arts/artcomper/GHZ Bridge.compxm"
+		even
+	if UnusedOptimization=0
+KosPM_GhzUnkBlock:binclude	"_arts/artcomper/Unused - GHZ Block.compxm"
+		even
+	endif
+KosPM_Ball:	binclude	"_arts/artcomper/GHZ Giant Ball.compxm"
+		even
+KosPM_SpeedBooster:	binclude	"_arts/artcomper/Speed booster.compxm"
+		even
+KosPM_Spikes:	binclude	"_arts/artcomper/Spikes.compxm"
+		even
+	if UnusedOptimization=0
+KosPM_GhzLog:	binclude	"_arts/artcomper/Unused - GHZ Log.compxm"
+		even
+	endif
+KosPM_SpikePole:	binclude	"_arts/artcomper/GHZ Spiked Log.compxm"
+		even
+KosPM_PplRock:	binclude	"_arts/artcomper/GHZ Purple Rock.compxm"
+		even
+KosPM_GhzWall1:	binclude	"_arts/artcomper/GHZ Breakable Wall.compxm"
+		even
+KosPM_GhzWall2:	binclude	"_arts/artcomper/GHZ Edge Wall.compxm"
+=======
+KosPM_Stalk:	binclude	"_arts/artkospm/GHZ Flower Stalk.kospm"
+		even
+KosPM_Swing:	binclude	"_arts/artkospm/GHZ Swinging Platform.kospm"
+		even
+KosPM_Bridge:	binclude	"_arts/artkospm/GHZ Bridge.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_GhzUnkBlock:binclude	"_arts/artkospm/Unused - GHZ Block.kospm"
+		even
+	endif
+KosPM_Ball:	binclude	"_arts/artkospm/GHZ Giant Ball.kospm"
+		even
+KosPM_SpeedBooster:	binclude	"_arts/artkospm/Speed booster.kospm"
+		even
+KosPM_Spikes:	binclude	"_arts/artkospm/Spikes.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_GhzLog:	binclude	"_arts/artkospm/Unused - GHZ Log.kospm"
+		even
+	endif
+KosPM_SpikePole:	binclude	"_arts/artkospm/GHZ Spiked Log.kospm"
+		even
+KosPM_PplRock:	binclude	"_arts/artkospm/GHZ Purple Rock.kospm"
+		even
+KosPM_GhzWall1:	binclude	"_arts/artkospm/GHZ Breakable Wall.kospm"
+		even
+KosPM_GhzWall2:	binclude	"_arts/artkospm/GHZ Edge Wall.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - LZ stuff
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_Splash:	binclude	"_arts/artkospm/LZ Water & Splashes.kospm"
 		even
 KosPM_LzSpikeBall:binclude	"_arts/artkospm/LZ Spiked Ball & Chain.kospm"
@@ -4943,11 +5174,75 @@ KosPM_LzPlatfm:	binclude	"_arts/artkospm/LZ Rising Platform.kospm"
 KosPM_Cork:	binclude	"_arts/artkospm/LZ Cork.kospm"
 		even
 KosPM_LzBlock1:	binclude	"_arts/artkospm/LZ 32x32 Block.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Splash:	binclude	"_arts/artcomper/LZ Water & Splashes.compxm"
+		even
+KosPM_LzSpikeBall:binclude	"_arts/artcomper/LZ Spiked Ball & Chain.compxm"
+		even
+KosPM_FlapDoor:	binclude	"_arts/artcomper/LZ Flapping Door.compxm"
+		even
+KosPM_Bubbles:	binclude	"_arts/artcomper/LZ Bubbles & Countdown.compxm"
+		even
+KosPM_LzBlock3:	binclude	"_arts/artcomper/LZ 32x16 Block.compxm"
+		even
+KosPM_LzDoor1:	binclude	"_arts/artcomper/LZ Vertical Door.compxm"
+		even
+KosPM_Harpoon:	binclude	"_arts/artcomper/LZ Harpoon.compxm"
+		even
+KosPM_LzPole:	binclude	"_arts/artcomper/LZ Breakable Pole.compxm"
+		even
+KosPM_LzDoor2:	binclude	"_arts/artcomper/LZ Horizontal Door.compxm"
+		even
+KosPM_LzWheel:	binclude	"_arts/artcomper/LZ Wheel.compxm"
+		even
+KosPM_Gargoyle:	binclude	"_arts/artcomper/LZ Gargoyle & Fireball.compxm"
+		even
+KosPM_LzBlock2:	binclude	"_arts/artcomper/LZ Blocks.compxm"
+		even
+KosPM_LzPlatfm:	binclude	"_arts/artcomper/LZ Rising Platform.compxm"
+		even
+KosPM_Cork:	binclude	"_arts/artcomper/LZ Cork.compxm"
+		even
+KosPM_LzBlock1:	binclude	"_arts/artcomper/LZ 32x32 Block.compxm"
+=======
+KosPM_Splash:	binclude	"_arts/artkospm/LZ Water & Splashes.kospm"
+		even
+KosPM_LzSpikeBall:binclude	"_arts/artkospm/LZ Spiked Ball & Chain.kospm"
+		even
+KosPM_FlapDoor:	binclude	"_arts/artkospm/LZ Flapping Door.kospm"
+		even
+KosPM_Bubbles:	binclude	"_arts/artkospm/LZ Bubbles & Countdown.kospm"
+		even
+KosPM_LzBlock3:	binclude	"_arts/artkospm/LZ 32x16 Block.kospm"
+		even
+KosPM_LzDoor1:	binclude	"_arts/artkospm/LZ Vertical Door.kospm"
+		even
+KosPM_Harpoon:	binclude	"_arts/artkospm/LZ Harpoon.kospm"
+		even
+KosPM_LzPole:	binclude	"_arts/artkospm/LZ Breakable Pole.kospm"
+		even
+KosPM_LzDoor2:	binclude	"_arts/artkospm/LZ Horizontal Door.kospm"
+		even
+KosPM_LzWheel:	binclude	"_arts/artkospm/LZ Wheel.kospm"
+		even
+KosPM_Gargoyle:	binclude	"_arts/artkospm/LZ Gargoyle & Fireball.kospm"
+		even
+KosPM_LzBlock2:	binclude	"_arts/artkospm/LZ Blocks.kospm"
+		even
+KosPM_LzPlatfm:	binclude	"_arts/artkospm/LZ Rising Platform.kospm"
+		even
+KosPM_Cork:	binclude	"_arts/artkospm/LZ Cork.kospm"
+		even
+KosPM_LzBlock1:	binclude	"_arts/artkospm/LZ 32x32 Block.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - MZ stuff
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_MzMetal:	binclude	"_arts/artkospm/MZ Metal Blocks.kospm"
 		even
 KosPM_MzSwitch:	binclude	"_arts/artkospm/MZ Switch.kospm"
@@ -4966,12 +5261,54 @@ KosPM_MzBlock:	binclude	"_arts/artkospm/MZ Green Pushable Block.kospm"
 		even
 	if UnusedOptimization=0
 KosPM_MzUnkBlock:	binclude	"_arts/artkospm/Unused - MZ Background.kospm"
+=======
+<<<<<<< HEAD
+KosPM_MzMetal:	binclude	"_arts/artcomper/MZ Metal Blocks.compxm"
+		even
+KosPM_MzSwitch:	binclude	"_arts/artcomper/MZ Switch.compxm"
+		even
+KosPM_MzGlass:	binclude	"_arts/artcomper/MZ Green Glass Block.compxm"
+		even
+	if UnusedOptimization=0
+KosPM_UnkGrass:	binclude	"_arts/artcomper/Unused - Grass.compxm"
+		even
+	endif
+KosPM_MzFire:	binclude	"_arts/artcomper/Fireballs.compxm"
+		even
+KosPM_Lava:	binclude	"_arts/artcomper/MZ Lava.compxm"
+		even
+KosPM_MzBlock:	binclude	"_arts/artcomper/MZ Green Pushable Block.compxm"
+		even
+	if UnusedOptimization=0
+KosPM_MzUnkBlock:	binclude	"_arts/artcomper/Unused - MZ Background.compxm"
+=======
+KosPM_MzMetal:	binclude	"_arts/artkospm/MZ Metal Blocks.kospm"
+		even
+KosPM_MzSwitch:	binclude	"_arts/artkospm/MZ Switch.kospm"
+		even
+KosPM_MzGlass:	binclude	"_arts/artkospm/MZ Green Glass Block.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_UnkGrass:	binclude	"_arts/artkospm/Unused - Grass.kospm"
+		even
+	endif
+KosPM_MzFire:	binclude	"_arts/artkospm/Fireballs.kospm"
+		even
+KosPM_Lava:	binclude	"_arts/artkospm/MZ Lava.kospm"
+		even
+KosPM_MzBlock:	binclude	"_arts/artkospm/MZ Green Pushable Block.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_MzUnkBlock:	binclude	"_arts/artkospm/Unused - MZ Background.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 	endif
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SLZ stuff
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_Seesaw:	binclude	"_arts/artkospm/SLZ Seesaw.kospm"
 		even
 KosPM_SlzSpike:	binclude	"_arts/artkospm/SLZ Little Spikeball.kospm"
@@ -4987,11 +5324,47 @@ KosPM_SlzSwing:	binclude	"_arts/artkospm/SLZ Swinging Platform.kospm"
 KosPM_SlzBlock:	binclude	"_arts/artkospm/SLZ 32x32 Block.kospm"
 		even
 KosPM_SlzCannon:	binclude	"_arts/artkospm/SLZ Cannon.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Seesaw:	binclude	"_arts/artcomper/SLZ Seesaw.compxm"
+		even
+KosPM_SlzSpike:	binclude	"_arts/artcomper/SLZ Little Spikeball.compxm"
+		even
+KosPM_Fan:	binclude	"_arts/artcomper/SLZ Fan.compxm"
+		even
+KosPM_SlzWall:	binclude	"_arts/artcomper/SLZ Breakable Wall.compxm"
+		even
+KosPM_Pylon:	binclude	"_arts/artcomper/SLZ Pylon.compxm"
+		even
+KosPM_SlzSwing:	binclude	"_arts/artcomper/SLZ Swinging Platform.compxm"
+		even
+KosPM_SlzBlock:	binclude	"_arts/artcomper/SLZ 32x32 Block.compxm"
+		even
+KosPM_SlzCannon:	binclude	"_arts/artcomper/SLZ Cannon.compxm"
+=======
+KosPM_Seesaw:	binclude	"_arts/artkospm/SLZ Seesaw.kospm"
+		even
+KosPM_SlzSpike:	binclude	"_arts/artkospm/SLZ Little Spikeball.kospm"
+		even
+KosPM_Fan:	binclude	"_arts/artkospm/SLZ Fan.kospm"
+		even
+KosPM_SlzWall:	binclude	"_arts/artkospm/SLZ Breakable Wall.kospm"
+		even
+KosPM_Pylon:	binclude	"_arts/artkospm/SLZ Pylon.kospm"
+		even
+KosPM_SlzSwing:	binclude	"_arts/artkospm/SLZ Swinging Platform.kospm"
+		even
+KosPM_SlzBlock:	binclude	"_arts/artkospm/SLZ 32x32 Block.kospm"
+		even
+KosPM_SlzCannon:	binclude	"_arts/artkospm/SLZ Cannon.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SYZ stuff
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_Bumper:	binclude	"_arts/artkospm/SYZ Bumper.kospm"
 		even
 KosPM_SyzSpike2:	binclude	"_arts/artkospm/SYZ Small Spikeball.kospm"
@@ -4999,11 +5372,31 @@ KosPM_SyzSpike2:	binclude	"_arts/artkospm/SYZ Small Spikeball.kospm"
 KosPM_LzSwitch:	binclude	"_arts/artkospm/Switch.kospm"
 		even
 KosPM_SyzSpike1:	binclude	"_arts/artkospm/SYZ Large Spikeball.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Bumper:	binclude	"_arts/artcomper/SYZ Bumper.compxm"
+		even
+KosPM_SyzSpike2:	binclude	"_arts/artcomper/SYZ Small Spikeball.compxm"
+		even
+KosPM_LzSwitch:	binclude	"_arts/artcomper/Switch.compxm"
+		even
+KosPM_SyzSpike1:	binclude	"_arts/artcomper/SYZ Large Spikeball.compxm"
+=======
+KosPM_Bumper:	binclude	"_arts/artkospm/SYZ Bumper.kospm"
+		even
+KosPM_SyzSpike2:	binclude	"_arts/artkospm/SYZ Small Spikeball.kospm"
+		even
+KosPM_LzSwitch:	binclude	"_arts/artkospm/Switch.kospm"
+		even
+KosPM_SyzSpike1:	binclude	"_arts/artkospm/SYZ Large Spikeball.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - SBZ stuff
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_SbzWheel1:	binclude	"_arts/artkospm/SBZ Running Disc.kospm"
 		even
 KosPM_SbzWheel2:	binclude	"_arts/artkospm/SBZ Junction Wheel.kospm"
@@ -5031,11 +5424,71 @@ KosPM_SlideFloor:	binclude	"_arts/artkospm/SBZ Sliding Floor Trap.kospm"
 KosPM_SbzDoor2:	binclude	"_arts/artkospm/SBZ Large Horizontal Door.kospm"
 		even
 KosPM_Girder:	binclude	"_arts/artkospm/SBZ Crushing Girder.kospm"
+=======
+<<<<<<< HEAD
+KosPM_SbzWheel1:	binclude	"_arts/artcomper/SBZ Running Disc.compxm"
+		even
+KosPM_SbzWheel2:	binclude	"_arts/artcomper/SBZ Junction Wheel.compxm"
+		even
+KosPM_Cutter:	binclude	"_arts/artcomper/SBZ Pizza Cutter.compxm"
+		even
+KosPM_Stomper:	binclude	"_arts/artcomper/SBZ Stomper.compxm"
+		even
+KosPM_SpinPform:	binclude	"_arts/artcomper/SBZ Spinning Platform.compxm"
+		even
+KosPM_TrapDoor:	binclude	"_arts/artcomper/SBZ Trapdoor.compxm"
+		even
+KosPM_SbzFloor:	binclude	"_arts/artcomper/SBZ Collapsing Floor.compxm"
+		even
+KosPM_Electric:	binclude	"_arts/artcomper/SBZ Electrocuter.compxm"
+		even
+KosPM_SbzBlock:	binclude	"_arts/artcomper/SBZ Vanishing Block.compxm"
+		even
+KosPM_FlamePipe:	binclude	"_arts/artcomper/SBZ Flaming Pipe.compxm"
+		even
+KosPM_SbzDoor1:	binclude	"_arts/artcomper/SBZ Small Vertical Door.compxm"
+		even
+KosPM_SlideFloor:	binclude	"_arts/artcomper/SBZ Sliding Floor Trap.compxm"
+		even
+KosPM_SbzDoor2:	binclude	"_arts/artcomper/SBZ Large Horizontal Door.compxm"
+		even
+KosPM_Girder:	binclude	"_arts/artcomper/SBZ Crushing Girder.compxm"
+=======
+KosPM_SbzWheel1:	binclude	"_arts/artkospm/SBZ Running Disc.kospm"
+		even
+KosPM_SbzWheel2:	binclude	"_arts/artkospm/SBZ Junction Wheel.kospm"
+		even
+KosPM_Cutter:	binclude	"_arts/artkospm/SBZ Pizza Cutter.kospm"
+		even
+KosPM_Stomper:	binclude	"_arts/artkospm/SBZ Stomper.kospm"
+		even
+KosPM_SpinPform:	binclude	"_arts/artkospm/SBZ Spinning Platform.kospm"
+		even
+KosPM_TrapDoor:	binclude	"_arts/artkospm/SBZ Trapdoor.kospm"
+		even
+KosPM_SbzFloor:	binclude	"_arts/artkospm/SBZ Collapsing Floor.kospm"
+		even
+KosPM_Electric:	binclude	"_arts/artkospm/SBZ Electrocuter.kospm"
+		even
+KosPM_SbzBlock:	binclude	"_arts/artkospm/SBZ Vanishing Block.kospm"
+		even
+KosPM_FlamePipe:	binclude	"_arts/artkospm/SBZ Flaming Pipe.kospm"
+		even
+KosPM_SbzDoor1:	binclude	"_arts/artkospm/SBZ Small Vertical Door.kospm"
+		even
+KosPM_SlideFloor:	binclude	"_arts/artkospm/SBZ Sliding Floor Trap.kospm"
+		even
+KosPM_SbzDoor2:	binclude	"_arts/artkospm/SBZ Large Horizontal Door.kospm"
+		even
+KosPM_Girder:	binclude	"_arts/artkospm/SBZ Crushing Girder.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - enemies
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_BallHog:	binclude	"_arts/artkospm/Enemy Ball Hog.kospm"
 		even
 KosPM_Crabmeat:	binclude	"_arts/artkospm/Enemy Crabmeat.kospm"
@@ -5071,11 +5524,87 @@ KosPM_Bomb:	binclude	"_arts/artkospm/Enemy Bomb.kospm"
 KosPM_Orbinaut:	binclude	"_arts/artkospm/Enemy Orbinaut.kospm"
 		even
 KosPM_Cater:	binclude	"_arts/artkospm/Enemy Caterkiller.kospm"
+=======
+<<<<<<< HEAD
+KosPM_BallHog:	binclude	"_arts/artcomper/Enemy Ball Hog.compxm"
+		even
+KosPM_Crabmeat:	binclude	"_arts/artcomper/Enemy Crabmeat.compxm"
+		even
+KosPM_Buzz:	binclude	"_arts/artcomper/Enemy Buzz Bomber.compxm"
+		even
+	if UnusedOptimization=0
+KosPM_UnkExplode:	binclude	"_arts/artcomper/Unused - Explosion.compxm"
+		even
+	endif
+KosPM_Burrobot:	binclude	"_arts/artcomper/Enemy Burrobot.compxm"
+		even
+KosPM_Chopper:	binclude	"_arts/artcomper/Enemy Chopper.compxm"
+		even
+KosPM_Jaws:	binclude	"_arts/artcomper/Enemy Jaws.compxm"
+		even
+KosPM_Roller:	binclude	"_arts/artcomper/Enemy Roller.compxm"
+		even
+KosPM_Motobug:	binclude	"_arts/artcomper/Enemy Motobug.compxm"
+		even
+KosPM_Newtron:	binclude	"_arts/artcomper/Enemy Newtron.compxm"
+		even
+KosPM_Yadrin:	binclude	"_arts/artcomper/Enemy Yadrin.compxm"
+		even
+KosPM_Basaran:	binclude	"_arts/artcomper/Enemy Basaran.compxm"
+		even
+	if UnusedOptimization=0
+KosPM_Splats:	binclude	"_arts/artcomper/Enemy Splats.compxm"
+		even
+	endif
+KosPM_Bomb:	binclude	"_arts/artcomper/Enemy Bomb.compxm"
+		even
+KosPM_Orbinaut:	binclude	"_arts/artcomper/Enemy Orbinaut.compxm"
+		even
+KosPM_Cater:	binclude	"_arts/artcomper/Enemy Caterkiller.compxm"
+=======
+KosPM_BallHog:	binclude	"_arts/artkospm/Enemy Ball Hog.kospm"
+		even
+KosPM_Crabmeat:	binclude	"_arts/artkospm/Enemy Crabmeat.kospm"
+		even
+KosPM_Buzz:	binclude	"_arts/artkospm/Enemy Buzz Bomber.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_UnkExplode:	binclude	"_arts/artkospm/Unused - Explosion.kospm"
+		even
+	endif
+KosPM_Burrobot:	binclude	"_arts/artkospm/Enemy Burrobot.kospm"
+		even
+KosPM_Chopper:	binclude	"_arts/artkospm/Enemy Chopper.kospm"
+		even
+KosPM_Jaws:	binclude	"_arts/artkospm/Enemy Jaws.kospm"
+		even
+KosPM_Roller:	binclude	"_arts/artkospm/Enemy Roller.kospm"
+		even
+KosPM_Motobug:	binclude	"_arts/artkospm/Enemy Motobug.kospm"
+		even
+KosPM_Newtron:	binclude	"_arts/artkospm/Enemy Newtron.kospm"
+		even
+KosPM_Yadrin:	binclude	"_arts/artkospm/Enemy Yadrin.kospm"
+		even
+KosPM_Basaran:	binclude	"_arts/artkospm/Enemy Basaran.kospm"
+		even
+	if UnusedOptimization=0
+KosPM_Splats:	binclude	"_arts/artkospm/Enemy Splats.kospm"
+		even
+	endif
+KosPM_Bomb:	binclude	"_arts/artkospm/Enemy Bomb.kospm"
+		even
+KosPM_Orbinaut:	binclude	"_arts/artkospm/Enemy Orbinaut.kospm"
+		even
+KosPM_Cater:	binclude	"_arts/artkospm/Enemy Caterkiller.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - various
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_TitleCard:	binclude	"_arts/artkospm/Title Cards.kospm"
 		even
 KosPM_Hud:	binclude	"_arts/artkospm/HUD.kospm" ; HUD (rings, time, score)
@@ -5107,19 +5636,103 @@ KosPM_Lamp:	binclude	"_arts/artkospm/Lamppost.kospm"
 Art_BigFlash:	binclude	"_arts/artunc/Giant Ring Flash.unc"
 		even
 KosPM_Bonus:	binclude	"_arts/artkospm/Hidden Bonuses.kospm" ; hidden bonuses at end of a level
+=======
+<<<<<<< HEAD
+KosPM_TitleCard:	binclude	"_arts/artcomper/Title Cards.compxm"
+		even
+KosPM_Hud:	binclude	"_arts/artcomper/HUD.compxm" ; HUD (rings, time, score)
+		even
+KosPM_Lives:	binclude	"_arts/artcomper/HUD - Life Counter Icon.compxm"
+		even
+KosPM_TailsLives:	binclude	"_arts/artcomper/HUD - Tails Life Counter Icon.compxm"
+		even
+KosPM_KnucklesLives:	binclude	"_arts/artcomper/HUD - Knuckles Life Counter Icon.compxm"
+		even
+Art_Ring:	binclude	"_arts/artunc/Rings.unc"
+		even
+KosPM_Sparkles:	binclude	"_arts/artcomper/Ring Sparkles.compxm"
+		even
+KosPM_Monitors:	binclude	"_arts/artcomper/Monitors.compxm"
+		even
+KosPM_Explode:	binclude	"_arts/artcomper/Explosion.compxm"
+		even
+KosPM_ExplodeBoss: binclude	"_arts/artcomper/Explosion - Boss.compxm"
+		 even
+Art_Points:	binclude	"_arts/artunc/Points.unc" ; points from destroyed enemy or object
+		even
+KosPM_GameOver:	binclude	"_arts/artcomper/Game Over.compxm" ; game over / time over
+		even
+KosPM_HSpring:	binclude	"_arts/artcomper/Spring Horizontal.compxm"
+		even
+KosPM_VSpring:	binclude	"_arts/artcomper/Spring Vertical.compxm"
+		even
+Art_SignPost:	binclude	"_arts/artunc/Signpost.unc" ; end of level signpost
+		even
+KosPM_Lamp:	binclude	"_arts/artcomper/Lamppost.compxm"
+		even
+Art_BigFlash:	binclude	"_arts/artunc/Giant Ring Flash.unc"
+		even
+KosPM_Bonus:	binclude	"_arts/artcomper/Hidden Bonuses.compxm" ; hidden bonuses at end of a level
+=======
+KosPM_TitleCard:	binclude	"_arts/artkospm/Title Cards.kospm"
+		even
+KosPM_Hud:	binclude	"_arts/artkospm/HUD.kospm" ; HUD (rings, time, score)
+		even
+KosPM_Lives:	binclude	"_arts/artkospm/HUD - Life Counter Icon.kospm"
+		even
+Art_Ring:	binclude	"_arts/artunc/Rings.unc"
+		even
+KosPM_Sparkles:	binclude	"_arts/artkospm/Ring Sparkles.kospm"
+		even
+KosPM_Monitors:	binclude	"_arts/artkospm/Monitors.kospm"
+		even
+KosPM_Explode:	binclude	"_arts/artkospm/Explosion.kospm"
+		even
+KosPM_ExplodeBoss: binclude	"_arts/artkospm/Explosion - Boss.kospm"
+		 even
+Art_Points:	binclude	"_arts/artunc/Points.unc" ; points from destroyed enemy or object
+		even
+KosPM_GameOver:	binclude	"_arts/artkospm/Game Over.kospm" ; game over / time over
+		even
+KosPM_HSpring:	binclude	"_arts/artkospm/Spring Horizontal.kospm"
+		even
+KosPM_VSpring:	binclude	"_arts/artkospm/Spring Vertical.kospm"
+		even
+Art_SignPost:	binclude	"_arts/artunc/Signpost.unc" ; end of level signpost
+		even
+KosPM_Lamp:	binclude	"_arts/artkospm/Lamppost.kospm"
+		even
+Art_BigFlash:	binclude	"_arts/artunc/Giant Ring Flash.unc"
+		even
+KosPM_Bonus:	binclude	"_arts/artkospm/Hidden Bonuses.kospm" ; hidden bonuses at end of a level
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - continue screen
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_ContSonic:	binclude	"_arts/artkospm/Continue Screen Sonic.kospm"
 		even
 KosPM_MiniSonic:	binclude	"_arts/artkospm/Continue Screen Stuff.kospm"
+=======
+<<<<<<< HEAD
+KosPM_ContSonic:	binclude	"_arts/artcomper/Continue Screen Sonic.compxm"
+		even
+KosPM_MiniSonic:	binclude	"_arts/artcomper/Continue Screen Stuff.compxm"
+=======
+KosPM_ContSonic:	binclude	"_arts/artkospm/Continue Screen Sonic.kospm"
+		even
+KosPM_MiniSonic:	binclude	"_arts/artkospm/Continue Screen Stuff.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - animals
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_Rabbit:	binclude	"_arts/artkospm/Animal Rabbit.kospm"
 		even
 KosPM_Chicken:	binclude	"_arts/artkospm/Animal Chicken.kospm"
@@ -5133,6 +5746,37 @@ KosPM_Pig:	binclude	"_arts/artkospm/Animal Pig.kospm"
 KosPM_Flicky:	binclude	"_arts/artkospm/Animal Flicky.kospm"
 		even
 KosPM_Squirrel:	binclude	"_arts/artkospm/Animal Squirrel.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Rabbit:	binclude	"_arts/artcomper/Animal Rabbit.compxm"
+		even
+KosPM_Chicken:	binclude	"_arts/artcomper/Animal Chicken.compxm"
+		even
+KosPM_Penguin:	binclude	"_arts/artcomper/Animal Penguin.compxm"
+		even
+KosPM_Seal:	binclude	"_arts/artcomper/Animal Seal.compxm"
+		even
+KosPM_Pig:	binclude	"_arts/artcomper/Animal Pig.compxm"
+		even
+KosPM_Flicky:	binclude	"_arts/artcomper/Animal Flicky.compxm"
+		even
+KosPM_Squirrel:	binclude	"_arts/artcomper/Animal Squirrel.compxm"
+=======
+KosPM_Rabbit:	binclude	"_arts/artkospm/Animal Rabbit.kospm"
+		even
+KosPM_Chicken:	binclude	"_arts/artkospm/Animal Chicken.kospm"
+		even
+KosPM_Penguin:	binclude	"_arts/artkospm/Animal Penguin.kospm"
+		even
+KosPM_Seal:	binclude	"_arts/artkospm/Animal Seal.kospm"
+		even
+KosPM_Pig:	binclude	"_arts/artkospm/Animal Pig.kospm"
+		even
+KosPM_Flicky:	binclude	"_arts/artkospm/Animal Flicky.kospm"
+		even
+KosPM_Squirrel:	binclude	"_arts/artkospm/Animal Squirrel.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
@@ -5140,28 +5784,60 @@ KosPM_Squirrel:	binclude	"_arts/artkospm/Animal Squirrel.kospm"
 ; ---------------------------------------------------------------------------
 Blk16_Title:	binclude	"map16/Title.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_Title:	binclude	"_arts/artkospm/8x8 - Title.kospm"	; Title screen patterns
+=======
+<<<<<<< HEAD
+KosPM_Title:	binclude	"_arts/artcomper/8x8 - Title.compxm"	; Title screen patterns
+=======
+KosPM_Title:	binclude	"_arts/artkospm/8x8 - Title.kospm"	; Title screen patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_Title:	binclude	"map256/Title.unc"
 		even
 
 Blk16_GHZ:	binclude	"map16/GHZ.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_GHZ:	binclude	"_arts/artkospm/8x8 - GHZ.kospm"	; GHZ patterns
+=======
+<<<<<<< HEAD
+KosPM_GHZ:	binclude	"_arts/artcomper/8x8 - GHZ.compxm"	; GHZ patterns
+=======
+KosPM_GHZ:	binclude	"_arts/artkospm/8x8 - GHZ.kospm"	; GHZ patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_GHZ:	binclude	"map256/GHZ.unc"
 		even
 
 Blk16_LZ:	binclude	"map16/LZ.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_LZ:		binclude	"_arts/artkospm/8x8 - LZ.kospm" ; LZ primary patterns
+=======
+<<<<<<< HEAD
+KosPM_LZ:		binclude	"_arts/artcomper/8x8 - LZ.compxm" ; LZ primary patterns
+=======
+KosPM_LZ:		binclude	"_arts/artkospm/8x8 - LZ.kospm" ; LZ primary patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_LZ:	binclude	"map256/LZ.unc"
 		even
 
 Blk16_MZ:	binclude	"map16/MZ.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_MZ:		binclude	"_arts/artkospm/8x8 - MZ.kospm" ; MZ primary patterns
+=======
+<<<<<<< HEAD
+KosPM_MZ:		binclude	"_arts/artcomper/8x8 - MZ.compxm" ; MZ primary patterns
+=======
+KosPM_MZ:		binclude	"_arts/artkospm/8x8 - MZ.kospm" ; MZ primary patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_MZ:
 	if Revision=0
@@ -5174,21 +5850,45 @@ Blk256_MZ:
 
 Blk16_SLZ:	binclude	"map16/SLZ.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_SLZ:	binclude	"_arts/artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
+=======
+<<<<<<< HEAD
+KosPM_SLZ:	binclude	"_arts/artcomper/8x8 - SLZ.compxm" ; SLZ primary patterns
+=======
+KosPM_SLZ:	binclude	"_arts/artkospm/8x8 - SLZ.kospm" ; SLZ primary patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_SLZ:	binclude	"map256/SLZ.unc"
 		even
 
 Blk16_SYZ:	binclude	"map16/SYZ.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_SYZ:	binclude	"_arts/artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
+=======
+<<<<<<< HEAD
+KosPM_SYZ:	binclude	"_arts/artcomper/8x8 - SYZ.compxm" ; SYZ primary patterns
+=======
+KosPM_SYZ:	binclude	"_arts/artkospm/8x8 - SYZ.kospm" ; SYZ primary patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_SYZ:	binclude	"map256/SYZ.unc"
 		even
 
 Blk16_SBZ:	binclude	"map16/SBZ.unc"
 		even
+<<<<<<< Updated upstream
 KosPM_SBZ:	binclude	"_arts/artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
+=======
+<<<<<<< HEAD
+KosPM_SBZ:	binclude	"_arts/artcomper/8x8 - SBZ.compxm" ; SBZ primary patterns
+=======
+KosPM_SBZ:	binclude	"_arts/artkospm/8x8 - SBZ.kospm" ; SBZ primary patterns
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 Blk256_SBZ:
 	if Revision=0
@@ -5202,6 +5902,7 @@ Blk256_SBZ:
 ; ---------------------------------------------------------------------------
 ; Compressed graphics - bosses and ending sequence
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 KosPM_Eggman:	binclude	"_arts/artkospm/Boss - Main.kospm"
 		even
 KosPM_Weapons:	binclude	"_arts/artkospm/Boss - Weapons.kospm"
@@ -5225,10 +5926,62 @@ KosPM_TryAgain:	binclude	"_arts/artkospm/Ending - Try Again.kospm"
 	if (Revision=0)&(UnusedOptimization=0)
 KosPM_EndEggman:
 		binclude	"_arts/artkospm/Unused - Eggman Ending.kospm"
+=======
+<<<<<<< HEAD
+KosPM_Eggman:	binclude	"_arts/artcomper/Boss - Main.compxm"
+		even
+KosPM_Weapons:	binclude	"_arts/artcomper/Boss - Weapons.compxm"
+		even
+KosPM_Prison:	binclude	"_arts/artcomper/Prison Capsule.compxm"
+		even
+KosPM_Sbz2Eggman:	binclude	"_arts/artcomper/Boss - Eggman in SBZ2 & FZ.compxm"
+		even
+KosPM_FzBoss:	binclude	"_arts/artcomper/Boss - Final Zone.compxm"
+		even
+KosPM_FzEggman:	binclude	"_arts/artcomper/Boss - Eggman after FZ Fight.compxm"
+		even
+KosPM_Exhaust:	binclude	"_arts/artcomper/Boss - Exhaust Flame.compxm"
+		even
+KosPM_EndEm:	binclude	"_arts/artcomper/Ending - Emeralds.compxm"
+		even
+KosPM_EndSonic:	binclude	"_arts/artcomper/Ending - Sonic.compxm"
+		even
+KosPM_TryAgain:	binclude	"_arts/artcomper/Ending - Try Again.compxm"
+		even
+	if (Revision=0)&(UnusedOptimization=0)
+KosPM_EndEggman:
+		binclude	"_arts/artcomper/Unused - Eggman Ending.compxm"
+=======
+KosPM_Eggman:	binclude	"_arts/artkospm/Boss - Main.kospm"
+		even
+KosPM_Weapons:	binclude	"_arts/artkospm/Boss - Weapons.kospm"
+		even
+KosPM_Prison:	binclude	"_arts/artkospm/Prison Capsule.kospm"
+		even
+KosPM_Sbz2Eggman:	binclude	"_arts/artkospm/Boss - Eggman in SBZ2 & FZ.kospm"
+		even
+KosPM_FzBoss:	binclude	"_arts/artkospm/Boss - Final Zone.kospm"
+		even
+KosPM_FzEggman:	binclude	"_arts/artkospm/Boss - Eggman after FZ Fight.kospm"
+		even
+KosPM_Exhaust:	binclude	"_arts/artkospm/Boss - Exhaust Flame.kospm"
+		even
+KosPM_EndEm:	binclude	"_arts/artkospm/Ending - Emeralds.kospm"
+		even
+KosPM_EndSonic:	binclude	"_arts/artkospm/Ending - Sonic.kospm"
+		even
+KosPM_TryAgain:	binclude	"_arts/artkospm/Ending - Try Again.kospm"
+		even
+	if (Revision=0)&(UnusedOptimization=0)
+KosPM_EndEggman:
+		binclude	"_arts/artkospm/Unused - Eggman Ending.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 	endif
 Art_EndFlowers:	binclude	"_arts/artunc/Flowers at Ending.unc" ; ending sequence animated flowers
 		even
+<<<<<<< Updated upstream
 KosPM_EndFlower:	binclude	"_arts/artkospm/Ending - Flowers.kospm"
 		even
 KosPM_CreditText:	binclude	"_arts/artkospm/Ending - Credits.kospm"
@@ -5236,6 +5989,25 @@ KosPM_CreditText:	binclude	"_arts/artkospm/Ending - Credits.kospm"
 KosPM_NewCredits:	binclude	"_arts/artkospm/Credits-16x16.kospm"
 		even
 KosPM_EndStH:	binclude	"_arts/artkospm/Ending - StH Logo.kospm"
+=======
+<<<<<<< HEAD
+KosPM_EndFlower:	binclude	"_arts/artcomper/Ending - Flowers.compxm"
+		even
+KosPM_CreditText:	binclude	"_arts/artcomper/Ending - Credits.compxm"
+		even
+KosPM_NewCredits:	binclude	"_arts/artcomper/Credits-16x16.compxm"
+		even
+KosPM_EndStH:	binclude	"_arts/artcomper/Ending - StH Logo.compxm"
+=======
+KosPM_EndFlower:	binclude	"_arts/artkospm/Ending - Flowers.kospm"
+		even
+KosPM_CreditText:	binclude	"_arts/artkospm/Ending - Credits.kospm"
+		even
+KosPM_NewCredits:	binclude	"_arts/artkospm/Credits-16x16.kospm"
+		even
+KosPM_EndStH:	binclude	"_arts/artkospm/Ending - StH Logo.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		even
 
 ; ---------------------------------------------------------------------------
@@ -5297,6 +6069,8 @@ SS_5:		binclude	"sslayout/5 (REV01).eni"
 SS_6:		binclude	"sslayout/6 (REV01).eni"
 		even
 	endif
+SS_7:		binclude	"sslayout/7.eni"
+		even
 
 ; ---------------------------------------------------------------------------
 ; Animated uncompressed graphics
@@ -5452,7 +6226,15 @@ Level_EndUnk:	dc.l 0
 Art_BigRing:	binclude	"_arts/artunc/Giant Ring.unc"
 Art_BigRing_size:	equ	*-Art_BigRing
 		even
+<<<<<<< Updated upstream
 KosPM_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.kospm"
+=======
+<<<<<<< HEAD
+KosPM_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.compxm"
+=======
+KosPM_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.kospm"
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
                 even
 Eni_NewDaysSplash:   binclude        "NewDaysSplash/NewDaysSplash.eni"
                 even

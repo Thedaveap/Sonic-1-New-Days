@@ -13,9 +13,21 @@ namespace S1ObjectDefinitions.SBZ
 
 		public override void Init(ObjectData data)
 		{
+<<<<<<< Updated upstream
 			imgwreckingball = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artkospm/GHZ Giant Ball.kospm", CompressionType.KosinskiPlusM), "../../_maps/GHZ Ball.asm", 1, 2);
 			for (int i = 0; i < labels.Length; i++)
 				imgs.Add(ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artkospm/SYZ Large Spikeball.kospm", CompressionType.KosinskiPlusM), "../../_maps/Big Spiked Ball.asm", labels[i], i == 2 ? 2 : 0));
+=======
+<<<<<<< HEAD
+			imgwreckingball = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artcompxm/GHZ Giant Ball.compxm", CompressionType.KosinskiPlusM), "../../_maps/GHZ Ball.asm", 1, 2);
+			for (int i = 0; i < labels.Length; i++)
+				imgs.Add(ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artcompxm/SYZ Large Spikeball.compxm", CompressionType.KosinskiPlusM), "../../_maps/Big Spiked Ball.asm", labels[i], i == 2 ? 2 : 0));
+=======
+			imgwreckingball = ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artkospm/GHZ Giant Ball.kospm", CompressionType.KosinskiPlusM), "../../_maps/GHZ Ball.asm", 1, 2);
+			for (int i = 0; i < labels.Length; i++)
+				imgs.Add(ObjectHelper.MapASMToBmp(ObjectHelper.OpenArtFile("../../_arts/artkospm/SYZ Large Spikeball.kospm", CompressionType.KosinskiPlusM), "../../_maps/Big Spiked Ball.asm", labels[i], i == 2 ? 2 : 0));
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

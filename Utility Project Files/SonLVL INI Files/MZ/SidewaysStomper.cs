@@ -12,9 +12,21 @@ namespace S1ObjectDefinitions.MZ
 
 		public override void Init(ObjectData data)
 		{
+<<<<<<< Updated upstream
 			byte[] blocks = ObjectHelper.OpenArtFile("../../_arts/artkospm/MZ Metal Blocks.kospm", CompressionType.KosinskiPlusM);
 			byte[] padding = new byte[0x4360-blocks.Length];
 			byte[] spikes = ObjectHelper.OpenArtFile("../../_arts/artkospm/Spikes.kospm", CompressionType.KosinskiPlusM);
+=======
+<<<<<<< HEAD
+			byte[] blocks = ObjectHelper.OpenArtFile("../../_arts/artcompxm/MZ Metal Blocks.compxm", CompressionType.KosinskiPlusM);
+			byte[] padding = new byte[0x4360-blocks.Length];
+			byte[] spikes = ObjectHelper.OpenArtFile("../../_arts/artcompxm/Spikes.compxm", CompressionType.KosinskiPlusM);
+=======
+			byte[] blocks = ObjectHelper.OpenArtFile("../../_arts/artkospm/MZ Metal Blocks.kospm", CompressionType.KosinskiPlusM);
+			byte[] padding = new byte[0x4360-blocks.Length];
+			byte[] spikes = ObjectHelper.OpenArtFile("../../_arts/artkospm/Spikes.kospm", CompressionType.KosinskiPlusM);
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 			List<byte> tmpArtFile = new List<byte>();
 			tmpArtFile.AddRange(blocks);
 			tmpArtFile.AddRange(padding);

@@ -2,7 +2,15 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Fireball Spawner" Image="fireball" Debug="true">
   <Images>
     <ImageFromMappings id="fireball">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/Fireballs.kospm" />
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/Fireballs.compxm" />
+=======
+      <ArtFile filename="../../_arts/artkospm/Fireballs.kospm" />
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/Fireballs.asm" frame="1" startpal="0" />
     </ImageFromMappings>
   </Images>

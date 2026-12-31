@@ -663,24 +663,24 @@ SonicSS_NoContinue:
 ; ===========================================================================
 
 ; Obj09_Chk1Up:
-SonicSS_Chk1Up:
-		cmpi.b	#id_SS_1Up,d4				; is the item an extra life?
-		bne.s	SonicSS_ChkEmerald			; if not, branch
-
+SonicSS_Chk1Up:	; no longer the 1-UP, this is now the 7th emerald!
+		cmpi.b	#$28,d4		; is the item the hackishly copied emerald?
+		bne.s	SonicSS_ChkEmerald
 		bsr.w	SS_FindFreeAnimationSlot		; find a free animation slot
-		bne.s	SonicSS_Get1Up				; if none are free, branch
-		_move.b	#3,ss_ani_id(a2)			; set to SS_Ani1Up
-		move.l	a1,ss_ani_block(a2)			; store address of this block for animation
+		bne.s	SonicSS_GetEmer2
+		move.b	#5,(a2)
+		move.l	a1,4(a2)
 
-; Obj09_Get1Up:
-SonicSS_Get1Up:
-		addq.b	#1,(v_lives).w				; add 1 to number of lives
-		addq.b	#1,(f_lifecount).w			; update the lives counter
-		move.w	#bgm_ExtraLife,d0			; set extra life music
-		jsr	(QueueSound1).l				; play it
-
-		moveq	#0,d4					; regular item
-		rts						; return
+SonicSS_GetEmer2:
+		cmpi.b	#7,(v_emeralds).w ; do you have all the emeralds?
+		beq.s	SonicSS_NoEmerald	; if yes, branch
+		moveq	#7-1,d4
+		moveq	#0,d0
+		move.b	(v_emeralds).w,d0
+		lea	(v_emldlist).w,a2
+		move.b	d4,(a2,d0.w)
+		addq.b	#1,(v_emeralds).w ; add 1 to number of emeralds
+		bra.s	SonicSS_NoEmerald
 ; ===========================================================================
 
 ; Obj09_ChkEmer:

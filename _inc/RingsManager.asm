@@ -19,7 +19,15 @@
 ; The format for the sparkle animation is [TTFF]: TT = timer counting down each frame, FF = frame ID incrementing.
 ; ----------------------------------------------------------------------------
 
+<<<<<<< Updated upstream
 EnableAttractRings:		equ 0	; attract rings if Sonic has a shield (v_shield, since we have no lightning shields)
+=======
+<<<<<<< HEAD
+EnableAttractRings:		equ 1	; attract rings if Sonic has a shield (v_shield, since we have no lightning shields)
+=======
+EnableAttractRings:		equ 0	; attract rings if Sonic has a shield (v_shield, since we have no lightning shields)
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 SmoothRingsCompatibility:	equ 1	; compatibility with smooth rings (i.e. force to ring frame ID 0)
 
 ; ===========================================================================

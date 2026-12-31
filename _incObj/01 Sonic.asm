@@ -35,7 +35,15 @@ Sonic_Index:	OffsetTable Sonic_Main,Sonic_Index			; 0 - object init
 ; Obj01_Main:
 Sonic_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)			; set to Sonic_Control
-		move.b	#sonic_height,obHeight(a0)		; set default height
+		cmpi.b	#1,(v_character).w
+		bne.w	.notTails
+		move.b	#$F,(v_playerheight).w
+		bra.w	.continueSonic_Main
+.notTails:
+		move.b	#sonic_height,(v_playerheight).w
+
+.continueSonic_Main:
+		move.b	(v_playerheight).w,obHeight(a0)		; set default height
 		move.b	#sonic_width,obWidth(a0)		; set default width
 		move.l	(v_characterassets+Asset_SonicMaps).w,obMap(a0)	; load character mappings
 		move.w	#ArtTile_Sonic,obGfx(a0)		; set VRAM location
@@ -72,6 +80,10 @@ Sonic_Control:	; Routine 2
 .ignorecontrols:
 		btst	#0,(f_playerctrl).w			; is control override flag set?
 		bne.s	.ignoremodes				; if yes, don't run Sonic_Modes
+		move.b	#0,double_jump_flag(a0)
+		bra.w	.ignorecontrols_Part2
+
+.ignorecontrols_Part2
 		moveq	#0,d0					; clear d0
 		move.b	obStatus(a0),d0				; get Sonic's status flags
 		andi.w	#status_in_air|status_rolling,d0	; limit to "is in air" and "rolling" flags
@@ -420,7 +432,7 @@ Sonic_Move:
 		bne.w	Sonic_ResetScr				; if not, branch
 		bclr	#status_pushing_bit,obStatus(a0)	; clear pushing flag
 		move.b	#id_Wait,obAnim(a0)			; use "standing" animation
-		tst.b	victorypose(a0)				; is victory pose flag set?
+		tst.b	(f_victory).w				; is victory pose flag set?
 		beq.s	.notVictory				; if not, branch
 		move.b	#id_Victory,obAnim(a0)			; use "victory" animation instead
 .notVictory:
@@ -853,7 +865,15 @@ Sonic_RollSlowdownDone:
 		bne.s	Sonic_AngledRollSpeed			; if not, branch
 
 		bclr	#status_rolling_bit,obStatus(a0)	; clear rolling flag
-		move.b	#sonic_height,obHeight(a0)		; reset Sonic's hitbox height to default
+		cmpi.b	#1,(v_character).w
+		bne.w	.notTails
+		move.b	#$F,(v_playerheight).w
+		bra.w	ContinueSonic_RollSlowdownDone
+.notTails:
+		move.b	#sonic_height,(v_playerheight).w
+
+ContinueSonic_RollSlowdownDone:
+		move.b	(v_playerheight).w,obHeight(a0)		; set default height
 		move.b	#sonic_width,obWidth(a0)		; reset Sonic's hitbox width to default
 		move.b	#id_Wait,obAnim(a0)			; use "standing" animation
 		subq.w	#sonic_height-sonic_roll_height,obY(a0)	; adjust Y-position for standing
@@ -1316,7 +1336,7 @@ Sonic_JumpHeight:
 ; loc_134AE:
 .notunderwater:
 		cmp.w	obVelY(a0),d1				; get current y speed
-		ble.s	Sonic_ShieldMoves					; is Sonic moving up slower than the cap speed? if yes, branch
+		ble.s	.return					; is Sonic moving up slower than the cap speed? if yes, branch
 		move.b	(v_jpadhold2).w,d0			; get currently held buttons
 		andi.b	#btnABC,d0				; is A, B or C still held after jumping?
 		bne.s	.return					; if yes, branch
@@ -1328,7 +1348,14 @@ Sonic_JumpHeight:
 		bne.s	.no_super		; if yes, don't allow transformation
 		move.b	(v_jpadpress2).w,d0
 		andi.b	#btnC,d0		; is A, B or C pressed (fresh press only)?
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+		beq.s	Sonic_ShieldMoves		; if not, branch
+=======
+>>>>>>> Stashed changes
 		beq.s	.no_super		; if not, branch
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
 		bra.w	Sonic_CheckGoSuper
 .no_super:
 ; ===========================================================================
@@ -1353,10 +1380,11 @@ Sonic_JumpHeight:
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
-; Elemental Shields
+; Elemental Shield Moves
 ; ---------------------------------------------------------------------------
 
 Sonic_ShieldMoves:
+		rts
 		tst.b	double_jump_flag(a0)		; is Sonic currently performing a double jump?
 		bne.w	locret_11A14			; if yes, branch
 		move.b	(v_jpadpress2).w,d0
@@ -1368,8 +1396,8 @@ Sonic_FireShield:
 		tst.b	(v_invinc).w	; first, does Sonic have invincibility?
 		bne.w	locret_11A14				; if yes, branch
 		btst	#Status_FireShield,(v_shieldtype).w	; does Sonic have a Fire Shield?
-		beq.s	Sonic_LightningShield			; if not, branch
-;		move.b	#1,(Shield+anim).w
+		bne.s	Sonic_LightningShield			; if not, branch
+;		move.b	#1,(Shield+obAnim).w
 		move.b	#1,double_jump_flag(a0)
 		move.w	#$800,d0
 		btst	#0,obStatus(a0)		; is Sonic facing left?
@@ -1387,8 +1415,8 @@ loc_11958:
 
 Sonic_LightningShield:
 		btst	#Status_LightningShield,(v_shieldtype).w	; does Sonic have a Lightning Shield?
-		beq.s	Sonic_BubbleShield			; if not, branch
-;		move.b	#1,(Shield+anim).w
+		bne.s	Sonic_BubbleShield			; if not, branch
+;		move.b	#1,(Shield+obAnim).w
 		move.b	#1,double_jump_flag(a0)
 		move.w	#-$580,obVelY(a0)	; bounce Sonic up, creating the double jump effect
 		clr.b	jumping(a0)
@@ -1399,8 +1427,8 @@ Sonic_LightningShield:
 
 Sonic_BubbleShield:
 		btst	#Status_BubbleShield,(v_shieldtype).w	; does Sonic have a Bubble Shield?
-		beq.s	locret_11A14			; if not, branch
-;		move.b	#1,(Shield+anim).w
+		bne.s	locret_11A14			; if not, branch
+;		move.b	#1,(Shield+obAnim).w
 		move.b	#1,double_jump_flag(a0)
 		move.w	#0,obVelX(a0)		; halt horizontal speed...
 		move.w	#0,obInertia(a0)	; ...both ground and air
@@ -1419,7 +1447,7 @@ locret_11A14:
 Sonic_CheckGoSuper:
 		tst.b	(v_supersonic).w	; already Super?
 		bne.w	Sonic_Super.revert	; if yes, revert on button press
-		cmpi.b	#6,(v_emeralds).w	; all 6 Chaos Emeralds collected?
+		cmpi.b	#7,(v_emeralds).w	; all 6 Chaos Emeralds collected?
 		jne	.return			; if not, branch
 		cmpi.w	#50,(v_rings).w		; at least 50 rings?
 		jlo	.return			; if not, branch
@@ -2006,16 +2034,24 @@ Sonic_FloorRight:
 Sonic_ResetOnFloor:
 		bclr	#status_pushing_bit,obStatus(a0)	; clear push flag
 		bclr	#status_in_air_bit,obStatus(a0)		; clear in-air flag
-		clr.b	homingattack(a0)			; clear homing attack flag
+		clr.b	(f_homingattack).w			; clear homing attack flag
 	if FixBugs
 		; This line was placed too late into the routine,
 		; occasionally causing Sonic "sliding" on the floor
 		move.b	#id_Walk,obAnim(a0)			; use running/walking animation
 	endif
 		btst	#status_rolling_bit,obStatus(a0)	; check if Sonic is in a ball state
-		beq.s	.notball				; if not, skip
+		beq.s	Notball				; if not, skip
 		bclr	#status_rolling_bit,obStatus(a0)	; clear ball flag
-		move.b	#sonic_height,obHeight(a0)		; set Sonic's hitbox height to standing
+		cmpi.b	#1,(v_character).w
+		bne.w	.notTails
+		move.b	#$F,(v_playerheight).w
+		bra.w	ContinueSonic_ResetOnFloor
+.notTails:
+		move.b	#sonic_height,(v_playerheight).w
+
+ContinueSonic_ResetOnFloor:
+		move.b	(v_playerheight).w,obHeight(a0)		; set default height
 		move.b	#sonic_width,obWidth(a0)		; set Sonic's hitbox width to standing
 	if FixBugs=0
 		move.b	#id_Walk,obAnim(a0)			; use running/walking animation
@@ -2023,13 +2059,13 @@ Sonic_ResetOnFloor:
 		subq.w	#sonic_height-sonic_roll_height,obY(a0)	; raise Sonic up 5 pixels so he's not inside the ground
 
 ; loc_137E4:
-.notball:
+Notball:
 		move.b	#0,jumping(a0)				; clear jump flag
 		move.w	#0,(v_itembonus).w			; clear enemy score chain
 		tst.b	double_jump_flag(a0)
 		beq.s	locret_12230
 		btst	#Status_BubbleShield,(v_shieldtype).w
-		beq.s	loc_1222A
+		bne.s	loc_1222A
 		bsr.s	BubbleShield_Bounce
 
 loc_1222A:
@@ -2077,9 +2113,10 @@ loc_12246:
 
 loc_122AA:
 		sub.w	d0,obY(a0)
-;	   move.b	#2,(Shield+anim).w
+;		move.b	#2,(Shield+anim).w
 		move.w	#sfx_BubbleAttack,d0
 		jmp	(QueueSound2).l
+		rts
 ; End of function BubbleShield_Bounce
 
 ; ===========================================================================
@@ -2898,12 +2935,12 @@ Sonic_PanCamera:
 Sonic_HomingAttack:
 		tst.b	(v_shieldtype).w	; Does player still have an elemental shield?
 		bne.s	.homeend
-		tst.b	homingattack(a0)			; was the homing attack flag already set?
+		tst.b	(f_homingattack).w			; was the homing attack flag already set?
 		bne.s	.homeend				; if yes, branch
 		moveq	#btnA,d0				; is any of the buttons ABC...
 		and.b	(v_jpadpress2).w,d0			; ...pressed?
 		beq.s	.homeend				; if not, branch
-		move.b	#1,homingattack(a0)			; set the homing attack flag
+		move.b	#1,(f_homingattack).w			; set the homing attack flag
 
 		move.w	#sfx_Teleport,d0			; play dash sound as a test
 		jsr	(QueueSound2).l				; (PlaySound_Special in older disassemblies)
@@ -3033,6 +3070,8 @@ Sonic_AirRoll:
 ; ---------------------------------------------------------------------------
 
 Sonic_Fall:
+		cmpi.b	#1,(v_character).w
+		beq.w	.return
 		tst.b	obAnim(a0)				; is Sonic in his default walk/run animation?
 		bne.s	.return					; if not, don't change animation
 		tst.w	obVelY(a0)				; is Sonic falling down?
@@ -3048,11 +3087,11 @@ Sonic_Fall:
 ; ---------------------------------------------------------------------------
 
 Sonic_DoMidAirMoves:
-		tst.b	homingattack(a0)
+		tst.b	(f_homingattack).w
 		jne	Return
 		btst	#bitC,(v_jpadpress2).w
 		jeq	Return
-		move.b	#1,homingattack(a0)
+		move.b	#1,(f_homingattack).w
 		btst	#bitDn,(v_jpadhold2).w
 		beq.w	DoDoubleJump
 		move.w	#son_jumpspeed,d2	; set initial jump force

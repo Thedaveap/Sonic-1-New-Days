@@ -192,6 +192,7 @@ SS_AnimateBlocks:
 		move.b	d0,8*id_SS_Emerald4_Green(a1)		; animate emerald 4 (green)
 		move.b	d0,8*id_SS_Emerald5_Red(a1)		; animate emerald 5 (red)
 		move.b	d0,8*id_SS_Emerald6_Grey(a1)		; animate emerald 6 (grey)
+		move.b	d0,8*id_SS_1Up(a1)			; animate emerald 7 (cyan)
 
 	; --- Animate glass blocks (8 frames) ---
 		subq.b	#1,(v_ani3_time).w			; decrement delay until glass frames needs to update
@@ -503,6 +504,7 @@ SS_LayoutIndex:
 		dc.l SS_4
 		dc.l SS_5
 		dc.l SS_6
+		dc.l SS_7
 
 	if ((*-SS_LayoutIndex)/4<>ss_emeralds_num)&(MOMPASS=1)
 		warning "SS_LayoutIndex does not match expected emerald count!"
@@ -522,6 +524,7 @@ SS_StartLoc:
 		binclude	"startpos/Special Stages/ss4.bin"
 		binclude	"startpos/Special Stages/ss5.bin"
 		binclude	"startpos/Special Stages/ss6.bin"
+		binclude	"startpos/Special Stages/ss7.bin"
 
 	if ((*-SS_StartLoc)/4<>ss_emeralds_num)&(MOMPASS=1)
 		warning "SS_StartLoc does not match expected emerald count!"
@@ -570,7 +573,8 @@ SS_LoadData:
 		move.w	(a1)+,(v_player+obY).w			; set start Y-position
 
 	; --- Decompress Enigma-compressed special stage layout to a temporary buffer ---
-		movea.l	SS_LayoutIndex(pc,d0.w),a0		; load compressed special stage layout
+		lea	SS_LayoutIndex(pc),a0
+		movea.l	(a0,d0.w),a0
 		lea	(v_sslayout_decompress).l,a1		; set decompression buffer for layout
 		move.w	#0,d0					; no added art tile settings
 		jsr	(EniDec).l				; decompress special stage layout to buffer

@@ -9,12 +9,10 @@ Ani_Monitor:	dc.w .static-Ani_Monitor
 		dc.w .shield-Ani_Monitor
 		dc.w .invincible-Ani_Monitor
 		dc.w .rings-Ani_Monitor
-		dc.w .s-Ani_Monitor
-		dc.w .goggles-Ani_Monitor
-		dc.w .breaking-Ani_Monitor
 		dc.w .fshield-Ani_Monitor
 		dc.w .lshield-Ani_Monitor
 		dc.w .bshield-Ani_Monitor
+		dc.w .breaking-Ani_Monitor
 
 .static:	dc.b 1
 		dc.b 0, 1, 2
@@ -51,33 +49,23 @@ Ani_Monitor:	dc.w .static-Ani_Monitor
 		dc.b afEnd
 		even
 
-.s:		dc.b 1
+.fshield:		dc.b 1
 		dc.b 0, 9, 9, 1, 9, 9, 2, 9, 9
 		dc.b afEnd
 		even
 
-.goggles:	dc.b 1
+.lshield:	dc.b 1
 		dc.b 0, $A, $A, 1, $A, $A, 2, $A, $A
+		dc.b afEnd
+		even
+		
+.bshield:	dc.b 1
+		dc.b 0, $B, $B, 1, $B, $B, 2, $B, $B
 		dc.b afEnd
 		even
 
 .breaking:	dc.b 2
 		dc.b 0, 1, 2
-		dc.b $B
+		dc.b $C
 		dc.b afBack, 1
-		even
-
-.fshield:	dc.b 1
-		dc.b 0, $C, $C, 1, $C, $C, 2, $C, $C
-		dc.b afEnd
-		even
-
-.lshield:	dc.b 1
-		dc.b 0, $D, $D, 1, $D, $D, 2, $D, $D
-		dc.b afEnd
-		even
-
-.bshield:	dc.b 1
-		dc.b 0, $E, $E, 1, $E, $E, 2, $E, $E
-		dc.b afEnd
 		even

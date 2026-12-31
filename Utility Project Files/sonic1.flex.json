@@ -11,6 +11,7 @@
                     "length": 4
                 }
             ],
+<<<<<<< Updated upstream
             "art": {
                 "path": "../_arts/artkospm/Title Screen Foreground.kospm",
                 "compression": "KosinskiPlus-M",
@@ -95,14 +96,193 @@
             "palettes": [],
             "art": {
                 "path": "../_arts/artkospm/Credits-16x16.kospm",
+=======
+<<<<<<< HEAD
+            "art": {
+                "path": "../_arts/artcomper/Title Screen Foreground.compxm",
+                "compression": "ComperX-M",
+=======
+            "art": {
+                "path": "../_arts/artkospm/Title Screen Foreground.kospm",
+>>>>>>> Stashed changes
                 "compression": "KosinskiPlus-M",
                 "offset": 0,
                 "paletteLine": 0,
                 "extra": []
             },
             "mappings": {
+                "path": "../_maps/Title Emblem.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
                 "path": "",
                 "label": ""
+            },
+            "config": {
+                "mapMacros": true
+            }
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "object",
+            "palettes": [
+                {
+                    "path": "../../skdisasm-master/General/Sprites/Sonic/Palettes/SonicAndTails.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "../_arts/artunc/Art.unc",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "../_maps/Blank.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": true
+            }
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "Art",
+            "palettes": [
+                {
+                    "path": "../_arts/palette/SonicOld.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "../_arts/artunc/Art.unc",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "../_maps/Blank.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": true
+            }
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "New Credits Text",
+            "palettes": [],
+            "art": {
+                "path": "../_arts/artkospm/Credits-16x16.kospm",
+                "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "../_maps/Title Emblem.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": true
+            }
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "object",
+            "palettes": [
+                {
+                    "path": "../_arts/palette/Sonic.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "../_arts/artunc/Art.unc",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "../_maps/Blank.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": true
+            }
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "Art",
+            "palettes": [
+                {
+                    "path": "../_arts/palette/SonicAndTails.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "../_arts/artunc/Art.unc",
+                "compression": "Uncompressed",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "../_maps/Blank.asm",
+                "label": ""
+            },
+            "dplcs": {
+                "enabled": false,
+                "path": "",
+                "label": ""
+            },
+            "config": {
+                "mapMacros": true
+            }
+        },
+        {
+            "format": "Sonic 1.js",
+            "name": "New Credits Text",
+            "palettes": [
+                {
+                    "path": "../_arts/palette/Sonic.bin",
+                    "length": 1
+                }
+            ],
+            "art": {
+                "path": "../_arts/artcomper/Credits-16x16.compxm",
+                "compression": "ComperX-M",
+                "offset": 0,
+                "paletteLine": 0,
+                "extra": []
+            },
+            "mappings": {
+                "path": "Scratch Mappings (Flex2 only)/New Credits.asm",
+                "label": "Credits"
             },
             "dplcs": {
                 "enabled": false,
@@ -155,8 +335,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Title Screen Foreground.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Title Screen Foreground.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 0
@@ -184,8 +372,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Title Screen TM.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Title Screen TM.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 1
@@ -213,8 +409,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Credits.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - Credits.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -258,12 +462,12 @@
                     },
                     "mappings": {
                         "path": "../_maps/Sonic.asm",
-                        "label": ""
+                        "label": "MetalSonic"
                     },
                     "dplcs": {
                         "enabled": true,
                         "path": "../_maps/Sonic - Dynamic Gfx Script.asm",
-                        "label": ""
+                        "label": "MetalDPLC"
                     },
                     "config": {
                         "mapMacros": true
@@ -274,7 +478,15 @@
                     "name": "01 Tails",
                     "palettes": [
                         {
+<<<<<<< Updated upstream
                             "path": "../_arts/palette/Sonic - LZ Underwater.bin",
+=======
+<<<<<<< HEAD
+                            "path": "../_arts/palette/Sonic.bin",
+=======
+                            "path": "../_arts/palette/Sonic - LZ Underwater.bin",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
                             "length": 1
                         }
                     ],
@@ -308,7 +520,15 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
                         "path": "../_arts/_arts/artunc/Knuckles.unc",
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artunc/Knuckles.unc",
+=======
+                        "path": "../_arts/_arts/artunc/Knuckles.unc",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
                         "compression": "Uncompressed",
                         "offset": 0,
                         "paletteLine": 0,
@@ -337,8 +557,18 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
                         "path": "../_arts/artkospm/Speed booster.kospm",
                         "compression": "KosinskiPlus-M",
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Speed booster.compxm",
+                        "compression": "ComperX-M",
+=======
+                        "path": "../_arts/artkospm/Speed booster.kospm",
+                        "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -436,8 +666,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Rings.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Rings.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -469,8 +707,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Rings.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Rings.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -505,21 +751,37 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/HUD.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/HUD.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": [
                                     {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                        "path": "../_arts/artcomper/HUD - Life Counter Icon.compxm",
+                                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                         "path": "../_arts/artkospm/HUD - Life Counter Icon.kospm",
                                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                         "address": "266",
                                         "paletteLine": 0
                                     }
                                 ]
                             },
                             "mappings": {
-                                "path": "../_maps/HUD.asm",
+                                "path": "Scratch Mappings (Flex2 only)/HUD.asm",
                                 "label": ""
                             },
                             "dplcs": {
@@ -616,11 +878,26 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Monitors.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Monitors.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
-                        "extra": []
+                        "extra": [
+                            {
+                                "path": "../_arts/artcomper/HUD - Life Counter Icon.compxm",
+                                "compression": "ComperX-M",
+                                "address": "0x154",
+                                "paletteLine": 0
+                            }
+                        ]
                     },
                     "mappings": {
                         "path": "../_maps/Monitor.asm",
@@ -736,8 +1013,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -802,8 +1087,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Monitors.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Monitors.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -835,8 +1128,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Title Cards.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Title Cards.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -868,8 +1169,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Spikes.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Spikes.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -901,8 +1210,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Rings.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Rings.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -934,8 +1251,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Rings.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Rings.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -1033,8 +1358,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Game Over.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Game Over.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1066,14 +1399,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Title Cards.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Title Cards.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/HUD.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/HUD.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "330",
                                 "paletteLine": 0
                             }
@@ -1110,14 +1459,30 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Boss - Main.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Boss - Main.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": [
                                     {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                        "path": "../_arts/artcomper/Boss - Exhaust Flame.compxm",
+                                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                         "path": "../_arts/artkospm/Boss - Exhaust Flame.kospm",
                                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                         "address": "298",
                                         "paletteLine": 0
                                     }
@@ -1150,8 +1515,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Boss - Weapons.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Boss - Weapons.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 1,
                                 "extra": []
@@ -1183,8 +1556,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Prison Capsule.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Prison Capsule.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -1216,8 +1597,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Explosion.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Explosion.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -1254,8 +1643,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Spring Horizontal.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Spring Horizontal.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1288,8 +1685,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Spring Vertical.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Spring Vertical.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1322,8 +1727,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - SStage Flash.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - SStage Flash.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1389,8 +1802,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Monitors.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Monitors.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1422,8 +1843,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Lamppost.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Lamppost.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1455,8 +1884,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Giant Ring Flash.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Giant Ring Flash.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -1488,8 +1925,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Hidden Bonuses.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Hidden Bonuses.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1529,8 +1974,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Bridge.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Bridge.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1562,8 +2015,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Swinging Platform.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Swinging Platform.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1595,8 +2056,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Spiked Log.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Spiked Log.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1628,8 +2097,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - GHZ Log.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - GHZ Log.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1661,14 +2138,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - GHZ1.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - GHZ1.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/8x8 - GHZ2.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/8x8 - GHZ2.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": 461,
                                 "paletteLine": 2
                             }
@@ -1701,8 +2194,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Giant Ball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Giant Ball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1734,8 +2235,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - GHZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - GHZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1767,8 +2276,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Bridge.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Bridge.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1800,8 +2317,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - GHZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - GHZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -1833,8 +2358,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Crabmeat.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Crabmeat.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1866,8 +2399,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Buzz Bomber.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Buzz Bomber.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1899,8 +2440,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Buzz Bomber.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Buzz Bomber.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -1932,8 +2481,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -1969,8 +2526,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Rabbit.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Rabbit.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -2002,8 +2567,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Flicky.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Flicky.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -2040,8 +2613,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Chopper.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Chopper.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2074,8 +2655,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Purple Rock.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Purple Rock.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 3,
                         "extra": []
@@ -2107,8 +2696,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Breakable Wall.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Breakable Wall.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2140,8 +2737,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Motobug.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Motobug.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2173,8 +2778,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Newtron.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Newtron.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2206,8 +2819,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Edge Wall.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Edge Wall.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2239,8 +2860,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Giant Ball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Giant Ball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2280,8 +2909,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Fireballs.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Fireballs.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2313,8 +2950,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/GHZ Swinging Platform.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/GHZ Swinging Platform.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2346,8 +2991,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Buzz Bomber.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Buzz Bomber.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2380,8 +3033,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Buzz Bomber.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Buzz Bomber.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -2414,8 +3075,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2451,8 +3120,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Seal.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Seal.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -2484,8 +3161,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Squirrel.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Squirrel.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -2522,8 +3207,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - MZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - MZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2555,8 +3248,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Green Glass Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Green Glass Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2588,14 +3289,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Metal Blocks.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Metal Blocks.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Spikes.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Spikes.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "539",
                                 "paletteLine": 0
                             }
@@ -2628,8 +3345,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Switch.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Switch.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2661,8 +3386,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Green Pushable Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Green Pushable Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2694,8 +3427,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Fireballs.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Fireballs.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -2727,14 +3468,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Metal Blocks.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Metal Blocks.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Spikes.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Spikes.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "539",
                                 "paletteLine": 0
                             }
@@ -2767,8 +3524,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - MZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - MZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2800,8 +3565,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Lava.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Lava.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 3,
                         "extra": []
@@ -2833,8 +3606,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Lava.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Lava.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 3,
                         "extra": []
@@ -2866,8 +3647,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Splats.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Splats.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -2899,8 +3688,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Yadrin.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Yadrin.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -2932,8 +3729,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Green Pushable Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Green Pushable Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2965,8 +3770,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Green Pushable Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Green Pushable Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -2998,8 +3811,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/MZ Green Pushable Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/MZ Green Pushable Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3031,8 +3852,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Monitors.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Monitors.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3064,8 +3893,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Basaran.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Basaran.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3097,8 +3934,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Fireballs.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Fireballs.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3130,8 +3975,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Caterkiller.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Caterkiller.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -3171,8 +4024,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SYZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SYZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3205,8 +4066,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SYZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SYZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3239,8 +4108,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Crabmeat.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Crabmeat.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3273,8 +4150,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Buzz Bomber.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Buzz Bomber.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3307,8 +4192,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Buzz Bomber.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Buzz Bomber.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -3341,8 +4234,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3378,8 +4279,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Pig.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Pig.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -3411,8 +4320,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Chicken.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Chicken.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -3449,8 +4366,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Switch.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Switch.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3482,8 +4407,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Roller.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Roller.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3515,8 +4448,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SYZ Bumper.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SYZ Bumper.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3548,8 +4489,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Yadrin.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Yadrin.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -3581,8 +4530,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SYZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SYZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3614,8 +4571,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SYZ Small Spikeball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SYZ Small Spikeball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3647,8 +4612,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SYZ Large Spikeball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SYZ Large Spikeball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3680,8 +4653,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SYZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SYZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3713,8 +4694,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Caterkiller.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Caterkiller.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -3754,8 +4743,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Water & Splashes.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Water & Splashes.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "extra": [],
                         "paletteLine": 2
@@ -3775,7 +4772,7 @@
                 },
                 {
                     "format": "Sonic 1.js",
-                    "name": "(Unused) 0A Drowning Sonic",
+                    "name": "0A Bubbles N Stuff",
                     "palettes": [
                         {
                             "path": "../_arts/palette/Sonic.bin",
@@ -3787,14 +4784,22 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Bubbles & Countdown.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - LZ Sonic.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
                     },
                     "mappings": {
-                        "path": "../_maps/Unused Sonic Face.asm",
+                        "path": "../_maps/Bubbles and Drowning Countdown.asm",
                         "label": ""
                     },
                     "dplcs": {
@@ -3820,8 +4825,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Breakable Pole.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Breakable Pole.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3853,8 +4866,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Flapping Door.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Flapping Door.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3886,8 +4907,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Harpoon.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Harpoon.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -3919,8 +4948,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Water Surface.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Water Surface.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -3956,8 +4993,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Penguin.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Penguin.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -3989,8 +5034,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Squirrel.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Squirrel.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -4027,8 +5080,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Jaws.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Jaws.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -4060,8 +5121,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Burrobot.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Burrobot.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4093,8 +5162,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Switch.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Switch.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4126,14 +5203,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Breakable Pole.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Breakable Pole.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/LZ Horizontal Door.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/LZ Horizontal Door.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": 8,
                                 "paletteLine": 2
                             }
@@ -4166,8 +5259,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ 32x16 Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ 32x16 Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4199,8 +5300,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Vertical Door.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Vertical Door.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4232,8 +5341,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Spiked Ball & Chain.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Spiked Ball & Chain.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4265,8 +5382,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Orbinaut.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Orbinaut.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4298,26 +5423,58 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Horizontal Door.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Horizontal Door.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/LZ Rising Platform.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/LZ Rising Platform.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "105",
                                 "paletteLine": 2
                             },
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/LZ Cork.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/LZ Cork.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "282",
                                 "paletteLine": 2
                             },
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/LZ 32x32 Block.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/LZ 32x32 Block.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "1530",
                                 "paletteLine": 3
                             }
@@ -4350,8 +5507,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Gargoyle & Fireball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Gargoyle & Fireball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4383,8 +5548,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Gargoyle & Fireball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Gargoyle & Fireball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4416,8 +5589,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Wheel.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Wheel.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4449,8 +5630,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Wheel.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Wheel.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4482,8 +5671,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Bubbles & Countdown.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Bubbles & Countdown.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4515,8 +5712,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Water & Splashes.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Water & Splashes.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4548,8 +5753,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/LZ Blocks.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/LZ Blocks.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4589,8 +5802,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Fireballs.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Fireballs.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4622,8 +5843,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Swinging Platform.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Swinging Platform.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4655,8 +5884,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SLZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SLZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4689,8 +5926,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Cannon.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Cannon.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4726,8 +5971,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Pig.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Pig.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -4759,8 +6012,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Flicky.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Flicky.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -4797,8 +6058,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Breakable Wall.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Breakable Wall.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4831,8 +6100,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -4864,8 +6141,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ 32x32 Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ 32x32 Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4897,8 +6182,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SLZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SLZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4930,8 +6223,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SLZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SLZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4963,8 +6264,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SLZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SLZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -4996,8 +6305,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/8x8 - SLZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/8x8 - SLZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5029,8 +6346,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Pylon.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Pylon.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5062,8 +6387,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Fan.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Fan.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5095,8 +6428,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Seesaw.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Seesaw.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5128,8 +6469,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SLZ Little Spikeball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SLZ Little Spikeball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5161,8 +6510,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Bomb.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Bomb.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5194,8 +6551,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Orbinaut.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Orbinaut.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5227,8 +6592,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Bomb.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Bomb.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5268,8 +6641,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SYZ Large Spikeball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SYZ Large Spikeball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5301,8 +6682,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Ball Hog.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Ball Hog.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -5334,8 +6723,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Ball Hog.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Ball Hog.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -5367,8 +6764,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5404,8 +6809,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Rabbit.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Rabbit.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -5437,8 +6850,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Chicken.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Chicken.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -5475,8 +6896,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Small Vertical Door.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Small Vertical Door.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5508,8 +6937,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Switch.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Switch.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5541,8 +6978,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Explosion.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Explosion.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5574,8 +7019,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Splats.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Splats.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5607,8 +7060,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Stomper.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Stomper.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -5640,8 +7101,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Sliding Floor Trap.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Sliding Floor Trap.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5673,14 +7142,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Collapsing Floor.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Collapsing Floor.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/SBZ Collapsing Floor.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/SBZ Collapsing Floor.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": 4,
                                 "paletteLine": 2
                             }
@@ -5713,8 +7198,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Bomb.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Bomb.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5746,8 +7239,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Orbinaut.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Orbinaut.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5779,8 +7280,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Junction Wheel.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Junction Wheel.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5812,8 +7321,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Running Disc.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Running Disc.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5845,8 +7362,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Trapdoor.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Trapdoor.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5878,8 +7403,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Spinning Platform.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Spinning Platform.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -5911,8 +7444,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Pizza Cutter.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Pizza Cutter.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -5944,14 +7485,30 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Stomper.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Stomper.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/SBZ Large Horizontal Door.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/SBZ Large Horizontal Door.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "431",
                                 "paletteLine": 1
                             }
@@ -5984,8 +7541,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Vanishing Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Vanishing Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -6017,8 +7582,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Flaming Pipe.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Flaming Pipe.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6050,8 +7623,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Electrocuter.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Electrocuter.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6083,8 +7664,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Spinning Platform.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Spinning Platform.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6116,8 +7705,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Crushing Girder.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Crushing Girder.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -6149,8 +7746,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Enemy Caterkiller.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Enemy Caterkiller.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -6182,8 +7787,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Eggman in SBZ2 & FZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Eggman in SBZ2 & FZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6215,8 +7828,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Switch.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Switch.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6248,8 +7869,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SBZ Vanishing Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SBZ Vanishing Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -6289,8 +7918,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Final Zone.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Final Zone.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6322,8 +7959,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Eggman in SBZ2 & FZ.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Eggman in SBZ2 & FZ.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6355,8 +8000,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Eggman after FZ Fight.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Eggman after FZ Fight.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6388,8 +8041,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Eggman after FZ Fight.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Eggman after FZ Fight.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6421,8 +8082,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Final Zone.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Final Zone.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6454,8 +8123,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Boss - Final Zone.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Boss - Final Zone.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -6520,20 +8197,44 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Title Cards.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Title Cards.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/HUD.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/HUD.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "330",
                                 "paletteLine": 0
                             },
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Continue Screen Stuff.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Continue Screen Stuff.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "209",
                                 "paletteLine": 0
                             }
@@ -6562,8 +8263,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Result Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Result Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6591,8 +8300,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Walls.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Walls.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6620,8 +8337,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/SYZ Bumper.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/SYZ Bumper.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6649,8 +8374,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special W.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special W.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6678,8 +8411,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special GOAL.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special GOAL.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6707,8 +8448,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special 1UP.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special 1UP.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6736,8 +8485,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special UP-DOWN.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special UP-DOWN.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6765,8 +8522,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special UP-DOWN.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special UP-DOWN.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6794,8 +8559,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special R.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special R.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -6823,8 +8596,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Red-White.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Red-White.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6852,8 +8633,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Glass.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Glass.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6881,8 +8670,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special ZONE1.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special ZONE1.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6910,8 +8707,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special ZONE2.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special ZONE2.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6939,8 +8744,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special ZONE3.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special ZONE3.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6968,8 +8781,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special ZONE4.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special ZONE4.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -6997,8 +8818,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special ZONE5.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special ZONE5.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7026,8 +8855,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special ZONE6.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special ZONE6.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7055,8 +8892,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Rings.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Rings.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -7084,8 +8929,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Rings.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Rings.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -7113,8 +8966,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7142,8 +9003,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -7171,8 +9040,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -7200,8 +9077,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 3,
                         "extra": []
@@ -7229,8 +9114,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7258,8 +9151,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7287,8 +9188,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Ghost.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Ghost.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7316,8 +9225,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Special Emerald Twinkle.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Special Emerald Twinkle.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -7353,20 +9270,44 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Continue Screen Sonic.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Continue Screen Sonic.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": [
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Continue Screen Stuff.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Continue Screen Stuff.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": 37,
                                 "paletteLine": 0
                             },
                             {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Title Cards.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Title Cards.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "address": "128",
                                 "paletteLine": 0
                             }
@@ -7395,8 +9336,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Continue Screen Stuff.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Continue Screen Stuff.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7424,8 +9373,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Continue Screen Sonic.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Continue Screen Sonic.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7464,8 +9421,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Rabbit.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Rabbit.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7493,8 +9458,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Chicken.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Chicken.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7522,8 +9495,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Penguin.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Penguin.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7551,8 +9532,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Squirrel.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Squirrel.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7580,8 +9569,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Pig.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Pig.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7609,8 +9606,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Flicky.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Flicky.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7638,8 +9643,16 @@
                                 }
                             ],
                             "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                                "path": "../_arts/artcomper/Animal Seal.compxm",
+                                "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                                 "path": "../_arts/artkospm/Animal Seal.kospm",
                                 "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                                 "offset": 0,
                                 "paletteLine": 0,
                                 "extra": []
@@ -7672,8 +9685,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Sonic.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - Sonic.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7701,8 +9722,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7730,8 +9759,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - StH Logo.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - StH Logo.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7759,8 +9796,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Eggman Ending.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Eggman Ending.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7796,8 +9841,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Credits.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - Credits.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7825,8 +9878,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Try Again.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - Try Again.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -7854,8 +9915,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Emeralds.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Ending - Emeralds.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -8089,8 +10158,18 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
                         "path": "../_arts/artkospm/Ending - Flowers.kospm",
                         "compression": "KosinskiPlus-M",
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Ending - Flowers.compxm",
+                        "compression": "ComperX-M",
+=======
+                        "path": "../_arts/artkospm/Ending - Flowers.kospm",
+                        "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
                         "offset": 0,
                         "paletteLine": 3,
                         "extra": []
@@ -8196,8 +10275,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Smoke.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Smoke.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -8229,8 +10316,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - SYZ Sparkles.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - SYZ Sparkles.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -8262,8 +10357,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Fireball.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Fireball.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -8295,8 +10398,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Goggles.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Goggles.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 1,
                         "extra": []
@@ -8328,8 +10439,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - GHZ Block.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - GHZ Block.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []
@@ -8361,8 +10480,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - Grass.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - Grass.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 0,
                         "extra": []
@@ -8394,8 +10521,16 @@
                         }
                     ],
                     "art": {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+                        "path": "../_arts/artcomper/Unused - MZ Background.compxm",
+                        "compression": "ComperX-M",
+=======
+>>>>>>> Stashed changes
                         "path": "../_arts/artkospm/Unused - MZ Background.kospm",
                         "compression": "KosinskiPlus-M",
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
                         "offset": 0,
                         "paletteLine": 2,
                         "extra": []

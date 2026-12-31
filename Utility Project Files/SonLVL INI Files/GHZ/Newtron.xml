@@ -2,11 +2,27 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Newtron" RememberState="true" Image="img1">
   <Images>
     <ImageFromMappings id="img1">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/Enemy Newtron.kospm"/>
       <MapFile type="ASM" filename="../../_maps/Newtron.asm" frame="3" startpal="0"/>
     </ImageFromMappings>
     <ImageFromMappings id="img2">
       <ArtFile filename="../../_arts/artkospm/Enemy Newtron.kospm"/>
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/Enemy Newtron.compxm"/>
+      <MapFile type="ASM" filename="../../_maps/Newtron.asm" frame="3" startpal="0"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="img2">
+      <ArtFile filename="../../_arts/artcompxm/Enemy Newtron.compxm"/>
+=======
+      <ArtFile filename="../../_arts/artkospm/Enemy Newtron.kospm"/>
+      <MapFile type="ASM" filename="../../_maps/Newtron.asm" frame="3" startpal="0"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="img2">
+      <ArtFile filename="../../_arts/artkospm/Enemy Newtron.kospm"/>
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/Newtron.asm" frame="1" startpal="1"/>
     </ImageFromMappings>
   </Images>

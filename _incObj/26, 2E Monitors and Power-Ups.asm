@@ -9,7 +9,7 @@
 
 ; A handy equate that will adjust the frame ID of the broken monitor
 ; to make adding new monitor types a bit easier 
-monitor_types:	equ 8
+monitor_types:	equ 9
 
 Monitor:
 		moveq	#0,d0					; clear d0
@@ -25,10 +25,10 @@ Mon_Index:	dc.w Mon_Main-Mon_Index				; 0 - init
 ; ===========================================================================
 
 Mon_Main:	; Routine 0
-;		cmpi.b	#8,obSubtype(a0)			; is monitor subtype valid? i.e. no higher than goggles monitor (ID 8)
-;		bls.s	.valid					; if yes, branch
-;		move.b	#4,obSubtype(a0)		; otherwise, convert this monitor to an invisible solid barrier
-;.valid:
+		cmpi.b	#monitor_types,obSubtype(a0)			; is monitor subtype valid? i.e. no higher than goggles monitor (ID 8)
+		bls.s	.valid					; if yes, branch
+		move.b	#4,obSubtype(a0)		; otherwise, convert this monitor to an invisible solid barrier
+.valid:
 		addq.b	#2,obRoutine(a0)			; go to "Mon_Solid" next
 		move.b	#28/2,obHeight(a0)			; set height
 		move.b	#28/2,obWidth(a0)			; set width
@@ -335,7 +335,7 @@ Pow_NoMusic:
 
 Pow_ChkRings:
 		cmpi.b	#6,d0					; does monitor contain 10 rings?
-		bne.s	Pow_ChkS				; if not, branch
+		bne.s	Pow_ChkFShield				; if not, branch
 
 		addi.w	#10,(v_rings).w				; add 10 rings to the number of rings you have
 	if FixBugs
@@ -364,17 +364,40 @@ Pow_RingSound:
 		jmp	(QueueSound1).l				; play it
 ; ===========================================================================
 
-Pow_ChkS:
-		cmpi.b	#7,d0					; does monitor contain 'S'?
-		bne.s	Pow_ChkGoggles				; if not, branch
-		nop						; 'S' does nothing by default
+Pow_ChkFShield:
+		cmpi.b	#7,d0					; does monitor contain a shield?
+		bne.s	Pow_ChkLShield				; if not, branch
+
+		move.b	#1,(v_shield).w				; give Sonic a shield
+		clr.b	(v_shieldtype).w
+		bset	#Status_FireShield,(v_shieldtype).w				; give Sonic a shield
+		move.b	#id_ShieldItem,(v_shieldobj).w		; load shield object ($38)
+		move.w	#sfx_FireShield,d0				; set shield sound effect
+		jmp	(QueueSound1).l				; play it
 ; ===========================================================================
 
-Pow_ChkGoggles:
-; Uncomment these lines to set up the goggles monitor to work with it
-	;	cmpi.b	#8,d0					; does monitor contain goggles?
-	;	bne.s	Pow_ChkEnd				; if not, branch
-	;	nop						; goggles do nothing by default
+Pow_ChkLShield:
+		cmpi.b	#8,d0					; does monitor contain a shield?
+		bne.s	Pow_ChkBShield				; if not, branch
+
+		move.b	#1,(v_shield).w				; give Sonic a shield
+		clr.b	(v_shieldtype).w
+		bset	#Status_LightningShield,(v_shieldtype).w				; give Sonic a shield
+		move.b	#id_ShieldItem,(v_shieldobj).w		; load shield object ($38)
+		move.w	#sfx_ElectricShield,d0				; set shield sound effect
+		jmp	(QueueSound1).l				; play it
+; ===========================================================================
+
+Pow_ChkBShield:
+		cmpi.b	#9,d0					; does monitor contain a shield?
+		bne.s	Pow_ChkEnd				; if not, branch
+
+		move.b	#1,(v_shield).w				; give Sonic a shield
+		clr.b	(v_shieldtype).w
+		bset	#Status_BubbleShield,(v_shieldtype).w				; give Sonic a shield
+		move.b	#id_ShieldItem,(v_shieldobj).w		; load shield object ($38)
+		move.w	#sfx_BubbleShield,d0				; set shield sound effect
+		jmp	(QueueSound1).l				; play it
 ; ===========================================================================
 
 Pow_ChkEnd:

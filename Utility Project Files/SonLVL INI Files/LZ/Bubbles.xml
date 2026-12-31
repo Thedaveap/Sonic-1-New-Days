@@ -2,7 +2,15 @@
 <ObjDef xmlns="http://www.sonicretro.org" Namespace="S1ObjectDefinitions.LZ" TypeName="Bubbles" Language="cs" Name="Bubbles" Image="img1" DefaultSubtype="80">
   <Images>
     <ImageFromMappings id="img1">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/LZ Bubbles &amp; Countdown.kospm"/>
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/LZ Bubbles &amp; Countdown.compxm"/>
+=======
+      <ArtFile filename="../../_arts/artkospm/LZ Bubbles &amp; Countdown.kospm"/>
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/Bubbles and Drowning Countdown.asm" frame="19" startpal="0" />
     </ImageFromMappings>
   </Images>

@@ -10,6 +10,7 @@ AniKnuckles_:
 		knuxani AniKnuckles04
 		knuxani AniKnuckles05
 		knuxani AniKnuckles06
+		knuxani AniKnuckles06
 		knuxani AniKnuckles07
 		knuxani AniKnuckles08
 		knuxani AniKnuckles0A

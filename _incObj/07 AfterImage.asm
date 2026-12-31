@@ -22,15 +22,16 @@ After_Init:
 		move.b	#4,obRender(a0)
 
 After_Main:
-		cmpi.w	#$A00,(v_player+obVelX).w
+		move.w	(v_player+obInertia).w,d2
+		cmpi.w	#$A00,d2
 		ble.w	CheckIfNegative			; If so, branch and delete
 		bra.w	ContinueAfter_Main
 
 CheckIfNegative:
-		cmpi.w	#-$A00,(v_player+obVelX).w
+		cmpi.w	#-$A00,d2
 		bge.w	DeleteObject			; If so, branch and delete
 
-ContinueAfter_Main
+ContinueAfter_Main:
 		moveq	#$C,d1				; This will be subtracted from v_trackpos, giving the object an older entry
 		btst	#0,(v_framecount+1).w		; Even frame? (Think of it as 'every other number' logic)
 		beq.s	.evenframe			; If so, branch

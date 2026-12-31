@@ -74,6 +74,14 @@ plcid_Continue:		plcptr	PLC_Continue
 plcid_Credits:		plcptr	PLC_Credits
 plcid_S2LevSel:		plcptr	PLC_S2LevSel
 plcid_HUDSonic:		plcptr	PLC_HUDSonic
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+plcid_HUDTails:		plcptr	PLC_HUDTails
+plcid_HUDKnuckles:		plcptr	PLC_HUDKnuckles
+=======
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 plcid_NewDaysSplash:		plcptr	PLC_NewDaysSplash
 
 ; ---------------------------------------------------------------------------
@@ -509,7 +517,29 @@ PLC_HUDSonic:	plcheader
 PLC_HUDSonic_end:
 
 ; ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 ; Pattern load cues - HUD lives icon for Sonic
+=======
+<<<<<<< HEAD
+; Pattern load cues - HUD lives icon for Tails
+; ---------------------------------------------------------------------------
+PLC_HUDTails:	plcheader
+		plcm	KosPM_TailsLives,	ArtTile_Lives_Counter		; lives counter
+PLC_HUDTails_end:
+
+; ---------------------------------------------------------------------------
+; Pattern load cues - HUD lives icon for Knuckles
+; ---------------------------------------------------------------------------
+PLC_HUDKnuckles:	plcheader
+		plcm	KosPM_KnucklesLives,	ArtTile_Lives_Counter		; lives counter
+PLC_HUDKnuckles_end:
+
+; ---------------------------------------------------------------------------
+; Pattern load cues - New Days Splash Screen
+=======
+; Pattern load cues - HUD lives icon for Sonic
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 ; ---------------------------------------------------------------------------
 PLC_NewDaysSplash:	plcheader
 		plcm	KosPM_NewDaysSplash,	$0000		; lives counter

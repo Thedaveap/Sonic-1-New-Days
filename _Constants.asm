@@ -172,7 +172,7 @@ id_EndZ_good:		equ (id_EndZ<<8)+act1			; $0600 (good ending, all emeralds)
 id_EndZ_bad:		equ (id_EndZ<<8)+act2			; $0601 (bad ending, not all emeralds)
 
 ; Special Stage
-ss_emeralds_num:	equ 6					; total number of Chaos Emeralds and Special Stages
+ss_emeralds_num:	equ 7					; total number of Chaos Emeralds and Special Stages
 ss_giantring_rings:	equ 50					; number of rings required for giant rings to spawn
 ss_continue_rings:	equ 50					; number of rings required to earn an extra continue
 ss_rotatespeed:		equ $40					; base special stage rotation speed
@@ -333,9 +333,7 @@ sub9_mapframe:		equ subspr_data+next_subspr*7+5	; objoff_3F
 ; End of Sonic 2 variables
 
 ; Object variables used by Sonic
-victorypose:		equ $29					; flag set when Sonic should do his Sonic 3-styled victory pose
-double_jump_flag:	equ $2E					; flag for elemental shields
-homingattack:		equ $2F					; flag set during a homing attack / jump dash
+double_jump_flag:	equ $2F					; flag for elemental shields
 flashtime:		equ $30					; time between flashes after getting hit (2 bytes)
 invtime:		equ $32					; time left for invincibility (2 bytes)
 shoetime:		equ $34					; time left for speed shoes (2 bytes)
@@ -681,9 +679,9 @@ ArtTile_MenuBackground:		equ $40		; uncompressed background starts here
 ArtTile_LevelSelectIcons:	equ $400	; zone icon art
 
 ; Elemental Shield Statuses
-Status_FireShield	= 1
-Status_LightningShield	= 2
-Status_BubbleShield	= 3
+Status_FireShield:	equ 1
+Status_LightningShield:	equ 2
+Status_BubbleShield:	equ 3
 
 ; SRAM
 sram_header:	equ $200001

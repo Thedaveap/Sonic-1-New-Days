@@ -2,6 +2,7 @@
 <ObjDef xmlns="http://www.sonicretro.org" Name="Block/Cork" Image="cork" DefaultSubtype="27">
   <Images>
     <ImageFromMappings id="fallingplatform">
+<<<<<<< Updated upstream
       <ArtFile filename="../../_arts/artkospm/LZ Horizontal Door.kospm"/>
       <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="0" startpal="2"/>
     </ImageFromMappings>
@@ -15,6 +16,37 @@
     </ImageFromMappings>
     <ImageFromMappings id="staticplatform">
       <ArtFile filename="../../_arts/artkospm/LZ 32x32 Block.kospm" offset="48960" />
+=======
+<<<<<<< HEAD
+      <ArtFile filename="../../_arts/artcompxm/LZ Horizontal Door.compxm"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="0" startpal="2"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="wideplatform">
+      <ArtFile filename="../../_arts/artcompxm/LZ Rising Platform.compxm" offset="3360"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="1" startpal="2"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="cork">
+      <ArtFile filename="../../_arts/artcompxm/LZ Cork.compxm" offset="9024"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="2" startpal="2"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="staticplatform">
+      <ArtFile filename="../../_arts/artcompxm/LZ 32x32 Block.compxm" offset="48960" />
+=======
+      <ArtFile filename="../../_arts/artkospm/LZ Horizontal Door.kospm"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="0" startpal="2"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="wideplatform">
+      <ArtFile filename="../../_arts/artkospm/LZ Rising Platform.kospm" offset="3360"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="1" startpal="2"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="cork">
+      <ArtFile filename="../../_arts/artkospm/LZ Cork.kospm" offset="9024"/>
+      <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="2" startpal="2"/>
+    </ImageFromMappings>
+    <ImageFromMappings id="staticplatform">
+      <ArtFile filename="../../_arts/artkospm/LZ 32x32 Block.kospm" offset="48960" />
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
       <MapFile type="ASM" filename="../../_maps/LZ Blocks.asm" frame="3" startpal="3"/>
     </ImageFromMappings>
   </Images>

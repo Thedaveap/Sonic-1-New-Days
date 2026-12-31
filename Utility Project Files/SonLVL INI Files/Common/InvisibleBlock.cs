@@ -12,7 +12,15 @@ namespace S1ObjectDefinitions.Common
 
 		public override void Init(ObjectData data)
 		{
+<<<<<<< Updated upstream
 			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/Monitors.kospm", CompressionType.KosinskiPlusM);
+=======
+<<<<<<< HEAD
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artcompxm/Monitors.compxm", CompressionType.KosinskiPlusM);
+=======
+			byte[] ArtFile = ObjectHelper.OpenArtFile("../../_arts/artkospm/Monitors.kospm", CompressionType.KosinskiPlusM);
+>>>>>>> 42a0dc4b618d7141990692f694d681e5acdaa3c4
+>>>>>>> Stashed changes
 			img = ObjectHelper.MapASMToBmp(ArtFile, "../../_maps/Invisible Barriers.asm", 0, 0);
 		}
 
